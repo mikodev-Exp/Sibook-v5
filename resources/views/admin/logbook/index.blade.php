@@ -102,6 +102,18 @@
                             @endif
 
                             <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Mahasiswa</label>
+                                <select name="user_id" class="w-full text-xs border border-gray-200 rounded-lg p-2 focus:ring-1 focus:ring-orange-500 focus:outline-none">
+                                    <option value="">Semua Mahasiswa</option>
+                                    @foreach($daftarMahasiswa as $mhs)
+                                        <option value="{{ $mhs->id }}" {{ request('user_id') == $mhs->id ? 'selected' : '' }}>
+                                            {{ $mhs->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div>
                                 <label class="block text-xs font-semibold text-gray-700 mb-1">Divisi / Tim</label>
                                 <select name="tim" class="w-full text-xs border border-gray-200 rounded-lg p-2 focus:ring-1 focus:ring-orange-500 focus:outline-none">
                                     <option value="">Semua Divisi</option>

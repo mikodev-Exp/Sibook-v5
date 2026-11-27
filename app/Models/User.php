@@ -56,6 +56,11 @@ class User extends Authenticatable
         return $this->hasMany(Presensi::class);
     }
 
+    public function presensiLemburs(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PresensiLembur::class);
+    }
+
     public function logbooks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Logbook::class);

@@ -13,7 +13,7 @@ use Carbon\Carbon;
 
 class PresensiController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
         $magang = $user->magang;
@@ -26,13 +26,18 @@ class PresensiController extends Controller
 
         $presensiHariIni = $user->presensis()->where('tanggal', today())->first();
         
-        // Riwayat dengan filter (opsional per bulan)
-        $bulan = request('bulan');
+        // Riwayat dengan filter (opsional rentang waktu atau per bulan)
         $riwayatQuery = $user->presensis()->orderBy('tanggal', 'desc');
-        if ($bulan) {
+        if ($dari = $request->input('tanggal_dari')) {
+            $riwayatQuery->whereDate('tanggal', '>=', $dari);
+        }
+        if ($sampai = $request->input('tanggal_sampai')) {
+            $riwayatQuery->whereDate('tanggal', '<=', $sampai);
+        }
+        if ($bulan = $request->input('bulan')) {
             $riwayatQuery->where('tanggal', 'like', "{$bulan}%");
         }
-        $riwayat = $riwayatQuery->paginate(10);
+        $riwayat = $riwayatQuery->paginate(10)->withQueryString();
 
         // Ambil titik kantor
         $kantorLat = (float) Pengaturan::get('kantor.lat', -7.2863000);

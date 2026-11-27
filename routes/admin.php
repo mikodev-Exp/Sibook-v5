@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\LogbookController;
 use App\Http\Controllers\Admin\MahasiswaController;
 use App\Http\Controllers\Admin\PermohonanController;
 use App\Http\Controllers\Admin\PresensiController;
+use App\Http\Controllers\Admin\PresensiLemburController;
 use App\Http\Controllers\Admin\PerizinanController;
 use App\Http\Controllers\Admin\PersyaratanMagangController;
 use App\Http\Controllers\Admin\UserRegisterController;
@@ -30,6 +31,8 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         Route::get('/presensi/export', [PresensiController::class, 'export'])->name('presensi.export');
         Route::get('/presensi', [PresensiController::class, 'index'])->name('presensi.index');
         Route::get('/presensi/manual', [PresensiController::class, 'index'])->name('presensi.manual');
+        Route::get('/presensi/lembur/export', [PresensiLemburController::class, 'export'])->name('presensi.lembur.export');
+        Route::get('/presensi/lembur', [PresensiLemburController::class, 'index'])->name('presensi.lembur');
 
         // User Register
         Route::get('/user-register', [UserRegisterController::class, 'index'])->name('user-register.index');

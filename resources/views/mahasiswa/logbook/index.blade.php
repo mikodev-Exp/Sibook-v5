@@ -38,8 +38,29 @@
         if (jamSelesaiEl && !jamSelesaiEl.value) {
             this.setNow(jamSelesaiEl);
         }
+    },
+    handleEscape() {
+        if (this.showGuideBookModal) {
+            this.showGuideBookModal = false;
+            return;
+        }
+        if (this.showCreateModal) {
+            this.showCreateModal = false;
+            return;
+        }
+        if (this.showLanjutkanModal) {
+            this.showLanjutkanModal = false;
+            this.selectedDraft = null;
+            return;
+        }
+        if (this.showEditModal) {
+            this.showEditModal = false;
+            return;
+        }
     }
-}" class="max-w-6xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-0">
+}" 
+@keydown.escape.window="handleEscape()"
+class="max-w-6xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-0">
 
     {{-- Alerts & Notifications --}}
     @if(session('success'))
@@ -131,12 +152,31 @@
          @click="SiBookAsync.handleClick($event, 'mahasiswa-logbook-container')"
          class="bg-white rounded-3xl shadow-sm border border-zinc-200/80 overflow-hidden flex flex-col min-h-[520px]">
         
-        <div class="p-5 sm:p-8 border-b border-zinc-100 flex justify-between items-center">
+        <div class="p-5 sm:p-8 border-b border-zinc-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
             <div>
                 <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">LEDGER RECORDS</span>
                 <h2 class="text-base font-extrabold text-zinc-950 tracking-tight">Catatan Aktivitas Karya</h2>
             </div>
-            <span class="text-xs font-mono-tag text-zinc-400">CHRONOLOGICAL ORDER</span>
+            
+            <form method="GET" action="{{ route('mahasiswa.logbook.index') }}"
+                  @submit.prevent="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
+                  class="flex flex-wrap items-center gap-2 font-mono-tag text-xs">
+                <div class="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200/80 px-2 py-1 rounded-xl">
+                    <span class="text-[10px] text-zinc-400 uppercase font-semibold">Rentang:</span>
+                    <input type="date" name="tanggal_dari" value="{{ request('tanggal_dari') }}"
+                           @change="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
+                           title="Tanggal Dari"
+                           class="text-xs border-0 bg-transparent p-0 text-zinc-800 focus:ring-0">
+                    <span class="text-zinc-400 text-xs">s/d</span>
+                    <input type="date" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}"
+                           @change="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
+                           title="Tanggal Sampai"
+                           class="text-xs border-0 bg-transparent p-0 text-zinc-800 focus:ring-0">
+                </div>
+                @if(request('tanggal_dari') || request('tanggal_sampai'))
+                    <a href="{{ route('mahasiswa.logbook.index') }}" class="text-xs text-rose-500 hover:text-rose-700 underline font-semibold ml-1">RESET</a>
+                @endif
+            </form>
         </div>
 
         <div class="overflow-x-auto flex-1">
@@ -354,8 +394,9 @@
     {{-- ========================================================================= --}}
     <div x-show="showGuideBookModal" 
          x-cloak 
-         @keydown.escape.window="showGuideBookModal = false"
-         class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto bg-zinc-950/60 backdrop-blur-sm"
+         @click.self="showGuideBookModal = false"
+         class="fixed inset-0 z-[70] flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto bg-zinc-950/75 backdrop-blur-sm"
+         style="z-index: 70;"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0"
          x-transition:enter-end="opacity-100"
@@ -364,7 +405,6 @@
          x-transition:leave-end="opacity-0">
 
         <div class="bg-white rounded-3xl border border-zinc-200/80 shadow-2xl max-w-4xl w-full max-h-[94vh] sm:max-h-[88vh] flex flex-col overflow-hidden"
-             @click.outside="showGuideBookModal = false"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 scale-95 translate-y-2"
              x-transition:enter-end="opacity-100 scale-100 translate-y-0"
@@ -385,7 +425,7 @@
                     <p class="text-xs text-zinc-500 mt-0.5 truncate">Panduan memetakan kegiatan magang ke fase-fase proses bisnis statistik.</p>
                 </div>
                 <button type="button" 
-                        @click="showGuideBookModal = false"
+                        @click.stop="showGuideBookModal = false"
                         class="w-8 h-8 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-500 hover:text-zinc-900 flex items-center justify-center transition shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
@@ -866,7 +906,7 @@
                 <span class="text-[11px] font-mono-tag text-zinc-400 hidden sm:inline">BPS Kota Surabaya &bull; Panduan GSBPM</span>
                 <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                     <button type="button" 
-                            @click="showGuideBookModal = false"
+                            @click.stop="showGuideBookModal = false"
                             class="w-full sm:w-auto px-5 py-2 bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-mono-tag font-semibold rounded-xl transition shadow-xs">
                         Tutup Panduan
                     </button>
@@ -882,7 +922,7 @@
     {{-- ========================================================================= --}}
     <div x-show="showCreateModal" 
          x-cloak 
-         @keydown.escape.window="showCreateModal = false"
+         @click.self="showCreateModal = false"
          class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto bg-zinc-950/60 backdrop-blur-sm"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0"
@@ -892,7 +932,6 @@
          x-transition:leave-end="opacity-0">
 
         <div class="bg-white rounded-3xl border border-zinc-200/80 shadow-2xl max-w-2xl w-full max-h-[94vh] sm:max-h-[92vh] flex flex-col overflow-hidden"
-             @click.outside="showCreateModal = false"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 scale-95 translate-y-2"
              x-transition:enter-end="opacity-100 scale-100 translate-y-0"
@@ -948,7 +987,7 @@
                             </div>
                             <select name="jenis_gsbpm" required class="w-full text-xs font-mono-tag border border-zinc-200 rounded-xl px-3 py-2.5 bg-zinc-50/60 focus:bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950 transition">
                                 <option value="">-- Pilih Fase GSBPM --</option>
-                                @foreach(['Specify Needs', 'Design', 'Build', 'Collect', 'Process', 'Analyse', 'Disseminate', 'Evaluate'] as $g)
+                                @foreach(['Specify Needs', 'Design', 'Build', 'Collect', 'Process', 'Analyse', 'Disseminate', 'Evaluate', 'Lainnya'] as $g)
                                     <option value="{{ $g }}">{{ $g }}</option>
                                 @endforeach
                             </select>
@@ -1018,12 +1057,6 @@
                     <div class="flex items-center gap-2 w-full sm:w-auto">
                         <button type="submit" 
                                 name="is_selesai" 
-                                value="0"
-                                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-mono-tag font-semibold transition">
-                            Simpan Draf
-                        </button>
-                        <button type="submit" 
-                                name="is_selesai" 
                                 value="1"
                                 @click="autoFillSelesai($refs.createForm)"
                                 class="flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-mono-tag font-bold transition shadow-sm flex items-center justify-center gap-1.5">
@@ -1042,7 +1075,7 @@
     {{-- ========================================================================= --}}
     <div x-show="showLanjutkanModal" 
          x-cloak 
-         @keydown.escape.window="showLanjutkanModal = false; selectedDraft = null;"
+         @click.self="showLanjutkanModal = false; selectedDraft = null;"
          class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto bg-zinc-950/60 backdrop-blur-sm"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0"
@@ -1052,7 +1085,6 @@
          x-transition:leave-end="opacity-0">
 
         <div class="bg-white rounded-3xl border border-zinc-200/80 shadow-2xl max-w-2xl w-full max-h-[94vh] sm:max-h-[92vh] flex flex-col overflow-hidden"
-             @click.outside="showLanjutkanModal = false; selectedDraft = null;"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 scale-95 translate-y-2"
              x-transition:enter-end="opacity-100 scale-100 translate-y-0"
@@ -1233,12 +1265,6 @@
                         <div class="flex items-center gap-2 w-full sm:w-auto">
                             <button type="submit" 
                                     name="is_selesai" 
-                                    value="0"
-                                    class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-mono-tag font-semibold transition">
-                                Simpan Draf Lanjutan
-                            </button>
-                            <button type="submit" 
-                                    name="is_selesai" 
                                     value="1"
                                     @click="autoFillSelesai($refs.lanjutkanForm)"
                                     class="flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-mono-tag font-bold transition shadow-sm flex items-center justify-center gap-1.5">
@@ -1258,7 +1284,7 @@
     {{-- ========================================================================= --}}
     <div x-show="showEditModal" 
          x-cloak 
-         @keydown.escape.window="showEditModal = false"
+         @click.self="showEditModal = false"
          class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto bg-zinc-950/60 backdrop-blur-sm"
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0"
@@ -1268,7 +1294,6 @@
          x-transition:leave-end="opacity-0">
 
         <div class="bg-white rounded-3xl border border-zinc-200/80 shadow-2xl max-w-2xl w-full max-h-[94vh] sm:max-h-[92vh] flex flex-col overflow-hidden"
-             @click.outside="showEditModal = false"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 scale-95 translate-y-2"
              x-transition:enter-end="opacity-100 scale-100 translate-y-0"
@@ -1316,7 +1341,7 @@
                             </div>
                             <select name="jenis_gsbpm" x-model="editData.jenis_gsbpm" required class="w-full text-xs font-mono-tag border border-zinc-200 rounded-xl px-3 py-2.5 bg-zinc-50/60 focus:bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950 transition">
                                 <option value="">-- Pilih Fase GSBPM --</option>
-                                @foreach(['Specify Needs', 'Design', 'Build', 'Collect', 'Process', 'Analyse', 'Disseminate', 'Evaluate'] as $g)
+                                @foreach(['Specify Needs', 'Design', 'Build', 'Collect', 'Process', 'Analyse', 'Disseminate', 'Evaluate', 'Lainnya'] as $g)
                                     <option value="{{ $g }}">{{ $g }}</option>
                                 @endforeach
                             </select>
@@ -1383,12 +1408,6 @@
                     </button>
 
                     <div class="flex items-center gap-2 w-full sm:w-auto">
-                        <button type="submit" 
-                                name="is_selesai" 
-                                value="0"
-                                class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-mono-tag font-semibold transition">
-                            Simpan Draf
-                        </button>
                         <button type="submit" 
                                 name="is_selesai" 
                                 value="1"

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pendaftaran Magang - SiBook BPS Kota Surabaya</title>
+    <title>Pendaftaran Magang - Magistra BPS Kota Surabaya</title>
 
     <!-- Google Fonts Bunny: Figtree & Space Mono untuk estetika Gallery NFT -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -44,7 +44,7 @@
         {{-- Header Minimalis Placard --}}
         <div class="bg-white rounded-3xl border border-zinc-200/80 p-8 shadow-sm text-center relative overflow-hidden">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-mono-tag mb-4">
-                <span>SIBOOK [V5.0]</span>
+                <span>MAGISTRA [V5.0]</span>
                 <span class="text-zinc-300">•</span>
                 <span>BPS KOTA SURABAYA</span>
             </div>
@@ -242,7 +242,7 @@
                                 <label class="cursor-pointer">
                                     <input type="radio" name="status_konversi" value="0" required class="peer sr-only" {{ old('status_konversi') === '0' ? 'checked' : '' }}>
                                     <div class="px-3 py-2.5 text-center rounded-xl border border-zinc-200 text-xs font-medium text-zinc-600 transition peer-checked:border-zinc-950 peer-checked:bg-zinc-950 peer-checked:text-white">
-                                        Tidak (Reguler)
+                                        Tidak Konversi (Mandiri)
                                     </div>
                                 </label>
                             </div>
@@ -294,26 +294,28 @@
                             </div>
                         </div>
 
-                        {{-- BPJS --}}
-                        <div class="sm:col-span-2">
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Kepemilikan BPJS Ketenagakerjaan <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="grid grid-cols-2 gap-3">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="punya_bpjs" value="1" required class="peer sr-only" {{ old('punya_bpjs') === '1' ? 'checked' : '' }}>
-                                    <div class="px-4 py-2.5 text-center rounded-xl border border-zinc-200 text-xs font-medium text-zinc-600 transition peer-checked:border-zinc-950 peer-checked:bg-zinc-950 peer-checked:text-white">
-                                        Sudah Punya
-                                    </div>
+                        {{-- ASURANSI KEGIATAN --}}
+                        <div class="sm:col-span-2 space-y-4">
+                            <div>
+                                <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
+                                    ASURANSI KEGIATAN (SWASTA/PEMERINTAH) <span class="text-rose-500">*</span>
                                 </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="punya_bpjs" value="0" required class="peer sr-only" {{ old('punya_bpjs', '0') === '0' ? 'checked' : '' }}>
-                                    <div class="px-4 py-2.5 text-center rounded-xl border border-zinc-200 text-xs font-medium text-zinc-600 transition peer-checked:border-zinc-950 peer-checked:bg-zinc-950 peer-checked:text-white">
-                                        Belum Punya
-                                    </div>
-                                </label>
+                                <input type="text" name="asuransi_kegiatan" value="{{ old('asuransi_kegiatan') }}" required
+                                       placeholder="Contoh: BPJS Ketenagakerjaan / Asuransi Swasta / Asuransi Kampus"
+                                       class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
+                                @error('asuransi_kegiatan')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
                             </div>
-                            @error('punya_bpjs')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+
+                            <div>
+                                <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
+                                    Unggah Bukti Asuransi (Tautan Google Drive / URL Berkas) <span class="text-rose-500">*</span>
+                                </label>
+                                <input type="url" name="link_bukti_asuransi" value="{{ old('link_bukti_asuransi') }}" required
+                                       placeholder="https://drive.google.com/file/d/..."
+                                       class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
+                                <p class="text-[11px] text-zinc-400 mt-1 font-mono-tag">Pastikan akses link dapat dilihat publik/admin untuk verifikasi.</p>
+                                @error('link_bukti_asuransi')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -365,7 +367,7 @@
                     <div class="border-b border-zinc-100 pb-3 flex items-center justify-between">
                         <div>
                             <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">SECTION 04</span>
-                            <h2 class="text-sm font-bold uppercase tracking-wider text-zinc-950">Kredensial Akses Portal</h2>
+                            <h2 class="text-sm font-bold uppercase tracking-wider text-zinc-950">Pendaftaran Akun Sibook</h2>
                         </div>
                         <span class="text-[11px] font-mono-tag text-zinc-400">CREDENTIALS</span>
                     </div>
@@ -436,7 +438,7 @@
 
         {{-- Colophon Footer --}}
         <p class="text-center text-xs font-mono-tag text-zinc-400 pt-4">
-            &copy; {{ date('Y') }} SIBOOK [V5.0] • BADAN PUSAT STATISTIK KOTA SURABAYA
+            &copy; {{ date('Y') }} MAGISTRA [V5.0] • BADAN PUSAT STATISTIK KOTA SURABAYA
         </p>
 
     </div>

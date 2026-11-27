@@ -46,15 +46,11 @@ class PerizinanController extends Controller
             $urlBukti = Storage::url($path);
         }
 
-        if (!$urlBukti) {
-            return back()->withErrors(['bukti_file' => 'Wajib melampirkan berkas bukti atau tautan dokumen bukti izin.'])->withInput();
-        }
-
         Auth::user()->perizinans()->create([
             'tanggal_mulai'   => $request->tanggal_mulai,
             'tanggal_selesai' => $request->tanggal_selesai,
             'alasan'          => $request->alasan,
-            'url_bukti'       => $urlBukti,
+            'url_bukti'       => $urlBukti ?? '',
             'status'          => StatusPerizinan::Submitted,
         ]);
 

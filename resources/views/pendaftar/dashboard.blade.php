@@ -251,8 +251,13 @@
                         <dd class="font-medium text-zinc-900 text-right">{{ $user->mahasiswaProfile->device ?? 'Laptop Pribadi' }}</dd>
                     </div>
                     <div class="flex justify-between py-1 border-b border-zinc-50">
-                        <dt class="text-zinc-400 font-mono-tag">KEPEMILIKAN BPJS</dt>
-                        <dd class="font-mono-tag text-zinc-900 text-right">{{ $user->mahasiswaProfile->punya_bpjs ? 'YA' : 'TIDAK' }}</dd>
+                        <dt class="text-zinc-400 font-mono-tag">ASURANSI KEGIATAN</dt>
+                        <dd class="font-mono-tag text-zinc-900 text-right">
+                            {{ $user->mahasiswaProfile->asuransi_kegiatan ?? ($user->mahasiswaProfile->punya_bpjs ? 'BPJS KETENAGAKERJAAN' : 'TIDAK ADA') }}
+                            @if($user->mahasiswaProfile->link_bukti_asuransi)
+                                <a href="{{ $user->mahasiswaProfile->link_bukti_asuransi }}" target="_blank" class="block text-[10px] text-blue-600 hover:underline">[BUKTI]</a>
+                            @endif
+                        </dd>
                     </div>
                     <div class="flex justify-between py-1 border-b border-zinc-50">
                         <dt class="text-zinc-400 font-mono-tag">TANGGAL SUBMIT</dt>

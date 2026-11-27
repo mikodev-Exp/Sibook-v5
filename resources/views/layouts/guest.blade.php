@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'SIBOOK') }} - Portal Akses Terpadu</title>
+    <title>{{ config('app.name', 'Magistra') }} - Portal Akses Terpadu</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:300,400,500,600,700,800|space-mono:400,700&display=swap" rel="stylesheet" />
@@ -25,7 +25,7 @@
                 SB
             </div>
             <div class="flex items-baseline gap-2">
-                <span class="text-base font-extrabold tracking-tight text-zinc-950">SiBook</span>
+                <span class="text-base font-extrabold tracking-tight text-zinc-950">Magistra</span>
                 <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest hidden sm:inline-block">BPS SURABAYA</span>
             </div>
         </a>
@@ -44,7 +44,7 @@
 
     <!-- Footer Note -->
     <footer class="py-4 text-center text-xs font-mono-tag text-zinc-400 border-t border-zinc-200/60">
-        &copy; {{ date('Y') }} Badan Pusat Statistik Kota Surabaya • SIBOOK-V5
+        &copy; {{ date('Y') }} Badan Pusat Statistik Kota Surabaya • MAGISTRA-V5
     </footer>
 </body>
 </html>

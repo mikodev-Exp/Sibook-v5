@@ -29,6 +29,17 @@
             <span>Finalisasi Magang</span>
         </a>
 
+        <a href="{{ route('superuser.presensi.index') }}"
+           class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] transition-all duration-150
+                  {{ request()->routeIs('superuser.presensi.*') 
+                     ? 'bg-zinc-950 text-white font-semibold shadow-sm' 
+                     : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100/80 font-normal' }}">
+            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('superuser.presensi.*') ? 'text-white' : 'text-zinc-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Rekap Presensi</span>
+        </a>
+
         <a href="{{ route('superuser.pengaturan.index') }}"
            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] transition-all duration-150
                   {{ request()->routeIs('superuser.pengaturan.*') 

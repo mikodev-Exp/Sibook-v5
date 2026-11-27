@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class LogbookController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
         
@@ -19,11 +19,18 @@ class LogbookController extends Controller
         $belumSelesai = $user->logbooks()->where('status', 'draft')->count();
 
         // Ambil HANYA logbook induk (parent_id null), dan load data anaknya (children)
-        $riwayat = $user->logbooks()
+        $query = $user->logbooks()
             ->whereNull('parent_id') 
-            ->with('children')
-            ->orderBy('tanggal', 'desc')
-            ->paginate(10);
+            ->with('children');
+
+        if ($dari = $request->input('tanggal_dari')) {
+            $query->whereDate('tanggal', '>=', $dari);
+        }
+        if ($sampai = $request->input('tanggal_sampai')) {
+            $query->whereDate('tanggal', '<=', $sampai);
+        }
+
+        $riwayat = $query->orderBy('tanggal', 'desc')->paginate(10)->withQueryString();
 
         // Ambil seluruh draf proyek tertunda untuk modal "Lanjutkan Proyek"
         $drafts = $user->logbooks()

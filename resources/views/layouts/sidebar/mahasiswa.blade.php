@@ -26,14 +26,27 @@
         {{-- Presensi --}}
         <a href="{{ route('mahasiswa.presensi.index') }}"
            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] transition-all duration-150
-                  {{ request()->routeIs('mahasiswa.presensi.*') 
+                  {{ request()->routeIs('mahasiswa.presensi.index') 
                      ? 'bg-zinc-950 text-white font-semibold shadow-sm' 
                      : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100/80 font-normal' }}">
-            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('mahasiswa.presensi.*') ? 'text-white' : 'text-zinc-400' }}" 
+            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('mahasiswa.presensi.index') ? 'text-white' : 'text-zinc-400' }}" 
                  fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span>Presensi Harian</span>
+        </a>
+
+        {{-- Presensi Lembur --}}
+        <a href="{{ route('mahasiswa.presensi-lembur.index') }}"
+           class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] transition-all duration-150
+                  {{ request()->routeIs('mahasiswa.presensi-lembur.*') 
+                     ? 'bg-zinc-950 text-white font-semibold shadow-sm' 
+                     : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100/80 font-normal' }}">
+            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('mahasiswa.presensi-lembur.*') ? 'text-white' : 'text-zinc-400' }}" 
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span>Presensi Lembur</span>
         </a>
 
         {{-- Logbook --}}
@@ -67,7 +80,7 @@
                      fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
-                <span>Izin / Absence Pass</span>
+                <span>Pengajuan Izin</span>
             </div>
             @if($pendingIzin > 0)
                 <span class="font-mono-tag text-[10.5px] px-2 py-0.5 rounded-full {{ request()->routeIs('mahasiswa.perizinan.*') ? 'bg-white/20 text-white' : 'bg-blue-100 text-blue-800 border border-blue-200' }}">

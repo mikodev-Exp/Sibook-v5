@@ -44,12 +44,17 @@ class PresensiController extends Controller
 
     public function export(Request $request, ExportRekapService $exportService)
     {
+        $termasukLembur = $request->boolean('termasuk_lembur');
+
+        // Jika mahasiswa spesifik dipilih, ekspor dengan format khusus sesuai template rekap_kehadiran.xlsx
+        if ($userId = $request->input('user_id')) {
+            $user = User::with(['mahasiswaProfile', 'magang', 'presensis', 'presensiLemburs', 'perizinans'])->findOrFail($userId);
+            return $exportService->exportRekapKehadiranCustom($user, $termasukLembur, $request->input('bulan'), $request->input('tanggal'));
+        }
+
         $query = Presensi::with(['user.mahasiswaProfile']);
 
-        // Filter berdasarkan Mahasiswa terpilih untuk diekspor
-        if ($userId = $request->input('user_id')) {
-            $query->where('user_id', $userId);
-        } elseif ($search = $request->input('search')) {
+        if ($search = $request->input('search')) {
             $query->whereHas('user', function ($uq) use ($search) {
                 $uq->where('name', 'like', "%{$search}%");
             });
@@ -65,6 +70,6 @@ class PresensiController extends Controller
 
         $presensis = $query->orderBy('tanggal', 'desc')->orderBy('jam_masuk', 'desc')->get();
 
-        return $exportService->exportPresensi($presensis);
+        return $exportService->exportPresensi($presensis, $termasukLembur);
     }
 }

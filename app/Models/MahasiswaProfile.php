@@ -10,7 +10,9 @@ class MahasiswaProfile extends Model
     protected $fillable = [
         'user_id', 'nim', 'universitas', 'program_studi', 'jurusan', 'no_hp', 'angkatan',
         'jenis_kelamin', 'link_pasfoto', 'username_ig', 'status_konversi', 'device', 'punya_bpjs',
+        'asuransi_kegiatan', 'link_bukti_asuransi',
         'nama_dosen_pembimbing', 'no_hp_dosen_pembimbing',
+        'nilai_rangkuman', 'catatan_wawancara',
     ];
 
     public function user(): BelongsTo

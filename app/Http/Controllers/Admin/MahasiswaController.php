@@ -105,11 +105,12 @@ class MahasiswaController extends Controller
     }
 
     /**
-     * Export file Excel rekap laporan individu mahasiswa
+     * Export file Excel rekap laporan individu mahasiswa sesuai format template resmi
      */
     public function exportLaporan(User $user, Request $request, ExportRekapService $exportService)
     {
-        return $exportService->exportLaporanMahasiswa($user, $request->input('bulan'));
+        $termasukLembur = $request->boolean('termasuk_lembur', true);
+        return $exportService->exportRekapKehadiranCustom($user, $termasukLembur, $request->input('bulan'));
     }
 
     /**

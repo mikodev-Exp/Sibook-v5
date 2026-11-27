@@ -279,12 +279,25 @@
             
             <form method="GET" action="{{ url()->current() }}" 
                   @submit.prevent="SiBookAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
-                  class="flex items-center gap-2 font-mono-tag text-xs">
-                <input type="month" name="bulan" value="{{ request('bulan', now()->format('Y-m')) }}"
+                  class="flex flex-wrap items-center gap-2 font-mono-tag text-xs">
+                <div class="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200/80 px-2 py-1 rounded-xl">
+                    <span class="text-[10px] text-zinc-400 uppercase font-semibold">Rentang:</span>
+                    <input type="date" name="tanggal_dari" value="{{ request('tanggal_dari') }}"
+                           @change="SiBookAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
+                           title="Tanggal Mulai"
+                           class="text-xs border-0 bg-transparent p-0 text-zinc-800 focus:ring-0">
+                    <span class="text-zinc-400 text-xs">s/d</span>
+                    <input type="date" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}"
+                           @change="SiBookAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
+                           title="Tanggal Selesai"
+                           class="text-xs border-0 bg-transparent p-0 text-zinc-800 focus:ring-0">
+                </div>
+                <input type="month" name="bulan" value="{{ request('bulan') }}"
                        @change="SiBookAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
-                       class="text-xs border border-zinc-200 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 cursor-pointer text-zinc-800">
-                @if(request('bulan'))
-                    <a href="{{ url()->current() }}" class="text-xs text-zinc-400 hover:text-zinc-900 underline">RESET</a>
+                       title="Filter per Bulan"
+                       class="text-xs border border-zinc-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 cursor-pointer text-zinc-800">
+                @if(request('bulan') || request('tanggal_dari') || request('tanggal_sampai'))
+                    <a href="{{ url()->current() }}" class="text-xs text-rose-500 hover:text-rose-700 underline font-semibold ml-1">RESET</a>
                 @endif
             </form>
         </div>

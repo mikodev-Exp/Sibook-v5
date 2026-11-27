@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Alur Pengajuan & Kurasi Magang - SIBOOK BPS Kota Surabaya</title>
+    <title>Alur Pengajuan & Kurasi Magang - MAGISTRA BPS Kota Surabaya</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:300,400,500,600,700,800|space-mono:400,700&display=swap" rel="stylesheet" />
@@ -22,7 +22,7 @@
                 <div class="w-8 h-8 rounded-lg bg-zinc-950 text-white flex items-center justify-center font-bold text-xs">
                     SB
                 </div>
-                <span class="text-base font-extrabold tracking-tight text-zinc-950">SIBOOK-V5</span>
+                <span class="text-base font-extrabold tracking-tight text-zinc-950">MAGISTRA-V5</span>
             </a>
             <a href="{{ route('home') }}" class="text-xs font-mono-tag text-zinc-600 hover:text-zinc-950 flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
@@ -106,7 +106,7 @@
 
     <!-- Footer -->
     <footer class="py-8 border-t border-zinc-200 text-center text-xs font-mono-tag text-zinc-400">
-        &copy; {{ date('Y') }} BPS Kota Surabaya. Sistem Informasi Buku Magang SIBOOK-V5.
+        &copy; {{ date('Y') }} BPS Kota Surabaya. Sistem Informasi Manajemen Magang MAGISTRA-V5.
     </footer>
 </body>
 </html>

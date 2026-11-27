@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - {{ config('app.name', 'SiBook') }}</title>
+    <title>@yield('title', 'Dashboard') - {{ config('app.name', 'Magistra') }}</title>
 
     <!-- Typography: Figtree & Space Mono untuk estetika galeri modern & kuratorial -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -45,7 +45,7 @@
                 </div>
                 <div class="flex items-baseline gap-2">
                     <span class="text-[17px] font-extrabold tracking-tight text-zinc-950">
-                        SiBook
+                        Magistra
                     </span>
                     <span class="hidden sm:inline-block text-[10px] font-mono-tag uppercase tracking-wider px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-zinc-200/60">
                         {{ match($role ?? '') {

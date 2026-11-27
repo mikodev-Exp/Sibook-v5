@@ -108,7 +108,7 @@
                      fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                 </svg>
-                <span>Perizinan</span>
+                <span>Pengajuan Izin</span>
             </div>
             @if($perizinanPendingCount > 0)
                 <span class="font-mono-tag text-[10.5px] px-2 py-0.5 rounded-full {{ request()->routeIs('admin.perizinan.*') ? 'bg-white/20 text-white' : 'bg-orange-100 text-orange-800 border border-orange-200' }}">
@@ -128,6 +128,19 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
             </svg>
             <span>Rekap Presensi</span>
+        </a>
+
+        {{-- Presensi Lembur --}}
+        <a href="{{ route('admin.presensi.lembur') }}"
+           class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] transition-all duration-150
+                  {{ request()->routeIs('admin.presensi.lembur*') 
+                     ? 'bg-zinc-950 text-white font-semibold shadow-sm' 
+                     : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100/80 font-normal' }}">
+            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('admin.presensi.lembur*') ? 'text-white' : 'text-zinc-400' }}" 
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Presensi Lembur</span>
         </a>
 
         {{-- Presensi Manual --}}

@@ -11,7 +11,7 @@
             <div class="inline-flex items-center gap-2 text-xs font-mono-tag text-zinc-400 uppercase tracking-widest mb-1.5">
                 <span>PERMISSION PROTOCOL</span>
             </div>
-            <h1 class="text-3xl font-extrabold text-zinc-950 tracking-tight">Perizinan &amp; Dispensasi</h1>
+            <h1 class="text-3xl font-extrabold text-zinc-950 tracking-tight">Pengajuan Izin &amp; Dispensasi</h1>
             <p class="text-xs text-zinc-500 mt-1">Ajukan permohonan izin atau sakit serta pantau status kurasi persetujuannya.</p>
         </div>
 
@@ -71,25 +71,6 @@
                         <textarea name="alasan" rows="3" required placeholder="Jelaskan alasan izin / sakit secara rinci..."
                                   class="w-full text-xs border border-zinc-200 rounded-xl p-3.5 text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950">{{ old('alasan') }}</textarea>
                         @error('alasan')
-                            <p class="text-[11px] text-rose-600 mt-1 font-mono-tag">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">Unggah Surat Bukti (PDF / Foto)</label>
-                        <input type="file" name="bukti_file" accept=".pdf,.jpg,.jpeg,.png"
-                               class="w-full text-xs text-zinc-500 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-mono-tag file:font-semibold file:bg-zinc-100 file:text-zinc-800 hover:file:bg-zinc-200 cursor-pointer">
-                        <p class="text-[11px] font-mono-tag text-zinc-400 mt-1">MAKS. 5MB (PDF, PNG, JPG)</p>
-                        @error('bukti_file')
-                            <p class="text-[11px] text-rose-600 mt-1 font-mono-tag">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div class="pt-1">
-                        <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">Atau Tautan Dokumen Eksternal</label>
-                        <input type="url" name="url_bukti" value="{{ old('url_bukti') }}" placeholder="https://drive.google.com/..."
-                               class="w-full text-xs font-mono-tag border border-zinc-200 rounded-xl px-3.5 py-2.5 text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950">
-                        @error('url_bukti')
                             <p class="text-[11px] text-rose-600 mt-1 font-mono-tag">{{ $message }}</p>
                         @enderror
                     </div>

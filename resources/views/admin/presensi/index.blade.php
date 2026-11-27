@@ -19,6 +19,24 @@
         Presensi Magang
     </h1>
 
+    {{-- Tab Navigasi Presensi: Reguler vs Lembur --}}
+    <div class="flex items-center gap-2 border-b border-gray-200 pb-1">
+        <a href="{{ route('admin.presensi.index') }}" 
+           class="inline-flex items-center gap-2 px-4 py-2 border-b-2 border-orange-600 text-xs font-bold text-orange-600">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+            <span>Presensi Reguler</span>
+        </a>
+        <a href="{{ route('admin.presensi.lembur') }}" 
+           class="inline-flex items-center gap-2 px-4 py-2 border-b-2 border-transparent text-xs font-medium text-gray-500 hover:text-gray-900 hover:border-gray-300 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Presensi Lembur</span>
+        </a>
+    </div>
+
     {{-- Card Tabel Utama --}}
     <div id="presensi-table-container"
          data-async-container
@@ -87,8 +105,19 @@
                                class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500 transition shadow-sm">
                     </div>
 
+                    {{-- Opsi Sertakan Rekap Lembur --}}
+                    <label class="inline-flex items-center gap-1.5 text-xs text-gray-700 font-medium cursor-pointer select-none px-2 py-1 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition">
+                        <input type="checkbox" 
+                               name="termasuk_lembur" 
+                               value="1" 
+                               {{ request('termasuk_lembur') ? 'checked' : '' }}
+                               @change="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
+                               class="rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                        <span>Termasuk Lembur</span>
+                    </label>
+
                     {{-- Reset Filter --}}
-                    @if(request('user_id') || request('tanggal') || request('status') || request('search'))
+                    @if(request('user_id') || request('tanggal') || request('status') || request('search') || request('termasuk_lembur'))
                         <a href="{{ route('admin.presensi.index') }}" 
                            class="text-xs font-semibold text-rose-600 hover:text-rose-800 underline px-1">
                             Reset

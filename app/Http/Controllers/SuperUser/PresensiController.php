@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Http\Controllers\SuperUser;
+
+use App\Http\Controllers\Controller;
+use App\Models\Presensi;
+use App\Models\User;
+use App\Services\ExportRekapService;
+use Illuminate\Http\Request;
+
+class PresensiController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = Presensi::with(['user.mahasiswaProfile']);
+
+        if ($userId = $request->input('user_id')) {
+            $query->where('user_id', $userId);
+        } elseif ($search = $request->input('search')) {
+            $query->whereHas('user', function ($uq) use ($search) {
+                $uq->where('name', 'like', "%{$search}%");
+            });
+        }
+
+        if ($tanggal = $request->input('tanggal')) {
+            $query->whereDate('tanggal', $tanggal);
+        }
+
+        if ($status = $request->input('status')) {
+            $query->where('status', $status);
+        }
+
+        $presensis = $query->orderBy('tanggal', 'desc')->orderBy('jam_masuk', 'desc')->paginate(15)->withQueryString();
+
+        $daftarMahasiswa = User::role('mahasiswa')
+            ->with('mahasiswaProfile')
+            ->orderBy('name', 'asc')
+            ->get();
+
+        return view('superuser.presensi.index', compact('presensis', 'daftarMahasiswa'));
+    }
+
+    public function export(Request $request, ExportRekapService $exportService)
+    {
+        $termasukLembur = $request->boolean('termasuk_lembur');
+
+        if ($userId = $request->input('user_id')) {
+            $user = User::with(['mahasiswaProfile', 'magang', 'presensis', 'presensiLemburs', 'perizinans'])->findOrFail($userId);
+            return $exportService->exportRekapKehadiranCustom($user, $termasukLembur, $request->input('bulan'), $request->input('tanggal'));
+        }
+
+        $query = Presensi::with(['user.mahasiswaProfile']);
+
+        if ($search = $request->input('search')) {
+            $query->whereHas('user', function ($uq) use ($search) {
+                $uq->where('name', 'like', "%{$search}%");
+            });
+        }
+
+        if ($tanggal = $request->input('tanggal')) {
+            $query->whereDate('tanggal', $tanggal);
+        }
+
+        if ($status = $request->input('status')) {
+            $query->where('status', $status);
+        }
+
+        $presensis = $query->orderBy('tanggal', 'desc')->orderBy('jam_masuk', 'desc')->get();
+
+        return $exportService->exportPresensi($presensis, $termasukLembur);
+    }
+}

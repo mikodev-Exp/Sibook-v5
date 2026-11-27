@@ -38,7 +38,9 @@ class RegisterController extends Controller
             'tanggal_mulai' => 'required|date',
             'tanggal_selesai' => 'required|date|after:tanggal_mulai',
             'device' => 'required|string|max:255',
-            'punya_bpjs' => 'required|in:0,1',
+            'asuransi_kegiatan' => 'required|string|max:255',
+            'link_bukti_asuransi' => 'required|url|max:2048',
+            'punya_bpjs' => 'nullable',
             'dokumen' => 'required|file|mimes:pdf,zip,rar|max:5120', // Maks 5MB
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
@@ -89,7 +91,9 @@ class RegisterController extends Controller
                 'username_ig' => $request->username_ig,
                 'status_konversi' => $statusKonversi,
                 'device' => $request->device,
-                'punya_bpjs' => $request->boolean('punya_bpjs'),
+                'punya_bpjs' => $request->has('punya_bpjs') ? $request->boolean('punya_bpjs') : true,
+                'asuransi_kegiatan' => $request->asuransi_kegiatan,
+                'link_bukti_asuransi' => $request->link_bukti_asuransi,
             ]);
 
             // 3. Buat Permohonan Magang

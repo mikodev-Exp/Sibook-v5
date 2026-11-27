@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SIBOOK - Sistem Informasi Buku Magang BPS Kota Surabaya</title>
+    <title>MAGISTRA - Sistem Informasi Manajemen Magang BPS Kota Surabaya</title>
 
     <!-- Typography: Figtree & Space Mono untuk estetika galeri seni & kuratorial -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -126,7 +126,7 @@ class="bg-[#FAFAFA] text-[#09090B] flex flex-col min-h-screen antialiased select
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="text-lg font-extrabold tracking-tight text-zinc-950">SIBOOK</span>
+                        <span class="text-lg font-extrabold tracking-tight text-zinc-950">MAGISTRA</span>
                         <span class="text-[10px] font-mono-tag px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600 border border-zinc-200/80 font-bold">V5.0</span>
                     </div>
                     <p class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest leading-none">BPS Kota Surabaya</p>
@@ -696,13 +696,13 @@ class="bg-[#FAFAFA] text-[#09090B] flex flex-col min-h-screen antialiased select
                     SB
                 </div>
                 <div>
-                    <span class="text-white font-bold tracking-tight block">SIBOOK-V5</span>
+                    <span class="text-white font-bold tracking-tight block">MAGISTRA-V5</span>
                     <span class="text-[10px] text-zinc-500">Badan Pusat Statistik Kota Surabaya</span>
                 </div>
             </div>
 
             <p class="text-zinc-500 text-[11px] leading-relaxed">
-                &copy; {{ date('Y') }} BPS Kota Surabaya. Sistem Informasi Buku Magang.<br>
+                &copy; {{ date('Y') }} BPS Kota Surabaya. Sistem Informasi Manajemen Magang.<br>
                 All rights reserved. Digital Provenance Edition.
             </p>
 

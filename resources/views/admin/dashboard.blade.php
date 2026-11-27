@@ -37,7 +37,7 @@
             <div class="space-y-2">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200/80 text-[11px] font-mono-tag text-zinc-700">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>CURATOR DESK // SIBOOK [V5.0]</span>
+                    <span>CURATOR DESK // MAGISTRA [V5.0]</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-950 tracking-tight">
                     <span x-text="greeting">Selamat Bekerja</span>, {{ auth()->user()->name }}
