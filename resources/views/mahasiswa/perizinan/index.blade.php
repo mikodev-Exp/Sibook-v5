@@ -85,14 +85,15 @@
                         @enderror
                     </div>
 
-                    <div class="pt-1">
+                    <!-- Tautan Dokumen Eksternal -->
+                    <!--<div class="pt-1">
                         <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">Atau Tautan Dokumen Eksternal</label>
                         <input type="url" name="url_bukti" value="{{ old('url_bukti') }}" placeholder="https://drive.google.com/..."
                                class="w-full text-xs font-mono-tag border border-zinc-200 rounded-xl px-3.5 py-2.5 text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950">
                         @error('url_bukti')
                             <p class="text-[11px] text-rose-600 mt-1 font-mono-tag">{{ $message }}</p>
                         @enderror
-                    </div>
+                    </div>-->
 
                     <button type="submit"
                             class="w-full py-3 px-4 bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-mono-tag font-semibold rounded-xl transition shadow-sm hover:shadow">

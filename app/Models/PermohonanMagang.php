@@ -23,6 +23,9 @@ class PermohonanMagang extends Model
         'status_ujian_esai', 
         'status_ujian_tulis', 
         'status_interview',
+        'token_ujian',
+        'token_verified_at',
+        'nilai_esai', 'nilai_tulis', 'nilai_interview',
     ];
 
     protected function casts(): array

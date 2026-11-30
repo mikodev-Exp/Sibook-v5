@@ -235,6 +235,10 @@ class="bg-[#FAFAFA] text-[#09090B] flex flex-col min-h-screen antialiased select
                                     <span>Ajukan Permohonan Sekarang</span>
                                     <span class="font-mono-tag text-[11px] text-white/80">[PASS #MINT]</span>
                                 </a>
+                                <a href="{{ route('pendaftar.login') }}" class="text-sm font-semibold text-gray-600 hover:text-blue-600 underline flex items-center gap-1 mt-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+                                    Sudah mendaftar? Cek Status Pendaftaran
+                                </a>
                             @endguest
                             <a href="#kuota-magang" 
                                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-zinc-100 text-zinc-800 border border-zinc-200/80 rounded-xl hover:bg-zinc-200/80 transition-all font-semibold text-xs text-center">

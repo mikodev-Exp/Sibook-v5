@@ -25,22 +25,22 @@
 
             <div>
                 @if($permohonan)
-                    @if($permohonan->status === 'submitted')
+                    @if($permohonan->status === \App\Enums\StatusPermohonan::Submitted)
                         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono-tag font-bold bg-amber-950/80 text-amber-300 border border-amber-500/30">
                             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                             STATUS: REVIEW ADMIN
                         </span>
-                    @elseif($permohonan->status === 'reviewed_by_admin')
+                    @elseif($permohonan->status === \App\Enums\StatusPermohonan::ReviewedByAdmin)
                         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono-tag font-bold bg-blue-950/80 text-blue-300 border border-blue-500/30">
                             <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
                             STATUS: FINALISASI SUPER USER
                         </span>
-                    @elseif($permohonan->status === 'approved')
+                    @elseif($permohonan->status === \App\Enums\StatusPermohonan::Approved)
                         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono-tag font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/30">
                             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                             STATUS: DISETUJUI (MAGANG AKTIF)
                         </span>
-                    @elseif($permohonan->status === 'rejected')
+                    @elseif($permohonan->status === \App\Enums\StatusPermohonan::Rejected)
                         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono-tag font-bold bg-rose-950/80 text-rose-300 border border-rose-500/30">
                             <span class="w-2 h-2 rounded-full bg-rose-400"></span>
                             STATUS: DITOLAK
@@ -92,12 +92,12 @@
             $pSt = $permohonan->status;
             // Tahap 1: Diajukan, Tahap 2: Ditinjau Admin, Tahap 3: Ditinjau Super Admin, Tahap 4: Keputusan Akhir
             $pStep = match($pSt) {
-                'draft'             => 1,
-                'submitted'         => 2, // Berkas diajukan, sedang ditinjau Admin
-                'reviewed_by_admin' => 3, // Lolos admin, sedang ditinjau Super Admin
-                'approved'          => 4, // Disetujui
-                'rejected'          => ($permohonan->approved_by ? 3 : 2), // Ditolak di admin atau super admin
-                default             => 1,
+                \App\Enums\StatusPermohonan::Draft           => 1,
+                \App\Enums\StatusPermohonan::Submitted       => 2, // Berkas diajukan, sedang ditinjau Admin
+                \App\Enums\StatusPermohonan::ReviewedByAdmin => 3, // Lolos admin, sedang ditinjau Super Admin
+                \App\Enums\StatusPermohonan::Approved        => 4, // Disetujui
+                \App\Enums\StatusPermohonan::Rejected        => ($permohonan->approved_by ? 3 : 2), // Ditolak di admin atau super admin
+                default                                      => 1,
             };
 
             $pipelineStages = [
@@ -105,8 +105,8 @@
                 2 => ['title' => 'Ditinjau Admin', 'desc' => 'Verifikasi kelayakan berkas'],
                 3 => ['title' => 'Ditinjau Super Admin', 'desc' => 'Evaluasi kelayakan akhir'],
                 4 => [
-                    'title' => $pSt === 'approved' ? 'Disetujui' : ($pSt === 'rejected' ? 'Ditolak' : 'Keputusan Akhir'),
-                    'desc'  => $pSt === 'approved' ? 'Resmi menjadi mahasiswa magang' : ($pSt === 'rejected' ? 'Permohonan tidak lolos' : 'Disetujui / Ditolak')
+                    'title' => $pSt === \App\Enums\StatusPermohonan::Approved ? 'Disetujui' : ($pSt === \App\Enums\StatusPermohonan::Rejected ? 'Ditolak' : 'Keputusan Akhir'),
+                    'desc'  => $pSt === \App\Enums\StatusPermohonan::Approved ? 'Resmi menjadi mahasiswa magang' : ($pSt === \App\Enums\StatusPermohonan::Rejected ? 'Permohonan tidak lolos' : 'Disetujui / Ditolak')
                 ],
             ];
         @endphp
@@ -129,7 +129,7 @@
                         $isCur  = false;
                         $isFail = false;
 
-                        if ($pSt === 'rejected') {
+                        if ($pSt === \App\Enums\StatusPermohonan::Rejected) {
                             if ($sNum < $pStep) {
                                 $isPast = true;
                             } elseif ($sNum === $pStep) {
@@ -216,12 +216,6 @@
                         <dt class="text-zinc-400 font-mono-tag">INSTAGRAM</dt>
                         <dd class="font-mono-tag text-zinc-900 text-right">{{ $user->mahasiswaProfile->username_ig ? '@'.$user->mahasiswaProfile->username_ig : '-' }}</dd>
                     </div>
-                    @if(!empty($user->mahasiswaProfile->nama_dosen_pembimbing))
-                        <div class="flex justify-between py-1 border-b border-zinc-50">
-                            <dt class="text-zinc-400 font-mono-tag">DOSEN PEMBIMBING</dt>
-                            <dd class="font-medium text-zinc-900 text-right">{{ $user->mahasiswaProfile->nama_dosen_pembimbing }}</dd>
-                        </div>
-                    @endif
                 </dl>
             </div>
 
@@ -275,55 +269,76 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {{-- Ujian Esai --}}
-                <div class="p-4 rounded-2xl border border-zinc-200/80 bg-zinc-50/50 flex items-center justify-between font-mono-tag">
-                    <div>
-                        <span class="text-[10px] text-zinc-400 block uppercase">STAGE 01</span>
-                        <span class="text-xs font-bold text-zinc-900">Ujian Esai</span>
+                <!-- Ujian Esai -->
+                <div class="flex items-center justify-between p-4 border border-gray-100 rounded-2xl bg-gray-50">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-blue-600 font-bold">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Ujian Esai</h4>
+                            <p class="text-xs text-gray-500">Mengukur kemampuan berpikir kritis.</p>
+                        </div>
                     </div>
-                    @if($permohonan->status_ujian_esai === 'lulus')
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">LULUS</span>
-                    @elseif($permohonan->status_ujian_esai === 'gagal')
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">GAGAL</span>
-                    @else
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-200 text-zinc-700">MENUNGGU</span>
-                    @endif
+                    <div class="text-right">
+                        @if($permohonan->status_ujian_esai === 'lulus')
+                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">Lulus</span>
+                            <p class="text-xs font-bold text-gray-800 mt-1">Nilai: {{ $permohonan->nilai_esai ?? '-' }}</p>
+                        @elseif($permohonan->status_ujian_esai === 'gagal')
+                            <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full">Gagal</span>
+                            <p class="text-xs font-bold text-gray-800 mt-1">Nilai: {{ $permohonan->nilai_esai ?? '-' }}</p>
+                        @else
+                            <a href="{{ route('pendaftar.ujian.index') }}" class="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-lg hover:bg-blue-700">Kerjakan</a>
+                        @endif
+                    </div>
                 </div>
 
-                {{-- Ujian Tulis --}}
-                <div class="p-4 rounded-2xl border border-zinc-200/80 bg-zinc-50/50 flex items-center justify-between font-mono-tag">
-                    <div>
-                        <span class="text-[10px] text-zinc-400 block uppercase">STAGE 02</span>
-                        <span class="text-xs font-bold text-zinc-900">Ujian Tulis</span>
+                <!-- Ujian Tulis -->
+                <div class="flex items-center justify-between p-4 border border-gray-100 rounded-2xl bg-gray-50">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-blue-600 font-bold">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Ujian Tulis</h4>
+                            <p class="text-xs text-gray-500">Mengukur pemahaman dasar bidang.</p>
+                        </div>
                     </div>
-                    @if($permohonan->status_ujian_tulis === 'lulus')
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">LULUS</span>
-                    @elseif($permohonan->status_ujian_tulis === 'gagal')
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">GAGAL</span>
-                    @else
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-200 text-zinc-700">MENUNGGU</span>
-                    @endif
+                    <div class="text-right">
+                        @if($permohonan->status_ujian_tulis === 'lulus')
+                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">Lulus</span>
+                            <p class="text-xs font-bold text-gray-800 mt-1">Nilai: {{ $permohonan->nilai_tulis ?? '-' }}</p>
+                        @elseif($permohonan->status_ujian_tulis === 'gagal')
+                            <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full">Gagal</span>
+                            <p class="text-xs font-bold text-gray-800 mt-1">Nilai: {{ $permohonan->nilai_tulis ?? '-' }}</p>
+                        @else
+                            <a href="{{ route('pendaftar.ujian.index') }}" class="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-lg hover:bg-blue-700">Kerjakan</a>
+                        @endif
+                    </div>
                 </div>
 
-                {{-- Interview --}}
-                <div class="p-4 rounded-2xl border border-zinc-200/80 bg-zinc-50/50 flex items-center justify-between font-mono-tag">
-                    <div>
-                        <span class="text-[10px] text-zinc-400 block uppercase">STAGE 03</span>
-                        <span class="text-xs font-bold text-zinc-900">Wawancara</span>
+                <!-- Interview -->
+                <div class="flex items-center justify-between p-4 border border-gray-100 rounded-2xl bg-gray-50">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-blue-600 font-bold">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">Wawancara Kurasi</h4>
+                            <p class="text-xs text-gray-500">Wawancara akhir dengan Admin.</p>
+                        </div>
                     </div>
-                    @if($permohonan->status_interview === 'lulus')
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">LULUS</span>
-                    @elseif($permohonan->status_interview === 'gagal')
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">GAGAL</span>
-                    @else
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-200 text-zinc-700">MENUNGGU</span>
-                    @endif
+                    <div class="text-right">
+                        @if($permohonan->status_interview === 'lulus')
+                            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">Lulus</span>
+                            <p class="text-xs font-bold text-gray-800 mt-1">Nilai: {{ $permohonan->nilai_interview ?? '-' }}</p>
+                        @elseif($permohonan->status_interview === 'gagal')
+                            <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full">Gagal</span>
+                            <p class="text-xs font-bold text-gray-800 mt-1">Nilai: {{ $permohonan->nilai_interview ?? '-' }}</p>
+                        @else
+                            <a href="{{ route('pendaftar.ujian.index') }}" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 text-xs font-bold rounded-lg hover:bg-gray-50">Lihat Kontak</a>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
 
         {{-- Notifikasi Status Peninjauan --}}
-        @if($permohonan->status === 'submitted' || $permohonan->status === 'reviewed_by_admin')
+        @if($permohonan->status === \App\Enums\StatusPermohonan::Submitted || $permohonan->status === \App\Enums\StatusPermohonan::ReviewedByAdmin)
             <div class="p-5 rounded-2xl bg-zinc-900 text-white border border-zinc-800 flex items-start gap-4">
                 <div class="w-8 h-8 rounded-xl bg-zinc-800 flex items-center justify-center shrink-0 mt-0.5">
                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -335,7 +350,7 @@
                     </p>
                 </div>
             </div>
-        @elseif($permohonan->status === 'rejected')
+        @elseif($permohonan->status === \App\Enums\StatusPermohonan::Rejected)
             <div class="p-5 rounded-2xl bg-rose-50 text-rose-900 border border-rose-200 flex items-start gap-4">
                 <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm shrink-0">
                     ✕
@@ -343,7 +358,7 @@
                 <div>
                     <h4 class="text-xs font-bold font-mono-tag uppercase text-rose-800">Permohonan Tidak Diterima</h4>
                     <p class="text-xs text-rose-700 mt-1 leading-relaxed">
-                        Catatan Admin: {{ $permohonan->catatan_admin ?? 'Kapasitas kuota untuk jurusan terkait telah penuh atau berkas belum memenuhi kualifikasi.' }}
+                        Catatan Admin: {{ $permohonan->catatan_admin ?? $permohonan->catatan_superuser ?? 'Kapasitas kuota untuk jurusan terkait telah penuh atau berkas belum memenuhi kualifikasi.' }}
                     </p>
                 </div>
             </div>

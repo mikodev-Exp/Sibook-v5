@@ -8,6 +8,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/alur', 'public.alur')->name('alur');
 
+// --- INI YANG BARU DITAMBAHKAN ---
+Route::get('/login-pendaftar', function () {
+    return view('auth.login-pendaftar');
+})->name('pendaftar.login');
+// ---------------------------------
+
 Route::get('/dashboard', DashboardRedirectController::class)
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
