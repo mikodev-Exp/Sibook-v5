@@ -26,6 +26,10 @@ class PresensiController extends Controller
             $query->whereDate('tanggal', $tanggal);
         }
 
+        if ($bulan = $request->input('bulan')) {
+            $query->where('tanggal', 'like', "{$bulan}%");
+        }
+
         if ($status = $request->input('status')) {
             $query->where('status', $status);
         }
@@ -61,6 +65,10 @@ class PresensiController extends Controller
             $query->whereDate('tanggal', $tanggal);
         }
 
+        if ($bulan = $request->input('bulan')) {
+            $query->where('tanggal', 'like', "{$bulan}%");
+        }
+
         if ($status = $request->input('status')) {
             $query->where('status', $status);
         }
@@ -68,5 +76,25 @@ class PresensiController extends Controller
         $presensis = $query->orderBy('tanggal', 'desc')->orderBy('jam_masuk', 'desc')->get();
 
         return $exportService->exportPresensi($presensis, $termasukLembur);
+    }
+
+    /**
+     * Export format khusus Rekap Kehadiran sesuai referensi template rekap_kehadiran.xlsx
+     * Mendukung ekspor 1 mahasiswa terpilih atau seluruh mahasiswa, dengan filter periode.
+     */
+    public function exportRekap(Request $request, ExportRekapService $exportService)
+    {
+        $termasukLembur = $request->boolean('termasuk_lembur');
+        $bulan = $request->input('bulan');
+        $tanggal = $request->input('tanggal');
+        $tanggalMulai = $request->input('tanggal_mulai');
+        $tanggalSelesai = $request->input('tanggal_selesai');
+
+        if ($userId = $request->input('user_id')) {
+            $user = User::with(['mahasiswaProfile', 'magang', 'presensis', 'presensiLemburs', 'perizinans'])->findOrFail($userId);
+            return $exportService->exportRekapKehadiran($user, $termasukLembur, $bulan, $tanggal, $tanggalMulai, $tanggalSelesai);
+        }
+
+        return $exportService->exportRekapKehadiran(null, $termasukLembur, $bulan, $tanggal, $tanggalMulai, $tanggalSelesai);
     }
 }

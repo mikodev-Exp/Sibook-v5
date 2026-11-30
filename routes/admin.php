@@ -28,6 +28,7 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         Route::patch('/perizinan/{perizinan}/status', [PerizinanController::class, 'updateStatus'])->name('perizinan.update-status');
 
         // Presensi
+        Route::get('/presensi/export-rekap', [PresensiController::class, 'exportRekap'])->name('presensi.export-rekap');
         Route::get('/presensi/export', [PresensiController::class, 'export'])->name('presensi.export');
         Route::get('/presensi', [PresensiController::class, 'index'])->name('presensi.index');
         Route::get('/presensi/manual', [PresensiController::class, 'index'])->name('presensi.manual');

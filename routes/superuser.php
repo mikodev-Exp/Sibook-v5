@@ -24,6 +24,7 @@ Route::middleware(['auth', 'verified', 'role:super_user'])
 
         // Fitur Presensi Mahasiswa Magang (Rekap)
         Route::get('/presensi', [\App\Http\Controllers\SuperUser\PresensiController::class, 'index'])->name('presensi.index');
+        Route::get('/presensi/export-rekap', [\App\Http\Controllers\SuperUser\PresensiController::class, 'exportRekap'])->name('presensi.export-rekap');
         Route::get('/presensi/export', [\App\Http\Controllers\SuperUser\PresensiController::class, 'export'])->name('presensi.export');
         
         // Fitur Pengaturan

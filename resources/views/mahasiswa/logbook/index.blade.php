@@ -394,7 +394,7 @@ class="max-w-6xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-0">
     {{-- ========================================================================= --}}
     <div x-show="showGuideBookModal" 
          x-cloak 
-         @click.self="showGuideBookModal = false"
+         @click.self="showGuideBookModal = false; $event.stopPropagation();"
          class="fixed inset-0 z-[70] flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto bg-zinc-950/75 backdrop-blur-sm"
          style="z-index: 70;"
          x-transition:enter="transition ease-out duration-200"
@@ -405,6 +405,7 @@ class="max-w-6xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-0">
          x-transition:leave-end="opacity-0">
 
         <div class="bg-white rounded-3xl border border-zinc-200/80 shadow-2xl max-w-4xl w-full max-h-[94vh] sm:max-h-[88vh] flex flex-col overflow-hidden"
+             @click.stop
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 scale-95 translate-y-2"
              x-transition:enter-end="opacity-100 scale-100 translate-y-0"

@@ -105,10 +105,10 @@ class PresensiController extends Controller
             return back()->with('error', "Anda berada di luar radius kantor. Jarak Anda: " . round($jarak) . " meter.");
         }
 
-        // Cek Keterlambatan (Batas Toleransi 07:30:30)
+        // Cek Keterlambatan via PresensiService (Batas 07:30 + toleransi 15 detik = 07:30:15)
         $jamSekarang = now();
-        $batasTerlambat = Carbon::createFromTimeString('07:30:30');
-        $status = $jamSekarang->greaterThan($batasTerlambat) ? 'terlambat' : 'hadir';
+        $presensiService = app(\App\Services\PresensiService::class);
+        $status = $presensiService->hitungStatusMasuk($jamSekarang);
 
         Presensi::create([
             'user_id' => $user->id,
