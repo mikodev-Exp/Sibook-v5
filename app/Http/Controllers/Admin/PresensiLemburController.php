@@ -31,14 +31,37 @@ class PresensiLemburController extends Controller
             $query->whereDate('tanggal', $tanggal);
         }
 
-        // Filter Status
-        if ($status = $request->input('status')) {
-            $query->where('status', $status);
-        }
-
         // Filter Tim
         if ($tim = $request->input('tim')) {
             $query->where('tim', $tim);
+        }
+
+        // Base query statistik yang menyesuaikan filter aktif (mahasiswa, tanggal, tim, search)
+        $statsBase = (clone $query);
+
+        // Filter Status
+        if ($status = $request->input('status')) {
+            if ($status === 'berjalan' || $status === 'aktif') {
+                $query->whereIn('status', ['aktif', 'berjalan']);
+                $totalLemburSelesai = 0;
+                $totalMenitLembur = 0;
+                $totalLemburBerjalan = (clone $statsBase)->whereIn('status', ['aktif', 'berjalan'])->count();
+            } elseif ($status === 'selesai') {
+                $query->where('status', 'selesai');
+                $totalLemburSelesai = (clone $statsBase)->where('status', 'selesai')->count();
+                $totalMenitLembur = (int) (clone $statsBase)->where('status', 'selesai')->sum('durasi_menit');
+                $totalLemburBerjalan = 0;
+            } else {
+                $query->where('status', $status);
+                $totalLemburSelesai = (clone $statsBase)->where('status', 'selesai')->count();
+                $totalMenitLembur = (int) (clone $statsBase)->where('status', 'selesai')->sum('durasi_menit');
+                $totalLemburBerjalan = (clone $statsBase)->whereIn('status', ['aktif', 'berjalan'])->count();
+            }
+        } else {
+            // Semua status (default)
+            $totalLemburSelesai = (clone $statsBase)->where('status', 'selesai')->count();
+            $totalMenitLembur = (int) (clone $statsBase)->where('status', 'selesai')->sum('durasi_menit');
+            $totalLemburBerjalan = (clone $statsBase)->whereIn('status', ['aktif', 'berjalan'])->count();
         }
 
         $lemburs = $query->orderBy('tanggal', 'desc')->orderBy('waktu_mulai', 'desc')->paginate(15)->withQueryString();
@@ -48,11 +71,6 @@ class PresensiLemburController extends Controller
             ->with('mahasiswaProfile')
             ->orderBy('name', 'asc')
             ->get();
-
-        // Statistik agregat
-        $totalLemburSelesai = PresensiLembur::where('status', 'selesai')->count();
-        $totalMenitLembur = PresensiLembur::where('status', 'selesai')->sum('durasi_menit');
-        $totalLemburBerjalan = PresensiLembur::where('status', 'berjalan')->count();
 
         return view('admin.presensi.lembur', compact(
             'lemburs',
@@ -83,7 +101,11 @@ class PresensiLemburController extends Controller
         }
 
         if ($status = $request->input('status')) {
-            $query->where('status', $status);
+            if ($status === 'berjalan' || $status === 'aktif') {
+                $query->whereIn('status', ['aktif', 'berjalan']);
+            } else {
+                $query->where('status', $status);
+            }
         }
 
         if ($tim = $request->input('tim')) {

@@ -1,54 +1,67 @@
 @extends('layouts.role', ['role' => 'superuser'])
 
-@section('title', 'Rekapitulasi Presensi Magang')
+@section('title', 'Presensi Magang')
 
 @section('content')
 <div class="max-w-[1400px] mx-auto space-y-4">
 
     {{-- Breadcrumbs --}}
     <nav class="flex items-center gap-2 text-xs text-gray-500 font-medium">
-        <span>Super User</span>
+        <span>Presensi</span>
         <svg class="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
-        <span class="text-gray-400">Rekapitulasi Presensi</span>
+        <span class="text-gray-400">Presensi Magang</span>
     </nav>
 
     {{-- Judul Halaman --}}
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-            <h1 class="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight">
-                Rekapitulasi Presensi Mahasiswa Magang
-            </h1>
-            <p class="text-xs text-gray-500 mt-0.5">Monitoring rekap kehadiran seluruh mahasiswa magang terdaftar BPS Kota Surabaya.</p>
-        </div>
+    <h1 class="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight">
+        Presensi Magang
+    </h1>
+
+    {{-- Tab Navigasi Presensi: Reguler vs Lembur --}}
+    <div class="flex items-center gap-2 border-b border-gray-200 pb-1">
+        <a href="{{ route('superuser.presensi.index') }}" 
+           class="inline-flex items-center gap-2 px-4 py-2 border-b-2 border-orange-600 text-xs font-bold text-orange-600">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+            <span>Presensi Reguler</span>
+        </a>
+        <a href="{{ route('superuser.presensi.lembur') }}" 
+           class="inline-flex items-center gap-2 px-4 py-2 border-b-2 border-transparent text-xs font-medium text-gray-500 hover:text-gray-900 hover:border-gray-300 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Presensi Lembur</span>
+        </a>
     </div>
 
     {{-- Card Tabel Utama --}}
-    <div id="superuser-presensi-container"
+    <div id="presensi-table-container"
          data-async-container
-         @click="SiBookAsync.handleClick($event, 'superuser-presensi-container')"
+         @click="SiBookAsync.handleClick($event, 'presensi-table-container')"
          class="bg-white rounded-2xl border border-gray-150 shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col min-h-[580px] lg:min-h-[calc(100vh-220px)]">
         
         {{-- Toolbar Atas --}}
         <div class="p-4 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 border-b border-gray-100">
             <div>
                 <div class="text-xs text-gray-500 font-medium">
-                    Total {{ $presensis->total() }} catatan presensi ditemukan.
+                    Monitoring presensi GPS dan luar kantor mahasiswa magang.
                 </div>
             </div>
 
             <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 justify-end">
                 {{-- Form Filter Terpadu --}}
                 <form method="GET" action="{{ route('superuser.presensi.index') }}" 
-                      @submit.prevent="SiBookAsync.handleFormSubmit($event, 'superuser-presensi-container')"
+                      @submit.prevent="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
                       class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
 
-                    {{-- Filter Dropdown Mahasiswa --}}
+                    {{-- Filter Dropdown Mahasiswa Terdaftar Otomatis --}}
                     <div class="relative min-w-[200px] sm:min-w-[220px]">
                         <select name="user_id" 
-                                @change="SiBookAsync.handleFormSubmit($event, 'superuser-presensi-container')"
-                                class="w-full text-xs bg-white border border-gray-200 rounded-lg text-gray-800 py-1.5 pl-3 pr-7 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition shadow-sm font-medium">
+                                @change="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
+                                class="w-full text-xs bg-white border border-gray-200 rounded-lg text-gray-800 py-1.5 pl-3 pr-7 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500 transition shadow-sm font-medium">
                             <option value="">Semua Mahasiswa ({{ $daftarMahasiswa->count() }})</option>
                             @foreach($daftarMahasiswa as $mhs)
                                 <option value="{{ $mhs->id }}" {{ request('user_id') == $mhs->id ? 'selected' : '' }}>
@@ -62,22 +75,22 @@
                     <input type="date" 
                            name="tanggal" 
                            value="{{ request('tanggal') }}" 
-                           @change="SiBookAsync.handleFormSubmit($event, 'superuser-presensi-container')"
+                           @change="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
                            title="Filter Tanggal"
-                           class="text-xs bg-white border border-gray-200 rounded-lg text-gray-800 p-1.5 focus:outline-none focus:ring-1 focus:ring-blue-500 shadow-sm cursor-pointer">
+                           class="text-xs bg-white border border-gray-200 rounded-lg text-gray-800 p-1.5 focus:outline-none focus:ring-1 focus:ring-orange-500 shadow-sm cursor-pointer">
 
                     {{-- Filter Bulan / Periode --}}
                     <input type="month" 
                            name="bulan" 
                            value="{{ request('bulan') }}" 
-                           @change="SiBookAsync.handleFormSubmit($event, 'superuser-presensi-container')"
+                           @change="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
                            title="Filter Bulan (Periode)"
-                           class="text-xs bg-white border border-gray-200 rounded-lg text-gray-800 p-1.5 focus:outline-none focus:ring-1 focus:ring-blue-500 shadow-sm cursor-pointer font-medium">
+                           class="text-xs bg-white border border-gray-200 rounded-lg text-gray-800 p-1.5 focus:outline-none focus:ring-1 focus:ring-orange-500 shadow-sm cursor-pointer font-medium">
 
                     {{-- Filter Status --}}
                     <select name="status" 
-                            @change="SiBookAsync.handleFormSubmit($event, 'superuser-presensi-container')"
-                            class="text-xs bg-white border border-gray-200 rounded-lg text-gray-800 py-1.5 pl-2.5 pr-6 focus:outline-none focus:ring-1 focus:ring-blue-500 shadow-sm font-medium">
+                            @change="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
+                            class="text-xs bg-white border border-gray-200 rounded-lg text-gray-800 py-1.5 pl-2.5 pr-6 focus:outline-none focus:ring-1 focus:ring-orange-500 shadow-sm font-medium">
                         <option value="">Semua Status</option>
                         <option value="hadir" {{ request('status') === 'hadir' ? 'selected' : '' }}>Hadir</option>
                         <option value="terlambat" {{ request('status') === 'terlambat' ? 'selected' : '' }}>Terlambat</option>
@@ -95,9 +108,9 @@
                         <input type="text" 
                                name="search" 
                                value="{{ request('search') }}"
-                               @input.debounce.300ms="SiBookAsync.handleSearch($event, 'superuser-presensi-container')"
+                               @input.debounce.300ms="SiBookAsync.handleSearch($event, 'presensi-table-container')"
                                placeholder="Cari..." 
-                               class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition shadow-sm">
+                               class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500 transition shadow-sm">
                     </div>
 
                     {{-- Opsi Sertakan Rekap Lembur --}}
@@ -106,8 +119,8 @@
                                name="termasuk_lembur" 
                                value="1" 
                                {{ request('termasuk_lembur') ? 'checked' : '' }}
-                               @change="SiBookAsync.handleFormSubmit($event, 'superuser-presensi-container')"
-                               class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                               @change="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
+                               class="rounded border-gray-300 text-orange-600 focus:ring-orange-500">
                         <span>Termasuk Lembur</span>
                     </label>
 
@@ -123,7 +136,7 @@
                 {{-- Tombol Export Rekap Kehadiran Sesuai Template Resmi (.xlsx) --}}
                 <a href="{{ route('superuser.presensi.export-rekap', request()->all()) }}"
                    title="Unduh file Rekap Kehadiran resmi (dilengkapi tabel keterlambatan, rekapitulasi, dan penilaian) per mahasiswa"
-                   class="no-async inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition shadow-sm flex-shrink-0">
+                   class="no-async inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white rounded-lg text-xs font-semibold transition shadow-sm flex-shrink-0">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
@@ -147,9 +160,9 @@
             @php
                 $mhsTotalMenit = $selectedUser->totalMenitTerlambat();
             @endphp
-            <div class="px-5 py-3 bg-blue-50/70 border-b border-blue-100 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="px-5 py-3 bg-orange-50/70 border-b border-orange-100 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#EA580C] animate-pulse"></span>
                     <span class="text-gray-600">Rekap Presensi Mahasiswa:</span>
                     <span class="font-bold text-gray-900">{{ $selectedUser->name }}</span>
                     @if($selectedUser->mahasiswaProfile?->universitas)
@@ -167,7 +180,7 @@
                 <div class="flex items-center gap-3">
                     <span class="text-[11px] text-gray-500 font-medium">Total: {{ $presensis->total() }} catatan</span>
                     <a href="{{ route('superuser.presensi.index', request()->except(['user_id', 'page'])) }}" 
-                       class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-800">
+                       class="inline-flex items-center gap-1 font-semibold text-[#EA580C] hover:text-orange-800">
                         <span>Tampilkan Semua</span>
                         <span>&times;</span>
                     </a>

@@ -220,7 +220,7 @@
                             </span>
                         @else
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
-                                Tidak (Reguler - Min. 2,5 Bulan)
+                                Tidak (Mandiri - Min. 2,5 Bulan)
                             </span>
                         @endif
                     </div>

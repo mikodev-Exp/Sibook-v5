@@ -47,6 +47,19 @@
             @endif
         </div>
 
+        @if($user->hasRole('mahasiswa'))
+            @php
+                $activeMagang = $user->magang;
+                $isMagangAktif = $activeMagang && in_array($activeMagang->status?->value ?? (string)$activeMagang->status, ['active', 'aktif']);
+                $namaTim = $isMagangAktif ? ($activeMagang->tim?->nama ?? 'Belum dialokasikan') : ($activeMagang?->tim?->nama ?? 'Belum dialokasikan');
+            @endphp
+            <div>
+                <x-input-label for="tim_magang" :value="__('Tim')" />
+                <x-text-input id="tim_magang" type="text" class="mt-1 block w-full bg-zinc-100 text-zinc-700 cursor-not-allowed font-medium select-none" :value="$namaTim" disabled readonly />
+                <p class="mt-1 text-xs text-zinc-500">Alokasi tim kerja magang ditentukan oleh Super User dan bersifat tetap (read-only).</p>
+            </div>
+        @endif
+
         <div class="flex items-center gap-4">
             <x-primary-button>{{ __('Save') }}</x-primary-button>
 

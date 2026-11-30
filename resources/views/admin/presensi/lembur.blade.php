@@ -136,7 +136,7 @@
                             class="text-xs bg-white border border-gray-200 rounded-lg text-gray-800 py-1.5 pl-2.5 pr-6 focus:outline-none focus:ring-1 focus:ring-orange-500 shadow-sm font-medium">
                         <option value="">Semua Status</option>
                         <option value="selesai" {{ request('status') === 'selesai' ? 'selected' : '' }}>Selesai</option>
-                        <option value="berjalan" {{ request('status') === 'berjalan' ? 'selected' : '' }}>Berjalan</option>
+                        <option value="berjalan" {{ in_array(request('status'), ['berjalan', 'aktif']) ? 'selected' : '' }}>Berjalan</option>
                     </select>
 
                     {{-- Cari Nama / Alasan --}}
@@ -243,7 +243,7 @@
                                     <span class="font-bold text-gray-900">
                                         {{ $dJam > 0 ? "{$dJam}j " : '' }}{{ $dMenit }}m
                                     </span>
-                                @elseif($lembur->status === 'berjalan')
+                                @elseif(in_array($lembur->status, ['berjalan', 'aktif']))
                                     <span class="text-amber-600 font-semibold italic text-[11px]">Sedang Aktif</span>
                                 @else
                                     <span class="text-gray-400">-</span>

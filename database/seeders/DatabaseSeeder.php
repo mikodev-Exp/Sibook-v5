@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             PengaturanSeeder::class,
             PersyaratanMagangSeeder::class,
+            TimSeeder::class,
         ]);
     }
 }

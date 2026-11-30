@@ -212,7 +212,7 @@
                                     <div class="text-[11px] text-gray-400">s/d {{ $dSelesai->isoFormat('D MMM Y') }}</div>
                                     <div class="flex items-center gap-1 mt-1">
                                         <span class="text-[10px] px-1.5 py-0.2 rounded font-semibold {{ $profile?->status_konversi ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-gray-100 text-gray-600 border border-gray-200' }}">
-                                            {{ $profile?->status_konversi ? 'Konversi SKS' : 'Reguler' }}
+                                            {{ $profile?->status_konversi ? 'Konversi SKS' : 'Mandiri' }}
                                         </span>
                                         <span class="text-[10px] text-gray-400">· {{ $durasiBulan }} bln</span>
                                     </div>

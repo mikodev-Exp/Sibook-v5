@@ -421,4 +421,65 @@ class PresensiLemburDanRekapTest extends TestCase
         }
         $this->assertEquals(0, $errorCount, 'Ditemukan error rumus formula pada sheet Rekap Kehadiran');
     }
+
+    public function test_superuser_dapat_melihat_dan_mengekspor_presensi_reguler_dan_lembur(): void
+    {
+        $superUser = User::factory()->create();
+        $superUser->assignRole('super_user');
+
+        $mahasiswa = User::factory()->create(['name' => 'Fajar Nugraha']);
+        $mahasiswa->assignRole('mahasiswa');
+        MahasiswaProfile::create([
+            'user_id' => $mahasiswa->id,
+            'nim' => '2024099',
+            'universitas' => 'ITS',
+            'jurusan' => 'Informatika',
+            'no_hp' => '081234567899',
+        ]);
+
+        Presensi::create([
+            'user_id' => $mahasiswa->id,
+            'tanggal' => now()->toDateString(),
+            'jam_masuk' => '07:25:00',
+            'jam_pulang' => '17:00:00',
+            'status' => 'hadir',
+            'tipe_presensi' => 'kantor',
+        ]);
+
+        PresensiLembur::create([
+            'user_id' => $mahasiswa->id,
+            'tanggal' => now()->toDateString(),
+            'tim' => 'POTIK',
+            'alasan' => 'Deployment aplikasi SiBook v5',
+            'waktu_mulai' => now()->subHours(2),
+            'waktu_selesai' => now(),
+            'durasi_menit' => 120,
+            'link_bukti_foto' => 'https://drive.google.com/sample',
+            'status' => 'selesai',
+        ]);
+
+        // 1. Superuser akses presensi reguler
+        $respReguler = $this->actingAs($superUser)->get(route('superuser.presensi.index'));
+        $respReguler->assertOk();
+        $respReguler->assertSee('Presensi Reguler');
+        $respReguler->assertSee('Presensi Lembur');
+        $respReguler->assertSee('Fajar Nugraha');
+
+        // 2. Superuser akses presensi lembur
+        $respLembur = $this->actingAs($superUser)->get(route('superuser.presensi.lembur'));
+        $respLembur->assertOk();
+        $respLembur->assertSee('Presensi Reguler');
+        $respLembur->assertSee('Presensi Lembur');
+        $respLembur->assertSee('Deployment aplikasi SiBook v5');
+
+        // 3. Superuser ekspor presensi lembur
+        $respExportLembur = $this->actingAs($superUser)->get(route('superuser.presensi.lembur.export'));
+        $respExportLembur->assertOk();
+        $this->assertStringContainsString('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', $respExportLembur->headers->get('Content-Type'));
+
+        // 4. Superuser ekspor rekap presensi (.xlsx)
+        $respExportRekap = $this->actingAs($superUser)->get(route('superuser.presensi.export-rekap'));
+        $respExportRekap->assertOk();
+        $this->assertStringContainsString('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', $respExportRekap->headers->get('Content-Type'));
+    }
 }
