@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Logbook;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class LogbookController extends Controller
@@ -22,6 +23,11 @@ class LogbookController extends Controller
                 ->orWhere('deskripsi', 'like', "%{$search}%")
                 ->orWhere('tim', 'like', "%{$search}%");
             });
+        }
+
+        // Filter Nama Mahasiswa (user_id)
+        if ($userId = $request->input('user_id')) {
+            $query->where('user_id', $userId);
         }
 
         // Filter Tim / Divisi
@@ -66,11 +72,14 @@ class LogbookController extends Controller
 
         // Count active filters (excluding search & sort)
         $activeFiltersCount = 0;
+        if ($request->filled('user_id')) $activeFiltersCount++;
         if ($request->filled('tim')) $activeFiltersCount++;
         if ($request->filled('tanggal')) $activeFiltersCount++;
         if ($request->filled('status')) $activeFiltersCount++;
 
-        return view('admin.logbook.index', compact('logbooks', 'availableTims', 'activeFiltersCount'));
+        $daftarMahasiswa = User::role('mahasiswa')->with('mahasiswaProfile')->orderBy('name')->get();
+
+        return view('admin.logbook.index', compact('logbooks', 'availableTims', 'activeFiltersCount', 'daftarMahasiswa'));
     }
 
     public function show(Logbook $logbook)

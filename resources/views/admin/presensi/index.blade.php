@@ -6,24 +6,34 @@
 <div class="max-w-[1400px] mx-auto space-y-4">
 
     {{-- Breadcrumbs --}}
-    <nav class="flex items-center gap-2 text-xs text-gray-500 font-medium">
+    <nav class="flex items-center gap-2 text-xs text-slate-500 font-medium">
         <span>Presensi</span>
-        <svg class="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-        </svg>
-        <span class="text-gray-400">Presensi Magang</span>
+        <span>/</span>
+        <span class="text-slate-700">Presensi Magang</span>
     </nav>
 
     {{-- Judul Halaman --}}
-    <h1 class="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight">
+    <h1 class="text-2xl lg:text-3xl font-bold text-[#0F172A] tracking-tight">
         Presensi Magang
     </h1>
+
+    {{-- Tab Navigasi Presensi: Reguler vs Lembur --}}
+    <div class="flex items-center gap-2 border-b border-slate-200 pb-1 overflow-x-auto">
+        <a href="{{ route('admin.presensi.index') }}"
+           class="px-4 py-2.5 border-b-2 border-[#0284C7] text-sm font-semibold text-[#0284C7] whitespace-nowrap">
+            Presensi Reguler
+        </a>
+        <a href="{{ route('admin.presensi.lembur') }}"
+           class="px-4 py-2.5 border-b-2 border-transparent text-sm font-medium text-slate-500 hover:text-[#0F172A] hover:border-slate-300 transition whitespace-nowrap">
+            Presensi Lembur
+        </a>
+    </div>
 
     {{-- Card Tabel Utama --}}
     <div id="presensi-table-container"
          data-async-container
          @click="SiBookAsync.handleClick($event, 'presensi-table-container')"
-         class="bg-white rounded-2xl border border-gray-150 shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col min-h-[580px] lg:min-h-[calc(100vh-220px)]">
+         class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
         
         {{-- Toolbar Atas --}}
         <div class="p-4 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 border-b border-gray-100">
@@ -61,6 +71,14 @@
                            title="Filter Tanggal"
                            class="text-xs bg-white border border-gray-200 rounded-lg text-gray-800 p-1.5 focus:outline-none focus:ring-1 focus:ring-orange-500 shadow-sm cursor-pointer">
 
+                    {{-- Filter Bulan / Periode --}}
+                    <input type="month" 
+                           name="bulan" 
+                           value="{{ request('bulan') }}" 
+                           @change="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
+                           title="Filter Bulan (Periode)"
+                           class="text-xs bg-white border border-gray-200 rounded-lg text-gray-800 p-1.5 focus:outline-none focus:ring-1 focus:ring-orange-500 shadow-sm cursor-pointer font-medium">
+
                     {{-- Filter Status --}}
                     <select name="status" 
                             @change="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
@@ -87,8 +105,19 @@
                                class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500 transition shadow-sm">
                     </div>
 
+                    {{-- Opsi Sertakan Rekap Lembur --}}
+                    <label class="inline-flex items-center gap-1.5 text-xs text-gray-700 font-medium cursor-pointer select-none px-2 py-1 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition">
+                        <input type="checkbox" 
+                               name="termasuk_lembur" 
+                               value="1" 
+                               {{ request('termasuk_lembur') ? 'checked' : '' }}
+                               @change="SiBookAsync.handleFormSubmit($event, 'presensi-table-container')"
+                               class="rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                        <span>Termasuk Lembur</span>
+                    </label>
+
                     {{-- Reset Filter --}}
-                    @if(request('user_id') || request('tanggal') || request('status') || request('search'))
+                    @if(request('user_id') || request('tanggal') || request('bulan') || request('status') || request('search') || request('termasuk_lembur'))
                         <a href="{{ route('admin.presensi.index') }}" 
                            class="text-xs font-semibold text-rose-600 hover:text-rose-800 underline px-1">
                             Reset
@@ -96,14 +125,24 @@
                     @endif
                 </form>
 
-                {{-- Tombol Export Rekap Presensi (.xlsx) --}}
+                {{-- Tombol Export Rekap Kehadiran Sesuai Template Resmi (.xlsx) --}}
+                <a href="{{ route('admin.presensi.export-rekap', request()->all()) }}"
+                   title="Unduh file Rekap Kehadiran resmi (dilengkapi tabel keterlambatan, rekapitulasi, dan penilaian) per mahasiswa"
+                   class="no-async inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white rounded-lg text-xs font-semibold transition shadow-sm flex-shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Export Rekap Kehadiran</span>
+                </a>
+
+                {{-- Tombol Export Presensi Harian (.xlsx) --}}
                 <a href="{{ route('admin.presensi.export', request()->all()) }}"
-                   title="Unduh rekapitulasi data presensi sesuai filter yang dipilih"
-                   class="no-async inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition shadow-sm flex-shrink-0">
+                   title="Unduh log data presensi sesuai filter"
+                   class="no-async inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-800 hover:bg-zinc-900 text-white rounded-lg text-xs font-semibold transition shadow-sm flex-shrink-0">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                     </svg>
-                    <span>Export Rekap (.xlsx)</span>
+                    <span>Export Presensi (.xlsx)</span>
                 </a>
             </div>
         </div>

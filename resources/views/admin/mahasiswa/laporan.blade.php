@@ -58,7 +58,7 @@
                 <div class="font-extrabold text-2xl text-blue-900 tracking-wider">BPS KOTA SURABAYA</div>
                 <div class="text-xs text-gray-600 border-l border-gray-400 pl-4">
                     <p class="font-semibold text-gray-900">BADAN PUSAT STATISTIK KOTA SURABAYA</p>
-                    <p>Sistem Informasi Manajemen Magang (SiBook)</p>
+                    <p>Sistem Informasi Manajemen Magang (Magistra)</p>
                     <p class="text-[10px]">Jl. Raya Kendangsari No. 40 - 42, Surabaya, Jawa Timur</p>
                 </div>
             </div>
@@ -368,6 +368,52 @@
             </table>
         </div>
     </div>
+
+    {{-- RANGKUMAN PENILAIAN SUPER ADMIN --}}
+    @if($profile && ($profile->nilai_rangkuman !== null || $profile->catatan_wawancara))
+    <div class="bg-white rounded-2xl border border-gray-150 shadow-sm p-6 print:break-inside-avoid">
+        <div class="flex items-center gap-3 pb-4 mb-4 border-b border-gray-100">
+            <span class="text-lg">🏆</span>
+            <div>
+                <h2 class="text-base font-extrabold text-gray-900 tracking-tight">Rangkuman Penilaian</h2>
+                <p class="text-xs text-gray-400">Ditetapkan oleh Super Admin</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Nilai Akhir</div>
+                @if($profile->nilai_rangkuman !== null)
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-4xl font-extrabold text-gray-900">{{ number_format($profile->nilai_rangkuman, 1) }}</span>
+                        <span class="text-sm text-gray-400 font-medium">/ 100</span>
+                    </div>
+                    @php
+                        $nilai = $profile->nilai_rangkuman;
+                        $grade = match(true) {
+                            $nilai >= 85 => ['A', 'text-emerald-700', 'bg-emerald-50 border-emerald-200'],
+                            $nilai >= 75 => ['B', 'text-blue-700', 'bg-blue-50 border-blue-200'],
+                            $nilai >= 65 => ['C', 'text-amber-700', 'bg-amber-50 border-amber-200'],
+                            default => ['D', 'text-rose-700', 'bg-rose-50 border-rose-200'],
+                        };
+                    @endphp
+                    <span class="mt-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border {{ $grade[2] }} {{ $grade[1] }}">
+                        Grade {{ $grade[0] }}
+                    </span>
+                @else
+                    <span class="text-sm text-gray-400">Belum ada penilaian</span>
+                @endif
+            </div>
+            <div>
+                <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Catatan Wawancara</div>
+                @if($profile->catatan_wawancara)
+                    <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{{ $profile->catatan_wawancara }}</p>
+                @else
+                    <span class="text-sm text-gray-400">Belum ada catatan</span>
+                @endif
+            </div>
+        </div>
+    </div>
+    @endif
 
     {{-- FOOTER KHUSUS CETAK PRINT / TANDA TANGAN --}}
     <div class="hidden print:block pt-10">

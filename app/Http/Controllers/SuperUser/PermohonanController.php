@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\PermohonanMagang;
 use App\Models\PermohonanDokumen;
 use App\Models\Magang;
+use App\Models\User;
 use App\Services\PersyaratanMagangService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -157,6 +158,26 @@ class PermohonanController extends Controller
             DB::rollBack();
             return back()->with('error', 'Gagal menolak: ' . $e->getMessage());
         }
+    }
+
+    public function updateRangkuman(Request $request, User $user)
+    {
+        $request->validate([
+            'nilai_rangkuman'   => 'nullable|numeric|min:0|max:100',
+            'catatan_wawancara' => 'nullable|string|max:3000',
+        ]);
+
+        $profile = $user->mahasiswaProfile;
+        if (!$profile) {
+            return back()->with('error', 'Profil mahasiswa tidak ditemukan.');
+        }
+
+        $profile->update([
+            'nilai_rangkuman'   => $request->nilai_rangkuman,
+            'catatan_wawancara' => $request->catatan_wawancara,
+        ]);
+
+        return back()->with('success', 'Rangkuman nilai & wawancara berhasil disimpan.');
     }
 
     public function dokumen(Request $request, PermohonanMagang $permohonan, PermohonanDokumen $dokumen)

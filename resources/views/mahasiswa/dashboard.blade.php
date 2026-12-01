@@ -1,13 +1,12 @@
 @extends('layouts.role', ['role' => 'mahasiswa'])
 
-@section('title', 'Creator Studio - Dashboard')
+@section('title', 'Dashboard Mahasiswa')
 
 @section('content')
 
 @php
     $namaDepan = explode(' ', trim($user->name))[0];
 
-    // Sapaan otomatis sesuai jam
     $jamServer = (int) now()->format('G');
     if ($jamServer >= 4 && $jamServer < 11) {
         $sapaan = 'Selamat pagi';
@@ -23,7 +22,6 @@
     $bulanIndo = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
     $tglIndo = fn ($tanggal) => $tanggal ? $tanggal->format('d') . ' ' . $bulanIndo[(int) $tanggal->format('n')] . ' ' . $tanggal->format('Y') : '-';
 
-    // Progres periode magang
     $mulai     = $magang && $magang->tanggal_mulai ? \Carbon\Carbon::parse($magang->tanggal_mulai) : null;
     $selesai   = $magang && $magang->tanggal_selesai ? \Carbon\Carbon::parse($magang->tanggal_selesai) : null;
     $hariIni   = now();
@@ -41,11 +39,11 @@
     $progressMagang = $totalHari > 0 ? (int) round($hariBerjalan / $totalHari * 100) : 0;
 
     if ($mulai && $hariIni->lt($mulai)) {
-        $statusMagang = ['Belum Dimulai', 'bg-amber-50 text-amber-700 border-amber-200'];
+        $statusMagang = ['Belum Dimulai', 'theme-soft'];
     } elseif ($selesai && $hariIni->gt($selesai)) {
-        $statusMagang = ['Periode Selesai', 'bg-zinc-100 text-zinc-700 border-zinc-200'];
+        $statusMagang = ['Periode Selesai', 'bg-slate-100 text-slate-700'];
     } else {
-        $statusMagang = ['Sedang Berlangsung', 'bg-emerald-50 text-emerald-700 border-emerald-200'];
+        $statusMagang = ['Sedang Berlangsung', 'bg-[#ECFDF5] text-[#059669]'];
     }
 
     $durasiKerja = null;
@@ -56,367 +54,307 @@
 
     $menuCepat = [
         [
-            'judul'  => 'Presensi Harian',
-            'desk'   => 'Lakukan absen masuk / pulang',
-            'ikon'   => 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
-            'href'   => route('mahasiswa.presensi.index'),
-            'tag'    => 'CHECK-IN',
+            'judul' => 'Presensi Harian',
+            'desk'  => 'Catat jam masuk dan pulang kerja',
+            'href'  => route('mahasiswa.presensi.index'),
         ],
         [
-            'judul'  => 'Catatan Logbook',
-            'desk'   => 'Rekam aktivitas karya harian',
-            'ikon'   => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
-            'href'   => route('mahasiswa.logbook.index'),
-            'tag'    => 'LEDGER',
+            'judul' => 'Catatan Logbook',
+            'desk'  => 'Laporkan aktivitas magang harian',
+            'href'  => route('mahasiswa.logbook.index'),
         ],
         [
-            'judul'  => 'Permohonan Izin',
-            'desk'   => 'Pengajuan pass izin / sakit',
-            'ikon'   => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
-            'href'   => route('mahasiswa.perizinan.index'),
-            'tag'    => 'LEAVE PASS',
+            'judul' => 'Permohonan Izin',
+            'desk'  => 'Ajukan izin tidak masuk atau sakit',
+            'href'  => route('mahasiswa.perizinan.index'),
         ],
         [
-            'judul'  => 'Profil Peserta',
-            'desk'   => 'Kelola identitas dan akun',
-            'ikon'   => 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
-            'href'   => route('profile.edit'),
-            'tag'    => 'PROFILE',
+            'judul' => 'Profil Peserta',
+            'desk'  => 'Kelola data diri dan akun Anda',
+            'href'  => route('profile.edit'),
         ],
     ];
 @endphp
 
-<div class="max-w-6xl mx-auto space-y-8">
+<div class="space-y-6">
 
-    {{-- Hero Exhibition Placard (Obsidian Noir) --}}
-    <div class="relative overflow-hidden rounded-3xl bg-zinc-950 text-white border border-zinc-800 p-8 lg:p-10 shadow-2xl">
-        {{-- Subtle Ambient Glow --}}
-        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
-
-        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-8 z-10">
+    {{-- Header Sambutan & Progres Magang --}}
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-mono-tag text-zinc-300">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>STUDIO STATUS: {{ strtoupper($statusMagang[0]) }}</span>
-                </div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold {{ $statusMagang[1] }}">
+                    {{ $statusMagang[0] }}
+                </span>
 
-                <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold text-zinc-100 tracking-tight">
-                    {{ $sapaan }}, <span class="text-white">{{ $namaDepan }}</span>
+                <h1 class="mt-3 text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+                    {{ $sapaan }}, {{ $namaDepan }}
                 </h1>
 
-                <p class="text-zinc-400 text-xs sm:text-sm mt-2 max-w-xl leading-relaxed">
-                    Selamat datang di Creator Studio BPS Kota Surabaya. Pantau alokasi waktu kerja, presensi harian berbasis geolokasi, dan kurasi catatan logbook Anda.
+                <p class="text-sm text-slate-600 mt-1.5 max-w-xl leading-relaxed">
+                    Pantau kehadiran harian, progres masa magang, dan catatan logbook Anda di BPS Kota Surabaya.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-2.5 mt-6 font-mono-tag text-xs">
-                    <span class="px-3.5 py-1.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-zinc-200">
-                        HARI {{ $hariBerjalan }} / {{ $totalHari }}
+                <div class="flex flex-wrap items-center gap-2.5 mt-5 text-xs font-medium">
+                    <span class="px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-700">
+                        Hari {{ $hariBerjalan }} dari {{ $totalHari }}
                     </span>
-                    <span class="px-3.5 py-1.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-zinc-300">
-                        SISA {{ $sisaHari }} HARI
+                    <span class="px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-700">
+                        Sisa {{ $sisaHari }} hari
                     </span>
-                    <span class="px-3.5 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-800/40 text-emerald-300">
-                        PROGRESS {{ $progressMagang }}%
+                    <span class="px-3 py-1.5 rounded-xl bg-[#ECFDF5] text-[#059669] font-semibold">
+                        Progres {{ $progressMagang }}%
                     </span>
                 </div>
             </div>
 
-            <div class="md:text-right bg-zinc-900/60 border border-zinc-800 p-6 rounded-2xl font-mono-tag backdrop-blur-sm min-w-[220px]">
-                <p class="text-[10px] text-zinc-400 uppercase tracking-widest font-semibold">WAKTU SERVER [WIB]</p>
-                <div id="liveClock" class="mt-1 text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-wide">--:--:--</div>
-                <p class="text-zinc-400 text-xs mt-2">
+            <div class="bg-[#F8FAFC] border border-slate-200 p-5 rounded-2xl md:text-right min-w-[220px]">
+                <p class="text-xs font-medium text-slate-500">Waktu Server (WIB)</p>
+                <div id="liveClock" class="mt-1 text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums">--:--:--</div>
+                <p class="text-xs text-slate-500 mt-1">
                     {{ $hariIndo[(int) $hariIni->format('w')] }}, {{ $tglIndo($hariIni) }}
                 </p>
             </div>
         </div>
 
-        {{-- Progress Bar Tracker --}}
-        <div class="mt-8 pt-6 border-t border-zinc-900">
-            <div class="flex items-center justify-between text-xs font-mono-tag text-zinc-400 mb-2">
-                <span>TIMELINE PERIODE MAGANG</span>
-                <span>{{ $progressMagang }}% SELESAI</span>
+        <div class="mt-6 pt-5 border-t border-slate-100">
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500 mb-2">
+                <span>Progres Periode Magang</span>
+                <span class="theme-text font-semibold">{{ $progressMagang }}% selesai</span>
             </div>
-            <div class="w-full bg-zinc-900 h-2 rounded-full overflow-hidden p-0.5 border border-zinc-800">
-                <div class="bg-white h-full rounded-full transition-all duration-700" style="width: {{ $progressMagang }}%"></div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                <div class="theme-bg h-full rounded-full transition-all duration-700" style="width: {{ $progressMagang }}%"></div>
             </div>
         </div>
     </div>
 
-    {{-- Grid: Profil Ringkas + Status Presensi Hari Ini --}}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    {{-- Profil Singkat & Kartu Presensi Hari Ini --}}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
 
-        {{-- Profil Singkat (Artist Placard) --}}
-        <div class="bg-white rounded-3xl border border-zinc-200/80 p-7 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-colors">
+        {{-- Profil Singkat --}}
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
             <div>
-                <div class="flex items-center gap-3.5 mb-6 pb-5 border-b border-zinc-100">
-                    <div class="w-12 h-12 rounded-2xl bg-zinc-950 text-white font-mono-tag font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                <div class="flex items-center gap-3.5 mb-5 pb-4 border-b border-slate-100">
+                    <div class="w-11 h-11 rounded-xl theme-bg text-white font-bold text-sm flex items-center justify-center shrink-0">
                         {{ strtoupper(substr($user->name, 0, 2)) }}
                     </div>
                     <div class="min-w-0">
-                        <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">ARTIST / INTERN</span>
-                        <h3 class="text-sm font-bold text-zinc-950 truncate">{{ $user->name }}</h3>
-                        <span class="inline-flex items-center gap-1 text-[11px] font-mono-tag text-emerald-600 font-semibold mt-0.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            ACTIVE MEMBER
-                        </span>
+                        <h3 class="text-base font-semibold text-[#0F172A] truncate">{{ $user->name }}</h3>
+                        <p class="text-xs font-medium text-[#059669]">Peserta Magang Aktif</p>
                     </div>
                 </div>
 
-                <div class="space-y-3.5 text-xs font-mono-tag">
+                <dl class="space-y-3 text-sm">
                     <div class="flex items-start justify-between gap-2">
-                        <span class="text-zinc-400">EMAIL</span>
-                        <span class="font-bold text-zinc-900 text-right truncate max-w-[180px]">{{ $user->email }}</span>
+                        <dt class="text-slate-500">Email</dt>
+                        <dd class="font-medium text-[#0F172A] text-right truncate max-w-[190px]">{{ $user->email }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-2">
-                        <span class="text-zinc-400">KAMPUS</span>
-                        <span class="font-semibold text-zinc-800 text-right truncate max-w-[180px]">{{ $user->mahasiswaProfile->universitas ?? '-' }}</span>
+                        <dt class="text-slate-500">Kampus</dt>
+                        <dd class="font-medium text-[#0F172A] text-right truncate max-w-[190px]">{{ $user->mahasiswaProfile->universitas ?? '-' }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-2">
-                        <span class="text-zinc-400">JURUSAN</span>
-                        <span class="font-semibold text-zinc-800 text-right truncate max-w-[180px]">{{ $user->mahasiswaProfile->jurusan ?? ($user->mahasiswaProfile->program_studi ?? '-') }}</span>
+                        <dt class="text-slate-500">Jurusan</dt>
+                        <dd class="font-medium text-[#0F172A] text-right truncate max-w-[190px]">{{ $user->mahasiswaProfile->jurusan ?? ($user->mahasiswaProfile->program_studi ?? '-') }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-2">
-                        <span class="text-zinc-400">INSTITUSI</span>
-                        <span class="font-semibold text-zinc-800 text-right">BPS Surabaya</span>
+                        <dt class="text-slate-500">Tim Kerja</dt>
+                        <dd class="font-medium text-[#0F172A] text-right">{{ $magang?->tim?->nama ?? 'Belum dialokasikan' }}</dd>
                     </div>
-                    <div class="flex items-start justify-between gap-2 pt-3 border-t border-zinc-100">
-                        <span class="text-zinc-400">PERIODE</span>
-                        <span class="font-semibold text-zinc-900 text-right">
+                    <div class="flex items-start justify-between gap-2 pt-3 border-t border-slate-100">
+                        <dt class="text-slate-500">Periode</dt>
+                        <dd class="font-medium text-[#0F172A] text-right">
                             {{ $mulai ? $mulai->translatedFormat('d M') : '-' }} &ndash; {{ $selesai ? $selesai->translatedFormat('d M Y') : '-' }}
-                        </span>
+                        </dd>
                     </div>
-                </div>
+                </dl>
             </div>
 
-            <div class="pt-5 mt-6 border-t border-zinc-100">
-                <a href="{{ route('profile.edit') }}" 
-                   class="inline-flex items-center justify-between w-full py-2.5 px-4 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-xs font-mono-tag font-semibold text-zinc-800 transition">
-                    <span>KELOLA PROFIL</span>
-                    <span class="text-zinc-400">&rarr;</span>
+            <div class="pt-5 mt-5 border-t border-slate-100">
+                <a href="{{ route('profile.edit') }}"
+                   class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-[#F8FAFC] theme-hover-soft border border-slate-200 text-sm font-medium text-[#0F172A] transition">
+                    Kelola Profil
                 </a>
             </div>
         </div>
 
-        {{-- Status Presensi Masuk & Keluar Hari Ini --}}
-        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-            {{-- Kartu Presensi Masuk --}}
-            <div class="bg-white rounded-3xl border border-zinc-200/80 p-7 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-colors">
+        {{-- Presensi Masuk & Keluar Hari Ini --}}
+        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+            {{-- Presensi Masuk --}}
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-wider">GATE IN // 07:30</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tag font-semibold bg-zinc-100 text-zinc-600 border border-zinc-200">
-                            PAGI
-                        </span>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium text-slate-500">Jadwal 07:30 WIB</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F8FAFC] text-slate-600 border border-slate-200">Pagi</span>
                     </div>
-                    <h3 class="font-extrabold text-zinc-950 text-base tracking-tight">Presensi Masuk</h3>
-                    <p class="text-xs text-zinc-500 mt-1">Verifikasi lokasi kedatangan di kantor BPS.</p>
+                    <h3 class="text-lg font-semibold text-[#0F172A]">Presensi Masuk</h3>
+                    <p class="text-sm text-slate-500 mt-1">Verifikasi lokasi kedatangan di BPS.</p>
                 </div>
 
-                <div class="mt-8">
+                <div class="mt-6">
                     @if($presensiHariIni && $presensiHariIni->jam_masuk)
-                        <div class="p-4 bg-emerald-50 border border-emerald-200/80 rounded-2xl font-mono-tag">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                <span class="text-xs font-bold text-emerald-800">TERCATAT MASUK</span>
-                            </div>
-                            <p class="text-xs text-emerald-900 mt-1.5 font-bold">Pukul {{ substr($presensiHariIni->jam_masuk, 0, 5) }} WIB</p>
+                        <div class="p-4 bg-[#ECFDF5] border border-[#059669]/20 rounded-xl">
+                            <p class="text-xs font-semibold text-[#059669]">Tercatat Masuk</p>
+                            <p class="text-base font-bold text-[#0F172A] mt-1 tabular-nums">Pukul {{ substr($presensiHariIni->jam_masuk, 0, 5) }} WIB</p>
                         </div>
                     @else
                         <a href="{{ route('mahasiswa.presensi.index') }}"
-                           class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-zinc-950 hover:bg-zinc-800 text-white font-mono-tag font-semibold text-xs rounded-xl transition shadow-sm hover:shadow">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                            </svg>
-                            <span>LAKUKAN PRESENSI MASUK</span>
+                           class="w-full inline-flex items-center justify-center py-3 px-4 theme-btn-primary font-semibold text-sm rounded-xl">
+                            Lakukan Presensi Masuk
                         </a>
                     @endif
                 </div>
             </div>
 
-            {{-- Kartu Presensi Keluar --}}
-            <div class="bg-white rounded-3xl border border-zinc-200/80 p-7 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-colors">
+            {{-- Presensi Keluar --}}
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-wider">GATE OUT // 16:00</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono-tag font-semibold bg-zinc-100 text-zinc-600 border border-zinc-200">
-                            SORE
-                        </span>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium text-slate-500">Jadwal 16:00 WIB</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F8FAFC] text-slate-600 border border-slate-200">Sore</span>
                     </div>
-                    <h3 class="font-extrabold text-zinc-950 text-base tracking-tight">Presensi Keluar</h3>
-                    <p class="text-xs text-zinc-500 mt-1">Catat kepulangan saat jam kerja berakhir.</p>
+                    <h3 class="text-lg font-semibold text-[#0F172A]">Presensi Keluar</h3>
+                    <p class="text-sm text-slate-500 mt-1">Catat kepulangan saat jam kerja selesai.</p>
                 </div>
 
-                <div class="mt-8">
+                <div class="mt-6">
                     @if($presensiHariIni && $presensiHariIni->jam_pulang)
-                        <div class="p-4 bg-zinc-950 text-white rounded-2xl font-mono-tag border border-zinc-800">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                <span class="text-xs font-bold text-zinc-100">TERCATAT KELUAR</span>
-                            </div>
-                            <p class="text-xs text-zinc-300 mt-1.5 font-bold">
+                        <div class="p-4 theme-soft border theme-border-soft rounded-xl">
+                            <p class="text-xs font-semibold theme-text">Tercatat Keluar</p>
+                            <p class="text-base font-bold text-[#0F172A] mt-1 tabular-nums">
                                 Pukul {{ substr($presensiHariIni->jam_pulang, 0, 5) }} WIB
-                                @if($durasiKerja)
-                                    <span class="text-[11px] font-normal text-zinc-400 block mt-0.5">Durasi: {{ $durasiKerja }}</span>
-                                @endif
                             </p>
+                            @if($durasiKerja)
+                                <p class="text-xs text-slate-600 mt-1">Durasi: {{ $durasiKerja }}</p>
+                            @endif
                         </div>
                     @elseif(!$presensiHariIni || !$presensiHariIni->jam_masuk)
-                        <div class="p-3.5 bg-zinc-50 border border-zinc-200/80 rounded-2xl text-center font-mono-tag">
-                            <p class="text-[11px] text-zinc-400">BELUM CHECK-IN MASUK</p>
+                        <div class="p-4 bg-[#F8FAFC] border border-slate-200 rounded-xl text-center">
+                            <p class="text-sm font-medium text-slate-500">Belum presensi masuk</p>
                         </div>
                     @elseif(!$logbookHariIni)
                         <a href="{{ route('mahasiswa.logbook.index') }}"
-                           class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-amber-500 hover:bg-amber-600 text-white font-mono-tag font-semibold text-xs rounded-xl transition shadow-sm">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                            </svg>
-                            <span>ISI LOGBOOK DULU</span>
+                           class="w-full inline-flex items-center justify-center py-3 px-4 theme-btn-primary font-semibold text-sm rounded-xl">
+                            Isi Logbook Dulu
                         </a>
                     @else
                         <a href="{{ route('mahasiswa.presensi.index') }}"
-                           class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-zinc-950 hover:bg-zinc-800 text-white font-mono-tag font-semibold text-xs rounded-xl transition shadow-sm hover:shadow">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7"/>
-                            </svg>
-                            <span>LAKUKAN PRESENSI KELUAR</span>
+                           class="w-full inline-flex items-center justify-center py-3 px-4 theme-btn-primary font-semibold text-sm rounded-xl">
+                            Lakukan Presensi Keluar
                         </a>
                     @endif
                 </div>
             </div>
-
         </div>
 
     </div>
 
-    {{-- 4 Stat Studio Metrics --}}
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {{-- Total Presensi --}}
-        <div class="bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-colors">
-            <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-wider block mb-2">PRESENSI HADIR</span>
-            <div class="flex items-baseline justify-between">
-                <span class="text-3xl font-extrabold text-zinc-950 font-mono-tag">{{ $totalPresensi }}</span>
-                <span class="text-xs font-mono-tag text-zinc-400">HARI</span>
+    {{-- 4 Metrik Statistik --}}
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+            <span class="text-xs font-medium text-slate-500">Presensi Hadir</span>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+                <span class="text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums">{{ $totalPresensi }}</span>
+                <span class="text-xs text-slate-500">Hari</span>
             </div>
-            <div class="w-full bg-zinc-100 h-1.5 rounded-full mt-4 overflow-hidden">
-                <div class="bg-zinc-950 h-full rounded-full" style="width: {{ $totalHari > 0 ? min(100, round(($totalPresensi / $totalHari) * 100)) : 0 }}%"></div>
-            </div>
-        </div>
-
-        {{-- Total Logbook --}}
-        <div class="bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-colors">
-            <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-wider block mb-2">ENTRI LOGBOOK</span>
-            <div class="flex items-baseline justify-between">
-                <span class="text-3xl font-extrabold text-zinc-950 font-mono-tag">{{ $totalLogbook }}</span>
-                <span class="text-xs font-mono-tag text-zinc-400">AKTIVITAS</span>
-            </div>
-            <div class="w-full bg-zinc-100 h-1.5 rounded-full mt-4 overflow-hidden">
-                <div class="bg-zinc-950 h-full rounded-full" style="width: {{ min(100, $totalLogbook * 5) }}%"></div>
+            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4 overflow-hidden">
+                <div class="bg-[#059669] h-full rounded-full" style="width: {{ $totalHari > 0 ? min(100, round(($totalPresensi / $totalHari) * 100)) : 0 }}%"></div>
             </div>
         </div>
 
-        {{-- Total Izin --}}
-        <div class="bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-colors">
-            <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-wider block mb-2">IZIN DISETUJUI</span>
-            <div class="flex items-baseline justify-between">
-                <span class="text-3xl font-extrabold text-zinc-950 font-mono-tag">{{ $totalIzin }}</span>
-                <span class="text-xs font-mono-tag text-zinc-400">PENGAJUAN</span>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+            <span class="text-xs font-medium text-slate-500">Entri Logbook</span>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+                <span class="text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums">{{ $totalLogbook }}</span>
+                <span class="text-xs text-slate-500">Aktivitas</span>
             </div>
-            <div class="w-full bg-zinc-100 h-1.5 rounded-full mt-4 overflow-hidden">
-                <div class="bg-blue-600 h-full rounded-full" style="width: {{ min(100, $totalIzin * 20) }}%"></div>
+            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4 overflow-hidden">
+                <div class="theme-bg h-full rounded-full" style="width: {{ min(100, $totalLogbook * 5) }}%"></div>
             </div>
         </div>
 
-        {{-- Rata-rata Masuk & Tanggungan Keterlambatan --}}
-        <div class="bg-white rounded-3xl border border-zinc-200/80 p-6 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-colors">
-            <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-wider block">RATA-RATA MASUK</span>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+            <span class="text-xs font-medium text-slate-500">Izin Disetujui</span>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+                <span class="text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums">{{ $totalIzin }}</span>
+                <span class="text-xs text-slate-500">Pengajuan</span>
+            </div>
+            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-4 overflow-hidden">
+                <div class="theme-bg h-full rounded-full" style="width: {{ min(100, $totalIzin * 20) }}%"></div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-slate-500">Rata-rata Masuk</span>
                 @if(($totalMenitTerlambat ?? 0) > 0)
-                    <span class="text-[10px] font-mono-tag px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-semibold">
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">
                         +{{ $totalMenitTerlambat }}m
                     </span>
                 @endif
             </div>
-            <div class="flex items-baseline justify-between">
-                <span class="text-2xl font-extrabold text-zinc-950 font-mono-tag">{{ $rataRataFormat }}</span>
-                <span class="text-xs font-mono-tag text-zinc-400">WIB</span>
+            <div class="mt-2 flex items-baseline justify-between gap-2">
+                <span class="text-2xl font-bold text-[#0F172A] tabular-nums">{{ $rataRataFormat }}</span>
+                <span class="text-xs text-slate-500">WIB</span>
             </div>
-            <div class="mt-4 pt-2 border-t border-zinc-100 flex items-center justify-between text-[11px] font-mono-tag">
-                <span class="text-zinc-400">Tanggungan Waktu:</span>
-                <span class="font-bold {{ ($totalMenitTerlambat ?? 0) > 0 ? 'text-rose-600' : 'text-emerald-600' }}">
-                    {{ ($totalMenitTerlambat ?? 0) > 0 ? ($totalMenitTerlambat . ' Menit') : '0 Menit (Nihil)' }}
+            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-slate-500">Terlambat:</span>
+                <span class="font-semibold {{ ($totalMenitTerlambat ?? 0) > 0 ? 'text-[#0F172A]' : 'text-[#059669]' }}">
+                    {{ ($totalMenitTerlambat ?? 0) > 0 ? ($totalMenitTerlambat . ' menit') : '0 menit' }}
                 </span>
             </div>
         </div>
     </div>
 
     {{-- Menu Akses Cepat --}}
-    <div class="bg-white rounded-3xl border border-zinc-200/80 p-8 shadow-sm">
-        <div class="flex items-center justify-between mb-6 pb-4 border-b border-zinc-100">
-            <div>
-                <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">NAVIGATION</span>
-                <h2 class="text-base font-extrabold text-zinc-950 tracking-tight">Akses Cepat Studio</h2>
-            </div>
-            <span class="text-xs font-mono-tag text-zinc-400">QUICK ACTIONS</span>
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <div class="mb-4 pb-3 border-b border-slate-100">
+            <h2 class="text-base font-semibold text-[#0F172A]">Akses Cepat</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             @foreach ($menuCepat as $menu)
-                <a href="{{ $menu['href'] }}" 
-                   class="flex flex-col justify-between p-5 rounded-2xl border border-zinc-200/80 hover:border-zinc-950 hover:shadow-md transition-all duration-300 group bg-zinc-50/50 hover:bg-white">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-zinc-950 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="{{ $menu['ikon'] }}"/>
-                            </svg>
-                        </div>
-                        <span class="text-[10px] font-mono-tag text-zinc-400">[{{ $menu['tag'] }}]</span>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-zinc-900 group-hover:text-zinc-950 transition">{{ $menu['judul'] }}</p>
-                        <p class="text-[11px] text-zinc-500 mt-0.5 line-clamp-1">{{ $menu['desk'] }}</p>
-                    </div>
+                <a href="{{ $menu['href'] }}"
+                   class="p-4 rounded-xl border border-slate-200 theme-hover-soft transition block">
+                    <p class="text-sm font-semibold text-[#0F172A]">{{ $menu['judul'] }}</p>
+                    <p class="text-xs text-slate-500 mt-1">{{ $menu['desk'] }}</p>
                 </a>
             @endforeach
         </div>
     </div>
 
-    {{-- Logbook Terbaru (Activity Ledger) --}}
+    {{-- Logbook Terbaru --}}
     @if(isset($logbookTerbaru) && $logbookTerbaru->isNotEmpty())
-        <div class="bg-white rounded-3xl border border-zinc-200/80 p-8 shadow-sm">
-            <div class="flex items-center justify-between mb-6 pb-4 border-b border-zinc-100">
-                <div>
-                    <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">ACTIVITY STREAM</span>
-                    <h2 class="text-base font-extrabold text-zinc-950 tracking-tight">Catatan Logbook Terakhir</h2>
-                </div>
-                <a href="{{ route('mahasiswa.logbook.index') }}" class="text-xs font-mono-tag font-semibold text-zinc-950 hover:underline">
-                    LIHAT SEMUA &rarr;
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                <h2 class="text-base font-semibold text-[#0F172A]">Catatan Logbook Terakhir</h2>
+                <a href="{{ route('mahasiswa.logbook.index') }}" class="text-sm font-medium theme-text hover:opacity-80">
+                    Lihat semua &rarr;
                 </a>
             </div>
 
-            <div class="divide-y divide-zinc-100">
+            <div class="divide-y divide-slate-100">
                 @foreach($logbookTerbaru as $lb)
-                    <div class="py-4 flex items-center justify-between gap-4">
+                    <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-xs font-bold text-zinc-950 truncate">{{ $lb->kegiatan }}</span>
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono-tag bg-zinc-100 text-zinc-600 border border-zinc-200">
-                                    {{ $lb->tim }}
-                                </span>
-                            </div>
-                            <p class="text-xs text-zinc-500 mt-1 truncate">{{ $lb->deskripsi }}</p>
-                        </div>
-                        <div class="text-right shrink-0 font-mono-tag">
-                            <span class="text-xs text-zinc-400">{{ \Carbon\Carbon::parse($lb->tanggal)->isoFormat('D MMM Y') }}</span>
-                            <div class="mt-1">
-                                @if($lb->status === \App\Enums\StatusLogbook::Draft || $lb->status === 'draft')
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">DRAFT</span>
-                                @elseif($lb->status === \App\Enums\StatusLogbook::Approved || $lb->status === 'approved')
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">APPROVED</span>
-                                @else
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-zinc-100 text-zinc-700 border border-zinc-200">SUBMITTED</span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm font-semibold text-[#0F172A]">{{ $lb->kegiatan }}</span>
+                                @if($lb->tim)
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs theme-soft font-medium">
+                                        {{ $lb->tim }}
+                                    </span>
                                 @endif
                             </div>
+                            <p class="text-sm text-slate-500 mt-1 line-clamp-2">{{ $lb->deskripsi }}</p>
+                        </div>
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                            <span class="text-xs text-slate-500">{{ \Carbon\Carbon::parse($lb->tanggal)->isoFormat('D MMM Y') }}</span>
+                            @if($lb->status === \App\Enums\StatusLogbook::Draft || $lb->status === 'draft')
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">Draft</span>
+                            @elseif($lb->status === \App\Enums\StatusLogbook::Approved || $lb->status === 'approved')
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#ECFDF5] text-[#059669]">Disetujui</span>
+                            @else
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium theme-soft">Diajukan</span>
+                            @endif
                         </div>
                     </div>
                 @endforeach

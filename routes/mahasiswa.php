@@ -18,6 +18,11 @@ Route::middleware(['auth', 'verified', 'role:mahasiswa'])
         Route::post('/presensi/keluar', [PresensiController::class, 'storeKeluar'])->name('presensi.keluar');
         Route::post('/presensi/kamera', [PresensiController::class, 'storeKamera'])->name('presensi.kamera');
 
+        // Presensi Lembur
+        Route::get('/presensi-lembur', [\App\Http\Controllers\Mahasiswa\PresensiLemburController::class, 'index'])->name('presensi-lembur.index');
+        Route::post('/presensi-lembur/mulai', [\App\Http\Controllers\Mahasiswa\PresensiLemburController::class, 'storeMulai'])->name('presensi-lembur.mulai');
+        Route::post('/presensi-lembur/{lembur}/selesai', [\App\Http\Controllers\Mahasiswa\PresensiLemburController::class, 'storeSelesai'])->name('presensi-lembur.selesai');
+
         // Logbook
         Route::get('/logbook', [LogbookController::class, 'index'])->name('logbook.index');
         Route::get('/logbook/create', [LogbookController::class, 'create'])->name('logbook.create');

@@ -27,6 +27,10 @@ class PresensiController extends Controller
             $query->whereDate('tanggal', $tanggal);
         }
 
+        if ($bulan = $request->input('bulan')) {
+            $query->where('tanggal', 'like', "{$bulan}%");
+        }
+
         if ($status = $request->input('status')) {
             $query->where('status', $status);
         }
@@ -44,12 +48,17 @@ class PresensiController extends Controller
 
     public function export(Request $request, ExportRekapService $exportService)
     {
+        $termasukLembur = $request->boolean('termasuk_lembur');
+
+        // Jika mahasiswa spesifik dipilih, ekspor dengan format khusus sesuai template rekap_kehadiran.xlsx
+        if ($userId = $request->input('user_id')) {
+            $user = User::with(['mahasiswaProfile', 'magang', 'presensis', 'presensiLemburs', 'perizinans'])->findOrFail($userId);
+            return $exportService->exportRekapKehadiranCustom($user, $termasukLembur, $request->input('bulan'), $request->input('tanggal'));
+        }
+
         $query = Presensi::with(['user.mahasiswaProfile']);
 
-        // Filter berdasarkan Mahasiswa terpilih untuk diekspor
-        if ($userId = $request->input('user_id')) {
-            $query->where('user_id', $userId);
-        } elseif ($search = $request->input('search')) {
+        if ($search = $request->input('search')) {
             $query->whereHas('user', function ($uq) use ($search) {
                 $uq->where('name', 'like', "%{$search}%");
             });
@@ -59,12 +68,36 @@ class PresensiController extends Controller
             $query->whereDate('tanggal', $tanggal);
         }
 
+        if ($bulan = $request->input('bulan')) {
+            $query->where('tanggal', 'like', "{$bulan}%");
+        }
+
         if ($status = $request->input('status')) {
             $query->where('status', $status);
         }
 
         $presensis = $query->orderBy('tanggal', 'desc')->orderBy('jam_masuk', 'desc')->get();
 
-        return $exportService->exportPresensi($presensis);
+        return $exportService->exportPresensi($presensis, $termasukLembur);
+    }
+
+    /**
+     * Export format khusus Rekap Kehadiran sesuai referensi template rekap_kehadiran.xlsx
+     * Mendukung ekspor 1 mahasiswa terpilih atau seluruh mahasiswa, dengan filter periode.
+     */
+    public function exportRekap(Request $request, ExportRekapService $exportService)
+    {
+        $termasukLembur = $request->boolean('termasuk_lembur');
+        $bulan = $request->input('bulan');
+        $tanggal = $request->input('tanggal');
+        $tanggalMulai = $request->input('tanggal_mulai');
+        $tanggalSelesai = $request->input('tanggal_selesai');
+
+        if ($userId = $request->input('user_id')) {
+            $user = User::with(['mahasiswaProfile', 'magang', 'presensis', 'presensiLemburs', 'perizinans'])->findOrFail($userId);
+            return $exportService->exportRekapKehadiran($user, $termasukLembur, $bulan, $tanggal, $tanggalMulai, $tanggalSelesai);
+        }
+
+        return $exportService->exportRekapKehadiran(null, $termasukLembur, $bulan, $tanggal, $tanggalMulai, $tanggalSelesai);
     }
 }

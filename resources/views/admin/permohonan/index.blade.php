@@ -19,37 +19,35 @@
      x-init="init()">
 
     {{-- ── Breadcrumbs ───────────────────────────────────── --}}
-    <nav class="flex items-center gap-1.5 text-xs text-gray-400 font-medium">
-        <span class="text-gray-700 font-semibold">Permohonan Magang</span>
-        <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        <span>Daftar Pengajuan</span>
+    <nav class="flex items-center gap-2 text-xs text-slate-500 font-medium">
+        <span>Permohonan Magang</span>
+        <span>/</span>
+        <span class="text-slate-700">Daftar Pengajuan</span>
     </nav>
 
     {{-- ── Header + Stats ────────────────────────────────── --}}
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-2">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-2">
         <div>
-            <div class="inline-flex items-center gap-2 text-xs font-mono-tag text-zinc-400 uppercase tracking-widest mb-1.5">
-                <span>// CURATORIAL QUEUE</span>
-            </div>
-            <h1 class="text-3xl font-extrabold text-zinc-950 tracking-tight">Permohonan Masuk</h1>
-            <p class="text-xs text-zinc-500 mt-1">Verifikasi berkas calon peserta dan kelayakan alokasi slot kuota magang.</p>
+            <p class="text-xs font-semibold uppercase tracking-wider theme-text mb-1">Verifikasi Pendaftar</p>
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">Permohonan Masuk</h1>
+            <p class="text-sm text-slate-600 mt-1">Periksa kelengkapan berkas calon peserta dan ketersediaan kuota magang.</p>
         </div>
         {{-- Stat chips --}}
-        <div class="flex flex-wrap gap-2.5 font-mono-tag text-xs">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-zinc-800 border border-zinc-200 shadow-xs">
-                <span class="w-5 h-5 flex items-center justify-center rounded-full bg-zinc-950 text-white font-bold text-[10px]">{{ $stats['total'] }}</span> TOTAL
+        <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200">
+                <strong class="text-[#0F172A]">{{ $stats['total'] }}</strong> Total
             </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                <span class="w-5 h-5 flex items-center justify-center rounded-full bg-amber-100 font-bold text-[10px]">{{ $stats['pending'] }}</span> MENUNGGU
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full theme-soft font-semibold">
+                {{ $stats['pending'] }} Menunggu
             </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 text-zinc-800 border border-zinc-300">
-                <span class="w-5 h-5 flex items-center justify-center rounded-full bg-zinc-200 font-bold text-[10px]">{{ $stats['reviewed'] }}</span> DITINJAU
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700">
+                {{ $stats['reviewed'] }} Ditinjau
             </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span class="w-5 h-5 flex items-center justify-center rounded-full bg-emerald-100 font-bold text-[10px]">{{ $stats['approved'] }}</span> APPROVED
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] text-[#059669] font-semibold">
+                {{ $stats['approved'] }} Disetujui
             </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-                <span class="w-5 h-5 flex items-center justify-center rounded-full bg-rose-100 font-bold text-[10px]">{{ $stats['rejected'] }}</span> REJECTED
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-200 text-[#0F172A] font-semibold">
+                {{ $stats['rejected'] }} Ditolak
             </div>
         </div>
     </div>
@@ -212,7 +210,7 @@
                                     <div class="text-[11px] text-gray-400">s/d {{ $dSelesai->isoFormat('D MMM Y') }}</div>
                                     <div class="flex items-center gap-1 mt-1">
                                         <span class="text-[10px] px-1.5 py-0.2 rounded font-semibold {{ $profile?->status_konversi ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-gray-100 text-gray-600 border border-gray-200' }}">
-                                            {{ $profile?->status_konversi ? 'Konversi SKS' : 'Reguler' }}
+                                            {{ $profile?->status_konversi ? 'Konversi SKS' : 'Mandiri' }}
                                         </span>
                                         <span class="text-[10px] text-gray-400">· {{ $durasiBulan }} bln</span>
                                     </div>

@@ -220,7 +220,7 @@
                             </span>
                         @else
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
-                                Tidak (Reguler - Min. 2,5 Bulan)
+                                Tidak (Mandiri - Min. 2,5 Bulan)
                             </span>
                         @endif
                     </div>
@@ -229,15 +229,13 @@
                         <div class="text-gray-800 font-medium">{{ $profile?->device ?? '-' }}</div>
                     </div>
                     <div>
-                        <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">BPJS Ketenagakerjaan</div>
-                        @if($profile?->punya_bpjs)
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                                Sudah Punya
-                            </span>
-                        @else
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                                Belum Punya
-                            </span>
+                        <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">Asuransi Kegiatan (Swasta/Pemerintah)</div>
+                        <div class="text-gray-900 font-semibold text-xs">{{ $profile?->asuransi_kegiatan ?? ($profile?->punya_bpjs ? 'BPJS Ketenagakerjaan' : 'Belum Punya') }}</div>
+                        @if($profile?->link_bukti_asuransi)
+                            <a href="{{ $profile->link_bukti_asuransi }}" target="_blank" class="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-orange-600 hover:text-orange-700 underline">
+                                <span>Lihat Bukti Asuransi</span>
+                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
                         @endif
                     </div>
                 </div>

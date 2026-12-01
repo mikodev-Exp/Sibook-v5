@@ -10,6 +10,7 @@ class Magang extends Model
 {
     protected $fillable = [
         'user_id',
+        'tim_id',
         'tanggal_mulai',
         'tanggal_selesai',
         'status',
@@ -28,6 +29,11 @@ class Magang extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function tim(): BelongsTo
+    {
+        return $this->belongsTo(Tim::class);
     }
 
     public function isActive(): bool

@@ -235,7 +235,7 @@
                             </span>
                         @else
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
-                                Tidak (Reguler - Min. 2,5 Bulan)
+                                Tidak Konversi (Mandiri)
                             </span>
                         @endif
                     </div>
@@ -244,15 +244,13 @@
                         <div class="text-gray-800 font-medium">{{ $profile?->device ?? '-' }}</div>
                     </div>
                     <div>
-                        <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">BPJS Ketenagakerjaan</div>
-                        @if($profile?->punya_bpjs)
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                                Sudah Punya
-                            </span>
-                        @else
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                                Belum Punya
-                            </span>
+                        <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">Asuransi Kegiatan (Swasta/Pemerintah)</div>
+                        <div class="text-gray-900 font-semibold text-xs">{{ $profile?->asuransi_kegiatan ?? ($profile?->punya_bpjs ? 'BPJS Ketenagakerjaan' : 'Belum Punya') }}</div>
+                        @if($profile?->link_bukti_asuransi)
+                            <a href="{{ $profile->link_bukti_asuransi }}" target="_blank" class="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700 underline">
+                                <span>Lihat Bukti Asuransi</span>
+                                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
                         @endif
                     </div>
                 </div>
@@ -682,5 +680,59 @@
 
         </div>
     </div>
+
+    {{-- ====== CARD RANGKUMAN NILAI & WAWANCARA ====== --}}
+    @php $profileUser = $permohonan->user; @endphp
+    @if($profileUser && $profileUser->mahasiswaProfile)
+    <div class="mt-6 bg-white rounded-2xl border border-gray-150 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-mono text-gray-400 uppercase tracking-widest block mb-0.5">SUPER ADMIN ONLY</span>
+                <h3 class="text-sm font-extrabold text-gray-900 tracking-tight">📝 Rangkuman Nilai &amp; Wawancara</h3>
+            </div>
+            @if($profileUser->mahasiswaProfile->nilai_rangkuman !== null)
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    Nilai: {{ $profileUser->mahasiswaProfile->nilai_rangkuman }}
+                </span>
+            @endif
+        </div>
+        <div class="p-6">
+            @if(session('success'))
+                <div class="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-xl">
+                    {{ session('success') }}
+                </div>
+            @endif
+            <form action="{{ route('superuser.mahasiswa.rangkuman.update', $profileUser->id) }}" method="POST" class="space-y-4">
+                @csrf
+                @method('PATCH')
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Nilai Akhir (0 – 100)</label>
+                        <input type="number" name="nilai_rangkuman" min="0" max="100" step="0.01"
+                               value="{{ old('nilai_rangkuman', $profileUser->mahasiswaProfile->nilai_rangkuman) }}"
+                               placeholder="Contoh: 87.5"
+                               class="w-full text-xs border border-gray-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition">
+                        @error('nilai_rangkuman')<p class="text-[11px] text-rose-600 mt-1">{{ $message }}</p>@enderror
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1.5">Catatan Wawancara</label>
+                    <textarea name="catatan_wawancara" rows="4"
+                              placeholder="Tuliskan catatan hasil wawancara, kesan, rekomendasi, atau penilaian kualitatif..."
+                              class="w-full text-xs border border-gray-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition resize-y">{{ old('catatan_wawancara', $profileUser->mahasiswaProfile->catatan_wawancara) }}</textarea>
+                    @error('catatan_wawancara')<p class="text-[11px] text-rose-600 mt-1">{{ $message }}</p>@enderror
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition shadow-sm">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Simpan Rangkuman
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    @endif
+
 </div>
 @endsection

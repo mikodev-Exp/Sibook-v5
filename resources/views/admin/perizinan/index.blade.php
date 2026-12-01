@@ -27,7 +27,7 @@
                 <span class="text-gray-400">Daftar Pengajuan Izin</span>
             </nav>
             <h1 class="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight">
-                Perizinan Mahasiswa
+                Pengajuan Izin Mahasiswa
             </h1>
         </div>
 
