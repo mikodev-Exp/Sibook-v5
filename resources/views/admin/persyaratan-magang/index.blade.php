@@ -6,46 +6,40 @@
 <div x-data="requirementAdmin()" x-init="init()" class="space-y-6 pb-16">
 
     {{-- ── 1. Page Header (dengan Logo BPS) ──────────────────────── --}}
-    <div class="bg-white rounded-3xl border border-zinc-200/80 p-7 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div class="flex items-center gap-4">
-            <div class="w-14 h-14 bg-zinc-50 border border-zinc-200/80 rounded-2xl p-2.5 flex items-center justify-center shrink-0 shadow-xs">
-                <x-logo-bps class="h-9 w-auto object-contain" />
+            <div class="w-12 h-12 bg-[#F8FAFC] border border-slate-200 rounded-xl p-2 flex items-center justify-center shrink-0">
+                <x-logo-bps class="h-8 w-auto object-contain" />
             </div>
             <div>
+                <p class="text-xs font-semibold uppercase tracking-wider theme-text mb-0.5">Pengaturan Kuota &amp; Syarat</p>
                 <div class="flex items-center gap-3 flex-wrap">
-                    <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block">// CURATORIAL CONTROL DESK</span>
-                </div>
-                <div class="flex items-center gap-3 flex-wrap mt-0.5">
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">Requirement &amp; Kuota Magang</h1>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">Requirement &amp; Kuota Magang</h1>
                     @if($setting->status === 'open')
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tag font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            STATUS: DIBUKA
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669]">
+                            Dibuka
                         </span>
                     @elseif($setting->status === 'soon')
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tag font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                            STATUS: SEGERA DIBUKA
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold theme-soft">
+                            Segera Dibuka
                         </span>
                     @else
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono-tag font-semibold bg-rose-50 text-rose-700 border border-rose-200">
-                            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                            STATUS: DITUTUP
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-[#0F172A]">
+                            Ditutup
                         </span>
                     @endif
                 </div>
-                <p class="text-xs text-zinc-500 mt-1.5">
-                    Kelola kriteria kurasi, formulir evaluasi, dan kuota penerimaan per jurusan yang sinkron dengan basis data landing page publik.
-                    <span class="text-zinc-400 font-mono-tag">· Diperbarui {{ $lastUpdated->diffForHumans() }}</span>
+                <p class="text-sm text-slate-600 mt-1">
+                    Kelola syarat pendaftaran, formulir seleksi, dan kuota per rumpun jurusan untuk halaman publik.
+                    <span class="text-slate-400">· Diperbarui {{ $lastUpdated->diffForHumans() }}</span>
                 </p>
             </div>
         </div>
 
-        <div class="flex items-center gap-3 self-start md:self-center flex-wrap">
+        <div class="flex items-center gap-2.5 self-start md:self-center flex-wrap">
             <a href="{{ route('admin.dashboard') }}"
-               class="inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 text-xs font-mono-tag font-semibold rounded-xl transition shadow-xs">
-                <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                <span>KEMBALI</span>
+               class="inline-flex items-center px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">
+                Kembali
             </a>
             <a href="{{ route('home') }}#kuota-magang" target="_blank"
                class="inline-flex items-center gap-2 px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-mono-tag font-semibold rounded-xl transition shadow-sm hover:shadow group">

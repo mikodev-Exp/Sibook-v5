@@ -1,87 +1,104 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="biru">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pendaftaran Magang - Magistra BPS Kota Surabaya</title>
 
-    <!-- Google Fonts Bunny: Figtree & Space Mono untuk estetika Gallery NFT -->
+    <!-- Tipografi Poppins: Bersih, Modern, & Mudah Dibaca -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:300,400,500,600,700,800|space-mono:400,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700&display=swap" rel="stylesheet" />
+
+    <script>
+        (function () {
+            const saved = localStorage.getItem('sibook_theme');
+            if (saved === 'biru' || saved === 'hijau' || saved === 'oranye') {
+                document.documentElement.setAttribute('data-theme', saved);
+            }
+        })();
+    </script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        body {
-            font-family: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        html, body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
-        .font-mono-tag {
-            font-family: 'Space Mono', monospace, ui-monospace;
-        }
     </style>
 </head>
-<body class="bg-[#FAFAFA] text-zinc-900 min-h-screen py-12 px-4 selection:bg-zinc-950 selection:text-white">
+<body x-data="{
+          activeTheme: (['biru', 'hijau', 'oranye'].includes(localStorage.getItem('sibook_theme')) ? localStorage.getItem('sibook_theme') : 'biru'),
+          setTheme(val) {
+              this.activeTheme = val;
+              localStorage.setItem('sibook_theme', val);
+              document.documentElement.setAttribute('data-theme', val);
+          }
+      }"
+      x-init="setTheme(activeTheme)"
+      class="bg-[#F8FAFC] text-[#0F172A] min-h-screen py-8 sm:py-12 px-4">
 
     <div class="max-w-2xl mx-auto space-y-6">
 
-        {{-- Top Navigation & Home Link --}}
-        <div class="flex items-center justify-between pb-2">
-            <a href="{{ route('home') }}" 
-               class="inline-flex items-center gap-2 text-xs font-mono-tag text-zinc-500 hover:text-zinc-950 transition-colors py-1.5 px-3 rounded-lg hover:bg-zinc-100">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-                <span>BERANDA UTAMA</span>
+        {{-- Navigasi Atas & Pemilih 3 Tema BPS --}}
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ route('home') }}"
+               class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 theme-hover-text transition py-1.5 px-3 rounded-xl bg-white border border-slate-200">
+                &larr; Kembali ke Beranda
             </a>
 
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200/80 text-[11px] font-mono-tag text-zinc-600">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>MINTING TERMINAL // OPEN</span>
+            <div class="flex items-center gap-2.5">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-slate-200" role="group" aria-label="Pilih tema warna BPS">
+                    <button type="button" @click="setTheme('biru')" :class="activeTheme === 'biru' ? 'ring-2 ring-[#0284C7] ring-offset-1 scale-110' : 'opacity-65 hover:opacity-100'" class="w-3.5 h-3.5 rounded-full bg-[#0284C7] transition cursor-pointer" title="Tema Biru BPS"></button>
+                    <button type="button" @click="setTheme('hijau')" :class="activeTheme === 'hijau' ? 'ring-2 ring-[#16A34A] ring-offset-1 scale-110' : 'opacity-65 hover:opacity-100'" class="w-3.5 h-3.5 rounded-full bg-[#16A34A] transition cursor-pointer" title="Tema Hijau BPS"></button>
+                    <button type="button" @click="setTheme('oranye')" :class="activeTheme === 'oranye' ? 'ring-2 ring-[#EA580C] ring-offset-1 scale-110' : 'opacity-65 hover:opacity-100'" class="w-3.5 h-3.5 rounded-full bg-[#EA580C] transition cursor-pointer" title="Tema Oranye BPS"></button>
+                </div>
+
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#ECFDF5] text-[#059669] text-xs font-semibold">
+                    Pendaftaran Dibuka
+                </span>
             </div>
         </div>
 
-        {{-- Header Minimalis Placard --}}
-        <div class="bg-white rounded-3xl border border-zinc-200/80 p-8 shadow-sm text-center relative overflow-hidden">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-mono-tag mb-4">
-                <span>MAGISTRA [V5.0]</span>
-                <span class="text-zinc-300">•</span>
-                <span>BPS KOTA SURABAYA</span>
-            </div>
-            <h1 class="text-3xl font-extrabold tracking-tight text-zinc-950">
-                Formulir Pendaftaran Magang
+        {{-- Header Formulir --}}
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full theme-soft text-xs font-semibold mb-3">
+                Magistra • BPS Kota Surabaya
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+                Formulir Pengajuan Magang
             </h1>
-            <p class="text-xs text-zinc-500 mt-2 max-w-md mx-auto leading-relaxed">
-                Lengkapi seluruh parameter data di bawah ini untuk menerbitkan <span class="font-mono-tag font-semibold text-zinc-800">Applicant Pass</span> dan mengajukan berkas seleksi kurasi.
+            <p class="text-sm text-slate-600 mt-2 max-w-lg mx-auto leading-relaxed">
+                Lengkapi data diri, informasi akademik, dan dokumen persyaratan di bawah ini untuk mengajukan permohonan magang.
             </p>
         </div>
 
-        {{-- Progres Kelengkapan Formulir (Minimalist Meter) --}}
-        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-xs">
-            <div class="flex justify-between items-center text-xs font-mono-tag text-zinc-500 mb-2.5">
-                <span class="uppercase tracking-wider">COMPLETION STATUS</span>
-                <span id="progressText" class="font-bold text-zinc-950">0%</span>
+        {{-- Progres Kelengkapan Formulir --}}
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <div class="flex justify-between items-center text-sm text-slate-600 mb-2">
+                <span class="font-medium">Kelengkapan Formulir</span>
+                <span id="progressText" class="font-bold theme-text">0%</span>
             </div>
-            <div class="w-full bg-zinc-100 rounded-full h-2 overflow-hidden p-0.5 border border-zinc-200/50">
-                <div id="progressBar" class="h-full rounded-full bg-zinc-950 transition-all duration-300" style="width: 0%;"></div>
+            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                <div id="progressBar" class="h-full rounded-full theme-bg transition-all duration-300" style="width: 0%;"></div>
             </div>
         </div>
 
         {{-- Kartu Utama Formulir --}}
-        <div class="bg-white rounded-3xl border border-zinc-200/80 p-7 sm:p-10 shadow-sm">
-            
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+
             {{-- Alert Notifikasi Error --}}
             @if(session('error'))
-                <div class="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-2xl flex items-start justify-between font-mono-tag">
+                <div class="mb-6 p-4 bg-slate-50 border border-slate-300 border-l-4 border-l-[#0F172A] text-[#0F172A] text-sm rounded-xl flex items-start justify-between gap-3">
                     <span>{{ session('error') }}</span>
-                    <button type="button" onclick="this.parentElement.remove()" class="text-rose-400 hover:text-rose-600">&times;</button>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-slate-500 hover:text-[#0F172A] font-bold">&times;</button>
                 </div>
             @endif
 
             @if($errors->any())
-                <div class="mb-6 p-5 bg-rose-50 border border-rose-200 text-rose-800 text-xs rounded-2xl space-y-2">
-                    <p class="font-bold font-mono-tag text-xs tracking-wider uppercase">// PERIKSA KEMBALI ISIAN ANDA:</p>
-                    <ul class="list-disc list-inside space-y-1 text-xs">
+                <div class="mb-6 p-4 sm:p-5 bg-slate-50 border border-slate-300 border-l-4 border-l-[#0F172A] text-[#0F172A] text-sm rounded-xl space-y-2">
+                    <p class="font-semibold">Mohon periksa kembali isian Anda:</p>
+                    <ul class="list-disc list-inside space-y-1 text-xs text-slate-700">
                         @foreach($errors->all() as $pesanError)
                             <li>{{ $pesanError }}</li>
                         @endforeach
@@ -89,356 +106,326 @@
                 </div>
             @endif
 
-            <form id="formPendaftaran" action="{{ route('pendaftar.register.store') }}" method="POST" enctype="multipart/form-data" class="space-y-10">
+            <form id="formPendaftaran" action="{{ route('pendaftar.register.store') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
                 @csrf
 
                 {{-- ================= BAGIAN 1: DATA DIRI ================= --}}
-                <section class="space-y-5">
-                    <div class="border-b border-zinc-100 pb-3 flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">SECTION 01</span>
-                            <h2 class="text-sm font-bold uppercase tracking-wider text-zinc-950">Data Pribadi Calon Peserta</h2>
-                        </div>
-                        <span class="text-[11px] font-mono-tag text-zinc-400">IDENTITY</span>
+                <section class="space-y-4">
+                    <div class="border-b border-slate-100 pb-3">
+                        <span class="text-xs font-semibold theme-text block">Bagian 1</span>
+                        <h2 class="text-base font-bold text-[#0F172A]">Data Pribadi Calon Peserta</h2>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {{-- Nama Lengkap --}}
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Nama Lengkap <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Nama Lengkap <span class="text-slate-500">*</span>
                             </label>
                             <input type="text" name="nama_lengkap" value="{{ old('nama_lengkap') }}" required
                                    placeholder="Masukkan nama lengkap sesuai KTP / KTM"
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition">
-                            @error('nama_lengkap')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('nama_lengkap')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Jenis Kelamin --}}
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Jenis Kelamin <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Jenis Kelamin <span class="text-slate-500">*</span>
                             </label>
                             <div class="grid grid-cols-2 gap-3">
                                 <label class="cursor-pointer">
                                     <input type="radio" name="jenis_kelamin" value="Laki-laki" required class="peer sr-only" {{ old('jenis_kelamin') == 'Laki-laki' ? 'checked' : '' }}>
-                                    <div class="px-4 py-2.5 text-center rounded-xl border border-zinc-200 text-xs font-medium text-zinc-600 transition peer-checked:border-zinc-950 peer-checked:bg-zinc-950 peer-checked:text-white">
+                                    <div class="theme-peer-checked px-4 py-2.5 text-center rounded-xl border border-slate-200 text-sm font-medium text-slate-700 transition">
                                         Laki-laki
                                     </div>
                                 </label>
                                 <label class="cursor-pointer">
                                     <input type="radio" name="jenis_kelamin" value="Perempuan" required class="peer sr-only" {{ old('jenis_kelamin') == 'Perempuan' ? 'checked' : '' }}>
-                                    <div class="px-4 py-2.5 text-center rounded-xl border border-zinc-200 text-xs font-medium text-zinc-600 transition peer-checked:border-zinc-950 peer-checked:bg-zinc-950 peer-checked:text-white">
+                                    <div class="theme-peer-checked px-4 py-2.5 text-center rounded-xl border border-slate-200 text-sm font-medium text-slate-700 transition">
                                         Perempuan
                                     </div>
                                 </label>
                             </div>
-                            @error('jenis_kelamin')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                            @error('jenis_kelamin')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- No. HP --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                No. WhatsApp / HP <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                No. WhatsApp / HP <span class="text-slate-500">*</span>
                             </label>
                             <input type="text" name="no_hp" value="{{ old('no_hp') }}" required inputmode="numeric"
                                    placeholder="08xxxxxxxxxx"
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
-                            @error('no_hp')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('no_hp')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Username Instagram --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Akun Instagram <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Akun Instagram <span class="text-slate-500">*</span>
                             </label>
                             <input type="text" name="username_ig" value="{{ old('username_ig') }}" required
                                    placeholder="@username"
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition">
-                            @error('username_ig')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('username_ig')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Link Pasfoto --}}
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Tautan Pasfoto Resmi (Google Drive) <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Tautan Pasfoto Resmi (Google Drive) <span class="text-slate-500">*</span>
                             </label>
                             <input type="url" name="link_pasfoto" value="{{ old('link_pasfoto') }}" required
                                    placeholder="https://drive.google.com/..."
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
-                            <p class="text-[11px] text-zinc-400 mt-1 font-mono-tag">Pastikan akses link diatur ke 'Anyone with the link' (Publik).</p>
-                            @error('link_pasfoto')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            <p class="text-xs text-slate-500 mt-1">Pastikan akses tautan diatur ke "Siapa saja yang memiliki tautan" agar dapat diperiksa admin.</p>
+                            @error('link_pasfoto')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
                     </div>
                 </section>
 
                 {{-- ================= BAGIAN 2: DATA AKADEMIK ================= --}}
-                <section class="space-y-5 pt-2">
-                    <div class="border-b border-zinc-100 pb-3 flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">SECTION 02</span>
-                            <h2 class="text-sm font-bold uppercase tracking-wider text-zinc-950">Profil Akademik &amp; Rencana Magang</h2>
-                        </div>
-                        <span class="text-[11px] font-mono-tag text-zinc-400">ACADEMICS</span>
+                <section class="space-y-4 pt-2">
+                    <div class="border-b border-slate-100 pb-3">
+                        <span class="text-xs font-semibold theme-text block">Bagian 2</span>
+                        <h2 class="text-base font-bold text-[#0F172A]">Data Kampus &amp; Rencana Magang</h2>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {{-- Universitas --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Universitas / Institut <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Perguruan Tinggi / Kampus <span class="text-slate-500">*</span>
                             </label>
                             <input type="text" name="universitas" value="{{ old('universitas') }}" required
                                    placeholder="Nama universitas"
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition">
-                            @error('universitas')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('universitas')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Program Studi --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Program Studi / Jurusan <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Program Studi / Jurusan <span class="text-slate-500">*</span>
                             </label>
                             <input type="text" name="program_studi" value="{{ old('program_studi') }}" required
                                    placeholder="Contoh: Statistika / Informatika"
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition">
-                            @error('program_studi')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('program_studi')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Dosen Pembimbing --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Nama Dosen Pembimbing <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Nama Dosen Pembimbing <span class="text-slate-500">*</span>
                             </label>
                             <input type="text" name="nama_dosen_pembimbing" value="{{ old('nama_dosen_pembimbing') }}" required
                                    placeholder="Nama lengkap & gelar dosen"
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition">
-                            @error('nama_dosen_pembimbing')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('nama_dosen_pembimbing')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- No. HP Dosen Pembimbing --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Kontak Dosen Pembimbing <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                No. HP Dosen Pembimbing <span class="text-slate-500">*</span>
                             </label>
                             <input type="text" name="no_hp_dosen_pembimbing" value="{{ old('no_hp_dosen_pembimbing') }}" required inputmode="numeric"
                                    placeholder="08xxxxxxxxxx"
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
-                            @error('no_hp_dosen_pembimbing')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('no_hp_dosen_pembimbing')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Status Konversi SKS --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Status Konversi SKS <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Konversi SKS <span class="text-slate-500">*</span>
                             </label>
                             <div class="grid grid-cols-2 gap-2">
                                 <label class="cursor-pointer">
                                     <input type="radio" name="status_konversi" value="1" required class="peer sr-only" {{ old('status_konversi', '1') == '1' ? 'checked' : '' }}>
-                                    <div class="px-3 py-2.5 text-center rounded-xl border border-zinc-200 text-xs font-medium text-zinc-600 transition peer-checked:border-zinc-950 peer-checked:bg-zinc-950 peer-checked:text-white">
+                                    <div class="theme-peer-checked px-3 py-2.5 text-center rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 transition">
                                         Ya (Konversi SKS)
                                     </div>
                                 </label>
                                 <label class="cursor-pointer">
                                     <input type="radio" name="status_konversi" value="0" required class="peer sr-only" {{ old('status_konversi') === '0' ? 'checked' : '' }}>
-                                    <div class="px-3 py-2.5 text-center rounded-xl border border-zinc-200 text-xs font-medium text-zinc-600 transition peer-checked:border-zinc-950 peer-checked:bg-zinc-950 peer-checked:text-white">
-                                        Tidak Konversi (Mandiri)
+                                    <div class="theme-peer-checked px-3 py-2.5 text-center rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 transition">
+                                        Tidak (Mandiri)
                                     </div>
                                 </label>
                             </div>
-                            @error('status_konversi')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                            @error('status_konversi')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Perangkat / Device --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Perangkat Kerja Utama <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Perangkat yang Dibawa <span class="text-slate-500">*</span>
                             </label>
                             <input type="text" name="device" value="{{ old('device') }}" required
-                                   placeholder="Contoh: Laptop Windows / MacBook M2"
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition">
-                            @error('device')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   placeholder="Contoh: Laptop Windows / MacBook"
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('device')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Periode Tanggal --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Tanggal Mulai <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Tanggal Mulai Magang <span class="text-slate-500">*</span>
                             </label>
                             <input type="date" id="tanggalMulai" name="tanggal_mulai" value="{{ old('tanggal_mulai') }}" required
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
-                            @error('tanggal_mulai')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('tanggal_mulai')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Tanggal Selesai <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Tanggal Selesai Magang <span class="text-slate-500">*</span>
                             </label>
                             <input type="date" id="tanggalSelesai" name="tanggal_selesai" value="{{ old('tanggal_selesai') }}" required
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
-                            @error('tanggal_selesai')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('tanggal_selesai')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Kotak Info Durasi Minimal --}}
-                        <div id="durasiInfoBox" class="sm:col-span-2 text-xs p-4 rounded-2xl border bg-zinc-50 border-zinc-200/80 text-zinc-700 flex items-start gap-3 font-mono-tag">
-                            <svg class="w-4 h-4 text-zinc-900 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                            <div class="space-y-1">
-                                <p class="font-bold text-xs text-zinc-900">// KETENTUAN DURASI MAGANG:</p>
-                                <p class="text-[11px] text-zinc-600 leading-relaxed" id="durasiInfoDesc">
-                                    • Berlaku untuk <b>semua status konversi</b> (konversi maupun non-konversi).<br>
-                                    • Minimal <b>65 hari kerja efektif</b> (≈ 3 bulan), tidak termasuk Sabtu, Minggu, dan hari libur nasional.
-                                </p>
-                                <p id="durasiKalkulasi" class="text-[11px] font-semibold text-emerald-700 mt-1 hidden"></p>
-                            </div>
+                        <div id="durasiInfoBox" class="sm:col-span-2 text-sm p-4 rounded-xl border theme-border-soft theme-soft">
+                            <p class="font-semibold text-[#0F172A]">Ketentuan Durasi Magang</p>
+                            <p class="text-xs text-slate-700 leading-relaxed mt-1" id="durasiInfoDesc">
+                                &bull; Berlaku untuk semua jalur (konversi SKS maupun jalur mandiri).<br>
+                                &bull; Minimal <strong>65 hari kerja efektif</strong> (sekitar 3 bulan), tidak termasuk Sabtu, Minggu, dan hari libur nasional.
+                            </p>
+                            <p id="durasiKalkulasi" class="text-xs font-semibold text-[#059669] mt-2 hidden"></p>
                         </div>
 
                         {{-- ASURANSI KEGIATAN --}}
                         <div class="sm:col-span-2 space-y-4">
                             <div>
-                                <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                    ASURANSI KEGIATAN (SWASTA/PEMERINTAH) <span class="text-rose-500">*</span>
+                                <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                    Asuransi Kegiatan (Swasta/Pemerintah) <span class="text-slate-500">*</span>
                                 </label>
                                 <input type="text" name="asuransi_kegiatan" value="{{ old('asuransi_kegiatan') }}" required
-                                       placeholder="Contoh: BPJS Ketenagakerjaan / Asuransi Swasta / Asuransi Kampus"
-                                       class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
-                                @error('asuransi_kegiatan')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                       placeholder="Contoh: BPJS Ketenagakerjaan / Asuransi Kampus"
+                                       class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                                @error('asuransi_kegiatan')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                             </div>
 
                             <div>
-                                <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                    Unggah Bukti Asuransi (Tautan Google Drive / URL Berkas) <span class="text-rose-500">*</span>
+                                <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                    Tautan Bukti Asuransi (Google Drive / URL) <span class="text-slate-500">*</span>
                                 </label>
                                 <input type="url" name="link_bukti_asuransi" value="{{ old('link_bukti_asuransi') }}" required
                                        placeholder="https://drive.google.com/file/d/..."
-                                       class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
-                                <p class="text-[11px] text-zinc-400 mt-1 font-mono-tag">Pastikan akses link dapat dilihat publik/admin untuk verifikasi.</p>
-                                @error('link_bukti_asuransi')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                       class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                                <p class="text-xs text-slate-500 mt-1">Pastikan akses tautan dapat dibuka oleh admin untuk pemeriksaan.</p>
+                                @error('link_bukti_asuransi')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                             </div>
                         </div>
                     </div>
                 </section>
 
                 {{-- ================= BAGIAN 3: BERKAS ================= --}}
-                <section class="space-y-5 pt-2">
-                    <div class="border-b border-zinc-100 pb-3 flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">SECTION 03</span>
-                            <h2 class="text-sm font-bold uppercase tracking-wider text-zinc-950">Berkas Verifikasi Pendukung</h2>
-                        </div>
-                        <span class="text-[11px] font-mono-tag text-zinc-400">DOCUMENTS</span>
+                <section class="space-y-4 pt-2">
+                    <div class="border-b border-slate-100 pb-3">
+                        <span class="text-xs font-semibold theme-text block">Bagian 3</span>
+                        <h2 class="text-base font-bold text-[#0F172A]">Unggah Berkas Persyaratan</h2>
                     </div>
 
-                    <div class="p-4 bg-zinc-50 border border-zinc-200/80 rounded-2xl text-xs text-zinc-600 leading-relaxed font-mono-tag">
-                        <span class="font-bold text-zinc-950 block mb-1">// INSTRUKSI DOKUMEN:</span>
-                        Gabungkan dokumen persyaratan (Surat Pengantar Kampus, CV, Portofolio/Transkrip Nilai) menjadi <b>1 file PDF, ZIP, atau RAR</b> (maksimal ukuran 5MB).
+                    <div class="p-4 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed">
+                        <span class="font-semibold text-[#0F172A] block mb-1">Petunjuk Berkas</span>
+                        Gabungkan Surat Pengantar Kampus, CV, dan Transkrip Nilai menjadi <strong>1 file PDF, ZIP, atau RAR</strong> (ukuran maksimal 5 MB).
                     </div>
 
                     {{-- Dropzone File --}}
                     <label id="dropzone" for="inputDokumen"
-                           class="flex flex-col items-center justify-center p-8 border-2 border-dashed border-zinc-200 rounded-2xl bg-zinc-50/50 hover:bg-zinc-50 hover:border-zinc-950 cursor-pointer transition-all duration-300 group">
+                           class="flex flex-col items-center justify-center p-7 border-2 border-dashed border-slate-300 rounded-2xl bg-[#F8FAFC] hover:bg-white cursor-pointer transition text-center">
                         <input type="file" id="inputDokumen" name="dokumen" required accept=".pdf,.zip,.rar" class="sr-only">
-                        <div class="w-12 h-12 rounded-2xl bg-white border border-zinc-200 flex items-center justify-center mb-3 shadow-xs group-hover:scale-105 transition-transform">
-                            <svg class="w-6 h-6 text-zinc-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
-                            </svg>
-                        </div>
-                        <p class="text-xs font-semibold text-zinc-950">Pilih berkas arsip atau drag &amp; drop ke sini</p>
-                        <p class="text-[11px] font-mono-tag text-zinc-400 mt-1">FORMAT DITERIMA: PDF, ZIP, RAR (MAKS. 5MB)</p>
+                        <p class="text-sm font-semibold text-[#0F172A]">Pilih file atau seret berkas ke sini</p>
+                        <p class="text-xs text-slate-500 mt-1">Format diterima: PDF, ZIP, RAR (Maks. 5 MB)</p>
                     </label>
-                    @error('dokumen')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                    @error('dokumen')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
 
                     {{-- Status File Terpilih --}}
-                    <div id="fileInfo" class="hidden items-center justify-between p-3.5 bg-zinc-900 text-white rounded-2xl text-xs font-mono-tag">
-                        <div class="flex items-center gap-3 truncate">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span class="font-bold truncate" id="fileName">-</span>
-                            <span class="text-zinc-400" id="fileSize">-</span>
+                    <div id="fileInfo" class="hidden items-center justify-between p-3.5 theme-soft border theme-border-soft rounded-xl text-sm">
+                        <div class="flex items-center gap-2.5 truncate">
+                            <span class="font-semibold truncate text-[#0F172A]" id="fileName">-</span>
+                            <span class="text-xs text-slate-600" id="fileSize">-</span>
                         </div>
-                        <button type="button" id="btnHapusFile" class="text-xs text-rose-300 hover:text-white font-medium ml-3 px-2 py-1 rounded bg-zinc-800">
-                            HAPUS
+                        <button type="button" id="btnHapusFile" class="text-xs text-slate-700 hover:text-[#0F172A] font-semibold ml-3 px-2.5 py-1 rounded-lg bg-white border border-slate-200">
+                            Hapus
                         </button>
                     </div>
                 </section>
 
                 {{-- ================= BAGIAN 4: AKUN AKSES ================= --}}
-                <section class="space-y-5 pt-2">
-                    <div class="border-b border-zinc-100 pb-3 flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">SECTION 04</span>
-                            <h2 class="text-sm font-bold uppercase tracking-wider text-zinc-950">Pendaftaran Akun Sibook</h2>
-                        </div>
-                        <span class="text-[11px] font-mono-tag text-zinc-400">CREDENTIALS</span>
+                <section class="space-y-4 pt-2">
+                    <div class="border-b border-slate-100 pb-3">
+                        <span class="text-xs font-semibold theme-text block">Bagian 4</span>
+                        <h2 class="text-base font-bold text-[#0F172A]">Pembuatan Akun Login</h2>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {{-- Email --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Alamat Email Login <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Alamat Email <span class="text-slate-500">*</span>
                             </label>
                             <input type="email" name="email" value="{{ old('email') }}" required
                                    placeholder="nama@email.com"
-                                   class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition font-mono-tag">
-                            @error('email')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('email')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- Password --}}
                         <div>
-                            <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">
-                                Kata Sandi Baru <span class="text-rose-500">*</span>
+                            <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Kata Sandi Baru <span class="text-slate-500">*</span>
                             </label>
                             <div class="relative">
                                 <input type="password" id="inputPassword" name="password" required minlength="8"
                                        placeholder="Minimal 8 karakter"
-                                       class="w-full text-xs bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5 pr-10 focus:outline-none focus:ring-1 focus:ring-zinc-950 focus:border-zinc-950 transition">
-                                <button type="button" id="btnTogglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-400 hover:text-zinc-700">
-                                    <svg id="ikonMataBuka" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                    </svg>
-                                    <svg id="ikonMataTutup" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L6.59 6.59m7.532 7.532l3.29 3.29M3 3l3.59 3.59m14.82 8.82L21.836 21" />
-                                    </svg>
+                                       class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 pr-16 text-[#0F172A] transition">
+                                <button type="button" id="btnTogglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-xs font-medium text-slate-500 hover:text-[#0F172A]">
+                                    <span id="ikonMataBuka">Lihat</span>
+                                    <span id="ikonMataTutup" class="hidden">Tutup</span>
                                 </button>
                             </div>
-                            
-                            {{-- Indikator kekuatan password --}}
-                            <div class="mt-2.5 hidden" id="barisKekuatan">
+
+                            <div class="mt-2 hidden" id="barisKekuatan">
                                 <div class="flex items-center gap-2">
-                                    <div class="flex-1 bg-zinc-100 rounded-full h-1 overflow-hidden">
-                                        <div id="kekuatanBar" class="h-1 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                                    <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                        <div id="kekuatanBar" class="h-1.5 rounded-full transition-all duration-300" style="width: 0%;"></div>
                                     </div>
-                                    <span id="kekuatanLabel" class="text-[10px] font-mono-tag font-semibold text-zinc-400">-</span>
+                                    <span id="kekuatanLabel" class="text-xs font-semibold text-slate-500">-</span>
                                 </div>
                             </div>
-                            @error('password')<p class="text-xs text-rose-600 mt-1">{{ $message }}</p>@enderror
+                            @error('password')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
                     </div>
                 </section>
 
                 {{-- ================= TOMBOL AKSI ================= --}}
-                <div class="border-t border-zinc-100 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <a href="{{ route('home') }}" 
-                       class="w-full sm:w-auto px-6 py-3 text-center text-xs font-mono-tag font-semibold text-zinc-600 hover:text-zinc-950 border border-zinc-200 rounded-xl hover:bg-zinc-50 transition">
-                        &larr; BATALKAN
+                <div class="border-t border-slate-100 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <a href="{{ route('home') }}"
+                       class="w-full sm:w-auto px-6 py-3 text-center text-sm font-medium text-slate-700 hover:text-[#0F172A] border border-slate-200 rounded-xl hover:bg-slate-50 transition">
+                        Batal
                     </a>
-                    <button type="submit" id="btnKirim" 
-                            class="w-full sm:w-auto px-8 py-3.5 text-center text-xs font-mono-tag font-semibold text-white bg-zinc-950 hover:bg-zinc-800 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 disabled:opacity-60">
+                    <button type="submit" id="btnKirim"
+                            class="w-full sm:w-auto px-8 py-3.5 text-center text-sm font-semibold theme-btn-primary rounded-xl flex items-center justify-center gap-2 disabled:opacity-60">
                         <svg id="ikonSpinner" class="w-4 h-4 animate-spin hidden" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                         </svg>
-                        <span id="teksKirim">KIRIM FORMULIR PENDAFTARAN</span>
+                        <span id="teksKirim">Kirim Pengajuan Magang</span>
                     </button>
                 </div>
             </form>
         </div>
 
-        {{-- Colophon Footer --}}
-        <p class="text-center text-xs font-mono-tag text-zinc-400 pt-4">
-            &copy; {{ date('Y') }} MAGISTRA [V5.0] • BADAN PUSAT STATISTIK KOTA SURABAYA
+        <p class="text-center text-xs text-slate-500 pt-2">
+            &copy; {{ date('Y') }} Badan Pusat Statistik Kota Surabaya
         </p>
 
     </div>
@@ -613,12 +600,12 @@
 
             ['dragover', 'dragenter'].forEach(ev => dropzone.addEventListener(ev, function (e) {
                 e.preventDefault();
-                dropzone.classList.add('border-zinc-950', 'bg-zinc-100');
+                dropzone.classList.add('theme-border', 'theme-soft');
             }));
 
             ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, function (e) {
                 e.preventDefault();
-                dropzone.classList.remove('border-zinc-950', 'bg-zinc-100');
+                dropzone.classList.remove('theme-border', 'theme-soft');
             }));
 
             dropzone.addEventListener('drop', function (e) {

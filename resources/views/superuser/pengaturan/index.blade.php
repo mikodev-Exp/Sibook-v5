@@ -23,24 +23,19 @@
         </div>
     @endif
 
-    {{-- Top Header Placard --}}
-    <div class="bg-white rounded-3xl border border-zinc-200/80 p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+    {{-- Top Header --}}
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div>
-            <div class="inline-flex items-center gap-2 text-xs font-mono-tag text-zinc-400 uppercase tracking-widest mb-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>SYSTEM CONFIGURATION // ROOT PRIVILEGES</span>
-            </div>
-            <h1 class="text-3xl font-extrabold text-zinc-950 tracking-tight">Pengaturan Sistem &amp; Geofencing</h1>
-            <p class="text-xs text-zinc-500 mt-1 max-w-xl leading-relaxed">
-                Konfigurasi parameter titik koordinat kantor, radius geofencing presensi, dan jadwal operasional harian BPS Kota Surabaya.
+            <p class="text-xs font-semibold uppercase tracking-wider theme-text mb-1">Pengaturan Sistem</p>
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">Pengaturan Lokasi &amp; Jam Kerja</h1>
+            <p class="text-sm text-slate-600 mt-1 max-w-xl leading-relaxed">
+                Atur titik koordinat kantor, jarak radius presensi, dan jadwal kerja harian BPS Kota Surabaya.
             </p>
         </div>
 
-        <div class="flex items-center gap-2 font-mono-tag text-xs text-zinc-500">
-            <span class="px-3.5 py-1.5 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-700">
-                CONFIG: PRODUCTION
-            </span>
-        </div>
+        <span class="px-3.5 py-1.5 rounded-xl theme-soft text-xs font-semibold self-start md:self-center">
+            Sistem Aktif
+        </span>
     </div>
 
     {{-- Form Pengaturan --}}

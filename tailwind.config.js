@@ -12,7 +12,16 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Poppins', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                bps: {
+                    blue: '#0284C7',
+                    'blue-dark': '#0369A1',
+                    'blue-soft': '#F0F9FF',
+                    emerald: '#059669',
+                    'emerald-soft': '#ECFDF5',
+                },
             },
         },
     },

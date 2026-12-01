@@ -86,95 +86,81 @@ class="max-w-6xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-0">
         </div>
     @endif
 
-    {{-- Header & Aksi (Studio Header Responsif HP) --}}
+    {{-- Header & Aksi (Responsif HP & Desktop) --}}
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <div class="inline-flex items-center gap-2 text-xs font-mono-tag text-zinc-400 uppercase tracking-widest mb-1">
-                <span>ACTIVITY ARCHIVE</span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">Logbook Kegiatan Harian</h1>
-            <p class="text-xs text-zinc-500 mt-0.5">Dokumentasi portofolio kerja dan rekam aktivitas penugasan statistik.</p>
+            <p class="text-xs font-semibold uppercase tracking-wider theme-text mb-1">Logbook</p>
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">Logbook Kegiatan Harian</h1>
+            <p class="text-sm text-slate-600 mt-0.5">Catat dan laporkan aktivitas magang harian Anda.</p>
         </div>
 
-        {{-- Group Tombol Aksi (Responsif Handphone & Desktop) --}}
-        <div class="flex flex-wrap sm:flex-nowrap items-stretch sm:items-center gap-2 sm:gap-3 w-full sm:w-auto">
-            {{-- Tombol GuideBook GSBPM --}}
+        {{-- Group Tombol Aksi --}}
+        <div class="flex flex-wrap sm:flex-nowrap items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
             <button type="button"
-                    @click="showGuideBookModal = true" 
-                    class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-blue-200 bg-blue-50/80 hover:bg-blue-100 text-blue-900 text-xs font-mono-tag font-semibold transition shadow-xs hover:shadow-sm active:scale-95 cursor-pointer">
-                <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-                <span>GUIDEBOOK</span>
+                    @click="showGuideBookModal = true"
+                    class="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-2.5 rounded-xl border theme-border-soft theme-soft text-xs font-semibold transition cursor-pointer">
+                Panduan GSBPM
             </button>
 
-            {{-- Tombol Lanjutkan Proyek (Buka Pop-Up Modal) --}}
             <button type="button"
-                    @click="showLanjutkanModal = true; selectedDraft = null;" 
-                    class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-800 text-xs font-mono-tag font-semibold transition shadow-xs hover:shadow-sm active:scale-95 cursor-pointer">
-                <svg class="w-3.5 h-3.5 text-zinc-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>LANJUTKAN PROYEK</span>
+                    @click="showLanjutkanModal = true; selectedDraft = null;"
+                    class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#0F172A] text-xs font-semibold transition cursor-pointer">
+                <span>Lanjutkan Kegiatan</span>
                 @if($belumSelesai > 0)
-                    <span class="ml-1 px-1.5 py-0.2 bg-amber-100 text-amber-900 text-[10px] rounded-full font-bold">{{ $belumSelesai }}</span>
+                    <span class="px-2 py-0.5 theme-soft rounded-full text-xs font-bold">{{ $belumSelesai }}</span>
                 @endif
             </button>
 
-            {{-- Tombol Buat Logbook Baru (Buka Pop-Up Modal) --}}
             <button type="button"
-                    @click="showCreateModal = true;" 
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-mono-tag font-semibold transition shadow-sm hover:shadow active:scale-95 cursor-pointer">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                </svg>
-                <span>BUAT LOGBOOK BARU</span>
+                    @click="showCreateModal = true;"
+                    class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl theme-btn-primary text-sm font-semibold cursor-pointer">
+                Buat Logbook Baru
             </button>
         </div>
     </div>
 
     {{-- Stat Chips --}}
-    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 font-mono-tag text-xs">
-        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white text-zinc-800 border border-zinc-200 shadow-xs">
-            <span class="font-bold text-zinc-950">{{ $totalLogbook }}</span> TOTAL AKTIVITAS
+    <div class="flex flex-wrap items-center gap-2.5 text-xs font-medium">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200">
+            <strong class="text-[#0F172A]">{{ $totalLogbook }}</strong> Total Aktivitas
         </span>
-        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <span class="font-bold">{{ $selesai }}</span> SELESAI / APPROVED
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] text-[#059669] font-semibold">
+            {{ $selesai }} Disetujui
         </span>
-        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-            <span class="font-bold">{{ $belumSelesai }}</span> DRAF / BERJALAN
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full theme-soft font-semibold">
+            {{ $belumSelesai }} Draft / Berjalan
         </span>
     </div>
 
-    {{-- Tabel Riwayat Logbook (Gallery Ledger) --}}
+    {{-- Tabel Riwayat Logbook --}}
     <div id="mahasiswa-logbook-container"
          data-async-container
          @click="SiBookAsync.handleClick($event, 'mahasiswa-logbook-container')"
-         class="bg-white rounded-3xl shadow-sm border border-zinc-200/80 overflow-hidden flex flex-col min-h-[520px]">
-        
-        <div class="p-5 sm:p-8 border-b border-zinc-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+         class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+
+        <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
             <div>
-                <span class="text-[10px] font-mono-tag text-zinc-400 uppercase tracking-widest block mb-0.5">LEDGER RECORDS</span>
-                <h2 class="text-base font-extrabold text-zinc-950 tracking-tight">Catatan Aktivitas Karya</h2>
+                <h2 class="text-lg font-bold text-[#0F172A]">Catatan Kegiatan</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Riwayat logbook harian Anda.</p>
             </div>
-            
+
             <form method="GET" action="{{ route('mahasiswa.logbook.index') }}"
                   @submit.prevent="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
-                  class="flex flex-wrap items-center gap-2 font-mono-tag text-xs">
-                <div class="flex items-center gap-1.5 bg-zinc-50 border border-zinc-200/80 px-2 py-1 rounded-xl">
-                    <span class="text-[10px] text-zinc-400 uppercase font-semibold">Rentang:</span>
+                  class="flex flex-wrap items-center gap-2 text-xs">
+                <div class="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 rounded-xl">
+                    <span class="text-slate-500 font-medium">Rentang:</span>
                     <input type="date" name="tanggal_dari" value="{{ request('tanggal_dari') }}"
                            @change="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
                            title="Tanggal Dari"
-                           class="text-xs border-0 bg-transparent p-0 text-zinc-800 focus:ring-0">
-                    <span class="text-zinc-400 text-xs">s/d</span>
+                           class="text-xs border-0 bg-transparent p-0 text-[#0F172A] focus:ring-0">
+                    <span class="text-slate-400">s/d</span>
                     <input type="date" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}"
                            @change="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
                            title="Tanggal Sampai"
-                           class="text-xs border-0 bg-transparent p-0 text-zinc-800 focus:ring-0">
+                           class="text-xs border-0 bg-transparent p-0 text-[#0F172A] focus:ring-0">
                 </div>
                 @if(request('tanggal_dari') || request('tanggal_sampai'))
-                    <a href="{{ route('mahasiswa.logbook.index') }}" class="text-xs text-rose-500 hover:text-rose-700 underline font-semibold ml-1">RESET</a>
+                    <a href="{{ route('mahasiswa.logbook.index') }}" class="text-xs theme-text hover:underline font-semibold ml-1">Reset</a>
                 @endif
             </form>
         </div>

@@ -18,51 +18,46 @@
         </div>
     @endif
 
-    {{-- Header Placard --}}
-    <div class="bg-white rounded-3xl border border-zinc-200/80 p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+    {{-- Header --}}
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div>
-            <div class="inline-flex items-center gap-2 text-xs font-mono-tag text-zinc-400 uppercase tracking-widest mb-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>FINAL REVIEW PROTOCOL // ROOT APPROVAL</span>
-            </div>
-            <h1 class="text-3xl font-extrabold text-zinc-950 tracking-tight">Finalisasi Pendaftar Magang</h1>
-            <p class="text-xs text-zinc-500 mt-1 max-w-2xl leading-relaxed">
-                Hanya permohonan yang telah diverifikasi kelayakannya oleh Admin yang masuk ke antrean Super Admin untuk persetujuan resmi dan pengaktifan akun Mahasiswa Magang.
+            <p class="text-xs font-semibold uppercase tracking-wider theme-text mb-1">Persetujuan Akhir</p>
+            <h1 class="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">Finalisasi Pendaftar Magang</h1>
+            <p class="text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
+                Permohonan yang sudah diperiksa Admin masuk ke daftar ini untuk persetujuan resmi dan pengaktifan akun peserta magang.
             </p>
         </div>
 
-        <div class="flex items-center gap-2 font-mono-tag text-xs text-zinc-500">
-            <div class="bg-zinc-50 border border-zinc-200/80 rounded-2xl px-4 py-2 text-right">
-                <span class="text-[10px] text-zinc-400 block">SIAP DISETUJUI</span>
-                <span class="text-xl font-bold text-zinc-950">{{ $countMenunggu }}</span>
-            </div>
+        <div class="theme-soft border theme-border-soft rounded-2xl px-5 py-3 text-left md:text-right shrink-0">
+            <span class="text-xs font-medium block">Menunggu Persetujuan</span>
+            <span class="text-2xl font-bold text-[#0F172A]">{{ $countMenunggu }}</span>
         </div>
     </div>
 
     {{-- Tabs & Search Toolbar --}}
-    <div class="bg-white rounded-3xl border border-zinc-200/80 p-5 shadow-sm space-y-4">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             {{-- Filter Tabs --}}
-            <div class="flex flex-wrap items-center gap-2 font-mono-tag text-xs">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
                 <a href="{{ route('superuser.permohonan.index', ['tab' => 'menunggu']) }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all {{ $tab === 'menunggu' ? 'bg-zinc-950 text-white font-bold shadow-xs' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200' }}">
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl transition {{ $tab === 'menunggu' ? 'theme-btn-primary font-semibold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium' }}">
                     <span>Perlu Persetujuan</span>
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $tab === 'menunggu' ? 'bg-amber-400 text-zinc-950' : 'bg-zinc-200 text-zinc-700' }}">{{ $countMenunggu }}</span>
+                    <span class="px-2 py-0.5 rounded-full text-xs {{ $tab === 'menunggu' ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700' }}">{{ $countMenunggu }}</span>
                 </a>
                 <a href="{{ route('superuser.permohonan.index', ['tab' => 'approved']) }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all {{ $tab === 'approved' ? 'bg-zinc-950 text-white font-bold shadow-xs' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200' }}">
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl transition {{ $tab === 'approved' ? 'theme-btn-primary font-semibold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium' }}">
                     <span>Telah Disetujui</span>
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $tab === 'approved' ? 'bg-emerald-400 text-zinc-950' : 'bg-zinc-200 text-zinc-700' }}">{{ $countApproved }}</span>
+                    <span class="px-2 py-0.5 rounded-full text-xs {{ $tab === 'approved' ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700' }}">{{ $countApproved }}</span>
                 </a>
                 <a href="{{ route('superuser.permohonan.index', ['tab' => 'rejected']) }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all {{ $tab === 'rejected' ? 'bg-zinc-950 text-white font-bold shadow-xs' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200' }}">
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl transition {{ $tab === 'rejected' ? 'theme-btn-primary font-semibold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium' }}">
                     <span>Ditolak</span>
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $tab === 'rejected' ? 'bg-rose-400 text-white' : 'bg-zinc-200 text-zinc-700' }}">{{ $countRejected }}</span>
+                    <span class="px-2 py-0.5 rounded-full text-xs {{ $tab === 'rejected' ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700' }}">{{ $countRejected }}</span>
                 </a>
                 <a href="{{ route('superuser.permohonan.index', ['tab' => 'all']) }}"
-                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl transition-all {{ $tab === 'all' ? 'bg-zinc-950 text-white font-bold shadow-xs' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200' }}">
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl transition {{ $tab === 'all' ? 'theme-btn-primary font-semibold' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium' }}">
                     <span>Semua Riwayat</span>
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $tab === 'all' ? 'bg-zinc-700 text-white' : 'bg-zinc-200 text-zinc-700' }}">{{ $countTotal }}</span>
+                    <span class="px-2 py-0.5 rounded-full text-xs {{ $tab === 'all' ? 'bg-white/25 text-white' : 'bg-slate-200 text-slate-700' }}">{{ $countTotal }}</span>
                 </a>
             </div>
 

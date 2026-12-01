@@ -6,85 +6,56 @@
 <div class="max-w-[1400px] mx-auto space-y-4">
 
     {{-- Breadcrumbs --}}
-    <nav class="flex items-center gap-2 text-xs text-gray-500 font-medium">
+    <nav class="flex items-center gap-2 text-xs text-slate-500 font-medium">
         <span>Presensi</span>
-        <svg class="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-        </svg>
-        <span class="text-gray-400">Presensi Lembur Magang</span>
+        <span>/</span>
+        <span class="text-slate-700">Presensi Lembur Magang</span>
     </nav>
 
     {{-- Judul Halaman --}}
-    <h1 class="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight">
+    <h1 class="text-2xl lg:text-3xl font-bold text-[#0F172A] tracking-tight">
         Presensi Lembur Magang
     </h1>
 
     {{-- Tab Navigasi Presensi: Reguler vs Lembur --}}
-    <div class="flex items-center gap-2 border-b border-gray-200 pb-1">
-        <a href="{{ route('superuser.presensi.index') }}" 
-           class="inline-flex items-center gap-2 px-4 py-2 border-b-2 border-transparent text-xs font-medium text-gray-500 hover:text-gray-900 hover:border-gray-300 transition">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-            </svg>
-            <span>Presensi Reguler</span>
+    <div class="flex items-center gap-2 border-b border-slate-200 pb-1 overflow-x-auto">
+        <a href="{{ route('superuser.presensi.index') }}"
+           class="px-4 py-2.5 border-b-2 border-transparent text-sm font-medium text-slate-500 hover:text-[#0F172A] hover:border-slate-300 transition whitespace-nowrap">
+            Presensi Reguler
         </a>
-        <a href="{{ route('superuser.presensi.lembur') }}" 
-           class="inline-flex items-center gap-2 px-4 py-2 border-b-2 border-orange-600 text-xs font-bold text-orange-600">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>Presensi Lembur</span>
+        <a href="{{ route('superuser.presensi.lembur') }}"
+           class="px-4 py-2.5 border-b-2 border-[#0284C7] text-sm font-semibold text-[#0284C7] whitespace-nowrap">
+            Presensi Lembur
         </a>
     </div>
 
     {{-- Stat Cards --}}
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="p-3.5 bg-white rounded-xl border border-gray-150 shadow-xs flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-            </div>
-            <div>
-                <div class="text-[11px] text-gray-500 font-medium">Lembur Selesai</div>
-                <div class="text-base font-extrabold text-gray-900">{{ $totalLemburSelesai }} Sesi</div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 bg-white rounded-2xl border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Lembur Selesai</div>
+            <div class="text-xl font-bold text-[#059669] mt-1">{{ $totalLemburSelesai }} Sesi</div>
+        </div>
+
+        <div class="p-4 bg-white rounded-2xl border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Total Akumulasi Durasi</div>
+            <div class="text-xl font-bold text-[#0284C7] mt-1">
+                @php
+                    $jam = intdiv($totalMenitLembur, 60);
+                    $sisa = $totalMenitLembur % 60;
+                @endphp
+                {{ $jam > 0 ? "{$jam} jam " : '' }}{{ $sisa }} menit
             </div>
         </div>
 
-        <div class="p-3.5 bg-white rounded-xl border border-gray-150 shadow-xs flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-            </div>
-            <div>
-                <div class="text-[11px] text-gray-500 font-medium">Total Akumulasi Durasi</div>
-                <div class="text-base font-extrabold text-gray-900">
-                    @php
-                        $jam = intdiv($totalMenitLembur, 60);
-                        $sisa = $totalMenitLembur % 60;
-                    @endphp
-                    {{ $jam > 0 ? "{$jam} jam " : '' }}{{ $sisa }} menit
-                </div>
-            </div>
-        </div>
-
-        <div class="p-3.5 bg-white rounded-xl border border-gray-150 shadow-xs flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                </svg>
-            </div>
-            <div>
-                <div class="text-[11px] text-gray-500 font-medium">Sesi Berjalan</div>
-                <div class="text-base font-extrabold text-gray-900">{{ $totalLemburBerjalan }} Sesi</div>
-            </div>
+        <div class="p-4 bg-white rounded-2xl border border-slate-200">
+            <div class="text-xs text-slate-500 font-medium">Sesi Berjalan</div>
+            <div class="text-xl font-bold text-[#0F172A] mt-1">{{ $totalLemburBerjalan }} Sesi</div>
         </div>
     </div>
 
     {{-- Card Tabel Utama --}}
     <div id="lembur-table-container"
-         class="bg-white rounded-2xl border border-gray-150 shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col min-h-[580px] lg:min-h-[calc(100vh-220px)]">
+         class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
         
         {{-- Toolbar Atas --}}
         <div class="p-4 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 border-b border-gray-100">
