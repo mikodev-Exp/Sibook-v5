@@ -28,6 +28,12 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // JIKA LOGIN DARI PORTAL PENDAFTAR, LEMPAR KE DASHBOARD PENDAFTAR
+        if ($request->input('login_source') === 'pendaftar') {
+            return redirect()->route('pendaftar.dashboard');
+        }
+
+        // JIKA LOGIN DARI HALAMAN BIASA (ADMIN/SUPERUSER/MAHASISWA)
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

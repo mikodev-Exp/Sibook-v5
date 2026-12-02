@@ -197,4 +197,17 @@ class PermohonanController extends Controller
             'Content-Disposition' => 'inline; filename="' . addslashes($fileName) . '"',
         ]);
     }
+    
+    public function showDokumen(\App\Models\PermohonanDokumen $dokumen)
+    {
+        // Cek apakah file ada di storage
+        $filePath = storage_path('app/public/' . $dokumen->path);
+        
+        if (!file_exists($filePath)) {
+            abort(404, 'Dokumen tidak ditemukan.');
+        }
+
+        // Tampilkan file langsung di browser (jika PDF)
+        return response()->file($filePath);
+    }
 }

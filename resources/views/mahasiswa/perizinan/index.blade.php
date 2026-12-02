@@ -66,9 +66,33 @@
                         <textarea name="alasan" rows="3" required placeholder="Jelaskan alasan izin atau sakit secara jelas..."
                                   class="w-full text-sm border border-slate-200 rounded-xl p-3.5 text-[#0F172A] placeholder-slate-400">{{ old('alasan') }}</textarea>
                         @error('alasan')
-                            <p class="text-xs text-slate-700 mt-1">{{ $message }}</p>
+<<<<<<< HEAD
+                            <p class="text-[11px] text-rose-600 mt-1 font-mono-tag">{{ $message }}</p>
                         @enderror
                     </div>
+
+                    <div>
+                        <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">Unggah Surat Bukti (PDF / Foto)</label>
+                        <input type="file" name="bukti_file" accept=".pdf,.jpg,.jpeg,.png"
+                               class="w-full text-xs text-zinc-500 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-mono-tag file:font-semibold file:bg-zinc-100 file:text-zinc-800 hover:file:bg-zinc-200 cursor-pointer">
+                        <p class="text-[11px] font-mono-tag text-zinc-400 mt-1">MAKS. 5MB (PDF, PNG, JPG)</p>
+                        @error('bukti_file')
+                            <p class="text-[11px] text-rose-600 mt-1 font-mono-tag">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Tautan Dokumen Eksternal -->
+                    <!--<div class="pt-1">
+                        <label class="block text-xs font-mono-tag uppercase text-zinc-600 mb-1.5">Atau Tautan Dokumen Eksternal</label>
+                        <input type="url" name="url_bukti" value="{{ old('url_bukti') }}" placeholder="https://drive.google.com/..."
+                               class="w-full text-xs font-mono-tag border border-zinc-200 rounded-xl px-3.5 py-2.5 text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-950">
+                        @error('url_bukti')
+                            <p class="text-[11px] text-rose-600 mt-1 font-mono-tag">{{ $message }}</p>
+=======
+                            <p class="text-xs text-slate-700 mt-1">{{ $message }}</p>
+>>>>>>> 2474936418cf3ae2fbc180b11425a0b0879b6927
+                        @enderror
+                    </div>-->
 
                     <button type="submit"
                             class="w-full py-3 px-4 theme-btn-primary text-sm font-semibold rounded-xl">

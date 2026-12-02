@@ -90,6 +90,10 @@
                         Masuk Dashboard
                     </a>
                 @else
+                    <a href="{{ route('pendaftar.login') }}"
+                       class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl theme-btn-primary text-sm font-semibold">
+                        Cek Status Pendaftaran
+                    </a>
                     <a href="{{ route('login') }}"
                        class="hidden sm:inline-flex px-4 py-2 rounded-xl text-sm font-medium text-slate-700 theme-hover-soft transition">
                         Masuk
@@ -198,12 +202,19 @@
                                    class="inline-flex items-center justify-center px-6 py-3.5 theme-btn-primary rounded-xl font-semibold text-sm">
                                     Masuk ke Dashboard
                                 </a>
-                            @else
+                                <a href="{{ route('pendaftar.login') }}" class="text-sm font-semibold text-gray-600 hover:text-blue-600 underline flex items-center gap-1 mt-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+                                    Sudah mendaftar? Cek Status Pendaftaran
+                                </a>
+                            @endguest
+                            <a href="#kuota-magang" 
+                               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-zinc-100 text-zinc-800 border border-zinc-200/80 rounded-xl hover:bg-zinc-200/80 transition-all font-semibold text-xs text-center">
+                                <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                <span>Eksplorasi Kuota Terbuka</span>
                                 <a href="{{ route('pendaftar.register') }}"
                                    class="inline-flex items-center justify-center px-6 py-3.5 theme-btn-primary rounded-xl font-semibold text-sm">
                                     Ajukan Permohonan Magang
                                 </a>
-                            @endauth
 
                             <a href="#kuota-magang"
                                class="inline-flex items-center justify-center px-6 py-3.5 bg-white text-[#0F172A] border border-slate-300 rounded-xl hover:bg-[#F8FAFC] transition font-medium text-sm">
@@ -216,10 +227,6 @@
                             <div>
                                 <span class="block font-bold text-[#0F172A]">Surabaya</span>
                                 <span class="text-xs text-slate-500">Jawa Timur</span>
-                            </div>
-                            <div>
-                                <span class="block font-bold text-[#0F172A]">WFO Luring</span>
-                                <span class="text-xs text-slate-500">Jam Kerja Kantor</span>
                             </div>
                             <div>
                                 <span class="block font-bold text-[#059669]">Transparan</span>

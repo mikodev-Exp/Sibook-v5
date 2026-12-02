@@ -327,37 +327,25 @@
                 </section>
 
                 {{-- ================= BAGIAN 3: BERKAS ================= --}}
-                <section class="space-y-4 pt-2">
-                    <div class="border-b border-slate-100 pb-3">
-                        <span class="text-xs font-semibold theme-text block">Bagian 3</span>
-                        <h2 class="text-base font-bold text-[#0F172A]">Unggah Berkas Persyaratan</h2>
-                    </div>
+<section class="space-y-4 pt-2">
+    <div class="border-b border-slate-100 pb-3">
+        <span class="text-xs font-semibold theme-text block">Bagian 3</span>
+        <h2 class="text-base font-bold text-[#0F172A]">Tautan Berkas Persyaratan</h2>
+    </div>
+    <div class="p-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed">
+        <span class="font-semibold text-[#0F172A] block mb-1">Petunjuk Berkas</span>
+        Gabungkan Surat yang diperlukan contoh : Pengantar Kampus, CV, Transkrip Nilai Dan lainnya gabungkan menjadi 1 file PDF lalu upload ke Google drive, dan pastikan Link Google Drive bisa diakses Publik agar mempermudah admin dalam memverifikasi berkas.
+    </div>
 
-                    <div class="p-4 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed">
-                        <span class="font-semibold text-[#0F172A] block mb-1">Petunjuk Berkas</span>
-                        Gabungkan Surat Pengantar Kampus, CV, dan Transkrip Nilai menjadi <strong>1 file PDF, ZIP, atau RAR</strong> (ukuran maksimal 5 MB).
-                    </div>
-
-                    {{-- Dropzone File --}}
-                    <label id="dropzone" for="inputDokumen"
-                           class="flex flex-col items-center justify-center p-7 border-2 border-dashed border-slate-300 rounded-2xl bg-[#F8FAFC] hover:bg-white cursor-pointer transition text-center">
-                        <input type="file" id="inputDokumen" name="dokumen" required accept=".pdf,.zip,.rar" class="sr-only">
-                        <p class="text-sm font-semibold text-[#0F172A]">Pilih file atau seret berkas ke sini</p>
-                        <p class="text-xs text-slate-500 mt-1">Format diterima: PDF, ZIP, RAR (Maks. 5 MB)</p>
-                    </label>
-                    @error('dokumen')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
-
-                    {{-- Status File Terpilih --}}
-                    <div id="fileInfo" class="hidden items-center justify-between p-3.5 theme-soft border theme-border-soft rounded-xl text-sm">
-                        <div class="flex items-center gap-2.5 truncate">
-                            <span class="font-semibold truncate text-[#0F172A]" id="fileName">-</span>
-                            <span class="text-xs text-slate-600" id="fileSize">-</span>
-                        </div>
-                        <button type="button" id="btnHapusFile" class="text-xs text-slate-700 hover:text-[#0F172A] font-semibold ml-3 px-2.5 py-1 rounded-lg bg-white border border-slate-200">
-                            Hapus
-                        </button>
-                    </div>
-                </section>
+    {{-- Input Link Google Drive --}}
+    <div>
+        <label for="link_berkas" class="block text-sm font-bold text-[#0F172A] mb-1.5">Link Google Drive <span class="text-red-500">*</span></label>
+        <input type="url" id="link_berkas" name="link_berkas" required placeholder="https://drive.google.com/file/d/..." 
+               class="w-full border border-slate-300 rounded-xl focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-sm p-3 transition-colors">
+        <p class="text-xs text-slate-500 mt-1.5">Pastikan akses tautan disetel ke "Anyone with the link" (Siapa saja yang memiliki link).</p>
+        @error('link_berkas')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
+    </div>
+</section>
 
                 {{-- ================= BAGIAN 4: AKUN AKSES ================= --}}
                 <section class="space-y-4 pt-2">

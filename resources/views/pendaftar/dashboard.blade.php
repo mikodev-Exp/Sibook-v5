@@ -25,21 +25,21 @@
 
             <div>
                 @if($permohonan)
-                    @if($permohonan->status === 'submitted')
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold theme-soft">
-                            Status: Menunggu Pemeriksaan Admin
+                    @if($permohonan->status === \App\Enums\StatusPermohonan::Submitted)
+                        <span class="inline-flex items-center px-6 py-4 rounded-full text-lg font-semibold bg-blue-100 text-blue-800 border border-blue-200">
+                            Status: Menunggu Pemeriksaan Admin 🕵️‍♂️
                         </span>
-                    @elseif($permohonan->status === 'reviewed_by_admin')
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold theme-soft">
-                            Status: Menunggu Persetujuan Akhir
+                    @elseif($permohonan->status === \App\Enums\StatusPermohonan::ReviewedByAdmin)
+                        <span class="inline-flex items-center px-6 py-4 rounded-full text-lg font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                            Status: Menunggu Persetujuan Akhir 🕒
                         </span>
-                    @elseif($permohonan->status === 'approved')
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669]">
-                            Status: Disetujui
+                    @elseif($permohonan->status === \App\Enums\StatusPermohonan::Approved)
+                        <span class="inline-flex items-center px-6 py-4 rounded-md text-lg font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            Status: Disetujui 🥳🎉
                         </span>
-                    @elseif($permohonan->status === 'rejected')
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200 text-[#0F172A]">
-                            Status: Ditolak
+                    @elseif($permohonan->status === \App\Enums\StatusPermohonan::Rejected)
+                        <span class="inline-flex items-center px-6 py-4 rounded-full text-lg font-semibold bg-rose-100 text-rose-800 border border-rose-200">
+                            Status: Ditolak ❌
                         </span>
                     @endif
                 @else
@@ -82,12 +82,12 @@
         @php
             $pSt = $permohonan->status;
             $pStep = match($pSt) {
-                'draft'             => 1,
-                'submitted'         => 2,
-                'reviewed_by_admin' => 3,
-                'approved'          => 4,
-                'rejected'          => ($permohonan->approved_by ? 3 : 2),
-                default             => 1,
+                \App\Enums\StatusPermohonan::Draft           => 1,
+                \App\Enums\StatusPermohonan::Submitted       => 2,
+                \App\Enums\StatusPermohonan::ReviewedByAdmin => 3,
+                \App\Enums\StatusPermohonan::Approved        => 4,
+                \App\Enums\StatusPermohonan::Rejected        => ($permohonan->approved_by ? 3 : 2),
+                default                                      => 1,
             };
 
             $pipelineStages = [
@@ -95,8 +95,8 @@
                 2 => ['title' => 'Diperiksa Admin', 'desc' => 'Pemeriksaan kelengkapan berkas'],
                 3 => ['title' => 'Persetujuan Akhir', 'desc' => 'Penilaian dan keputusan akhir'],
                 4 => [
-                    'title' => $pSt === 'approved' ? 'Disetujui' : ($pSt === 'rejected' ? 'Ditolak' : 'Keputusan Akhir'),
-                    'desc'  => $pSt === 'approved' ? 'Resmi menjadi peserta magang' : ($pSt === 'rejected' ? 'Permohonan belum dapat diterima' : 'Menunggu keputusan akhir')
+                    'title' => $pSt === \App\Enums\StatusPermohonan::Approved ? 'Disetujui' : ($pSt === \App\Enums\StatusPermohonan::Rejected ? 'Ditolak' : 'Keputusan Akhir'),
+                    'desc'  => $pSt === \App\Enums\StatusPermohonan::Approved ? 'Resmi menjadi peserta magang' : ($pSt === \App\Enums\StatusPermohonan::Rejected ? 'Permohonan belum dapat diterima' : 'Menunggu keputusan akhir')
                 ],
             ];
         @endphp
@@ -115,7 +115,7 @@
                         $isCur  = false;
                         $isFail = false;
 
-                        if ($pSt === 'rejected') {
+                        if ($pSt === \App\Enums\StatusPermohonan::Rejected) {
                             if ($sNum < $pStep) $isPast = true;
                             elseif ($sNum === $pStep) $isFail = true;
                         } else {
@@ -238,14 +238,17 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 @foreach([
-                    ['label' => 'Tahap 1', 'title' => 'Ujian Esai', 'val' => $permohonan->status_ujian_esai],
-                    ['label' => 'Tahap 2', 'title' => 'Ujian Tulis', 'val' => $permohonan->status_ujian_tulis],
-                    ['label' => 'Tahap 3', 'title' => 'Wawancara', 'val' => $permohonan->status_interview],
+                    ['label' => 'Tahap 1', 'title' => 'Ujian Esai', 'val' => $permohonan->status_ujian_esai, 'nilai' => $permohonan->nilai_esai],
+                    ['label' => 'Tahap 2', 'title' => 'Ujian Tulis', 'val' => $permohonan->status_ujian_tulis, 'nilai' => $permohonan->nilai_tulis],
+                    ['label' => 'Tahap 3', 'title' => 'Wawancara', 'val' => $permohonan->status_interview, 'nilai' => $permohonan->nilai_interview],
                 ] as $ujian)
                     <div class="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] flex items-center justify-between">
                         <div>
                             <span class="text-xs text-slate-500 block">{{ $ujian['label'] }}</span>
                             <span class="text-sm font-semibold text-[#0F172A]">{{ $ujian['title'] }}</span>
+                            @if($ujian['nilai'] !== null)
+                                <span class="block text-xs font-bold text-slate-600 mt-1">Nilai: {{ $ujian['nilai'] }}</span>
+                            @endif
                         </div>
                         @if($ujian['val'] === 'lulus')
                             <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669]">Lulus</span>
@@ -260,18 +263,18 @@
         </div>
 
         {{-- Informasi Peninjauan --}}
-        @if($permohonan->status === 'submitted' || $permohonan->status === 'reviewed_by_admin')
+        @if($permohonan->status === \App\Enums\StatusPermohonan::Submitted || $permohonan->status === \App\Enums\StatusPermohonan::ReviewedByAdmin)
             <div class="p-5 rounded-2xl theme-soft border theme-border-soft">
                 <h4 class="text-sm font-semibold theme-text">Sedang Dalam Pemeriksaan</h4>
                 <p class="text-sm text-slate-700 mt-1 leading-relaxed">
                     Pengajuan Anda sedang dalam antrean pemeriksaan dokumen oleh tim BPS Kota Surabaya. Pembaruan status akan tampil otomatis di halaman ini.
                 </p>
             </div>
-        @elseif($permohonan->status === 'rejected')
+        @elseif($permohonan->status === \App\Enums\StatusPermohonan::Rejected)
             <div class="p-5 rounded-2xl bg-white border border-slate-300 border-l-4 border-l-[#0F172A]">
                 <h4 class="text-sm font-semibold text-[#0F172A]">Permohonan Tidak Diterima</h4>
                 <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-                    Catatan Admin: {{ $permohonan->catatan_admin ?? 'Kapasitas kuota untuk jurusan terkait telah penuh atau berkas belum memenuhi kualifikasi.' }}
+                    Catatan Admin: {{ $permohonan->catatan_admin ?? $permohonan->catatan_superuser ?? 'Kapasitas kuota untuk jurusan terkait telah penuh atau berkas belum memenuhi kualifikasi.' }}
                 </p>
             </div>
         @endif
