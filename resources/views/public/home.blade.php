@@ -636,29 +636,25 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="p-6 sm:p-7 bg-white rounded-2xl border border-slate-200">
-                        <span class="text-xs font-semibold theme-text block mb-2">Kehadiran</span>
-                        <h3 class="text-lg font-bold text-[#0F172A] mb-2">Presensi Lokasi GPS</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Pencatatan jam masuk dan pulang terverifikasi titik koordinat lokasi kantor BPS Kota Surabaya.
-                        </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                    <div class="p-6 sm:p-8 bg-white rounded-2xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold theme-text block mb-2">Kehadiran</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-[#0F172A] mb-2.5">Presensi Lokasi GPS</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Pencatatan jam masuk dan pulang terverifikasi titik koordinat lokasi kantor BPS Kota Surabaya.
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="p-6 sm:p-7 bg-white rounded-2xl border border-slate-200">
-                        <span class="text-xs font-semibold text-[#059669] block mb-2">Aktivitas</span>
-                        <h3 class="text-lg font-bold text-[#0F172A] mb-2">Logbook Digital</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Pencatatan kegiatan harian per tim kerja yang langsung terhubung dengan verifikasi pembimbing.
-                        </p>
-                    </div>
-
-                    <div class="p-6 sm:p-7 bg-white rounded-2xl border border-slate-200">
-                        <span class="text-xs font-semibold theme-text block mb-2">Administrasi</span>
-                        <h3 class="text-lg font-bold text-[#0F172A] mb-2">Pengajuan Izin Daring</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Pengajuan izin sakit atau keperluan akademik secara daring dengan unggah dokumen pendukung.
-                        </p>
+                    <div class="p-6 sm:p-8 bg-white rounded-2xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold theme-text block mb-2">Aktivitas</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-[#0F172A] mb-2.5">Logbook Digital</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Pencatatan kegiatan harian per tim kerja yang langsung terhubung dengan verifikasi pembimbing.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
