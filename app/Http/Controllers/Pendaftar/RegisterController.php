@@ -41,7 +41,7 @@ class RegisterController extends Controller
             'asuransi_kegiatan' => 'required|string|max:255',
             'link_bukti_asuransi' => 'required|url|max:2048',
             'punya_bpjs' => 'nullable',
-            'dokumen' => 'required|file|mimes:pdf,zip,rar|max:5120', // Maks 5MB
+            'link_berkas' => 'required|url',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
         ]);

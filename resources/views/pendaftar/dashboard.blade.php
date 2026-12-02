@@ -26,20 +26,20 @@
             <div>
                 @if($permohonan)
                     @if($permohonan->status === \App\Enums\StatusPermohonan::Submitted)
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold theme-soft">
-                            Status: Menunggu Pemeriksaan Admin
+                        <span class="inline-flex items-center px-6 py-4 rounded-full text-lg font-semibold bg-blue-100 text-blue-800 border border-blue-200">
+                            Status: Menunggu Pemeriksaan Admin 🕵️‍♂️
                         </span>
                     @elseif($permohonan->status === \App\Enums\StatusPermohonan::ReviewedByAdmin)
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold theme-soft">
-                            Status: Menunggu Persetujuan Akhir
+                        <span class="inline-flex items-center px-6 py-4 rounded-full text-lg font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                            Status: Menunggu Persetujuan Akhir 🕒
                         </span>
                     @elseif($permohonan->status === \App\Enums\StatusPermohonan::Approved)
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669]">
-                            Status: Disetujui
+                        <span class="inline-flex items-center px-6 py-4 rounded-md text-lg font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            Status: Disetujui 🥳🎉
                         </span>
                     @elseif($permohonan->status === \App\Enums\StatusPermohonan::Rejected)
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200 text-[#0F172A]">
-                            Status: Ditolak
+                        <span class="inline-flex items-center px-6 py-4 rounded-full text-lg font-semibold bg-rose-100 text-rose-800 border border-rose-200">
+                            Status: Ditolak ❌
                         </span>
                     @endif
                 @else
