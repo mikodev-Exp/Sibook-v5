@@ -244,7 +244,7 @@
                         <div class="text-gray-800 font-medium">{{ $profile?->device ?? '-' }}</div>
                     </div>
                     <div>
-                        <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">Asuransi Kegiatan (Swasta/Pemerintah)</div>
+                        <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">Asuransi Kesehatan</div>
                         <div class="text-gray-900 font-semibold text-xs">{{ $profile?->asuransi_kegiatan ?? ($profile?->punya_bpjs ? 'BPJS Ketenagakerjaan' : 'Belum Punya') }}</div>
                         @if($profile?->link_bukti_asuransi)
                             <a href="{{ $profile->link_bukti_asuransi }}" target="_blank" class="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700 underline">
@@ -313,17 +313,19 @@
 
                 @forelse($permohonan->dokumens ?? [] as $dok)
                     @php
-                        $ext = strtolower(pathinfo($dok->nama_asli ?? $dok->path, PATHINFO_EXTENSION));
+                        $isExternalUrl = \Illuminate\Support\Str::startsWith($dok->path, ['http://', 'https://']);
+                        $ext = $isExternalUrl ? 'link' : strtolower(pathinfo($dok->nama_asli ?? $dok->path, PATHINFO_EXTENSION));
                         $iconColor = match($ext) {
                             'pdf'  => 'text-rose-500 bg-rose-50 border-rose-200',
                             'doc','docx' => 'text-blue-500 bg-blue-50 border-blue-200',
                             'jpg','jpeg','png','webp' => 'text-purple-500 bg-purple-50 border-purple-200',
                             'xls','xlsx' => 'text-emerald-500 bg-emerald-50 border-emerald-200',
+                            'link' => 'theme-soft theme-border-soft',
                             default => 'text-gray-500 bg-gray-100 border-gray-200',
                         };
-                        $isPreviewable = in_array($ext, ['pdf','jpg','jpeg','png','webp']);
-                        $fileUrl  = route('superuser.permohonan.dokumen', [$permohonan, $dok]);
-                        $downloadUrl = route('superuser.permohonan.dokumen', [$permohonan, $dok, 'download' => 1]);
+                        $isPreviewable = !$isExternalUrl && in_array($ext, ['pdf','jpg','jpeg','png','webp']);
+                        $fileUrl  = $isExternalUrl ? $dok->path : route('superuser.permohonan.dokumen', [$permohonan, $dok]);
+                        $downloadUrl = $isExternalUrl ? $dok->path : route('superuser.permohonan.dokumen', [$permohonan, $dok, 'download' => 1]);
                         $fileName = $dok->nama_asli ?? basename($dok->path);
                     @endphp
                     <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-100 hover:border-gray-200 hover:bg-gray-50/50 transition group mb-2">
@@ -332,7 +334,7 @@
                              @if($isPreviewable)
                              @click="previewUrl = '{{ $fileUrl }}'; previewName = '{{ addslashes($fileName) }}'; previewExt = '{{ $ext }}'; showPreview = true"
                              @endif
-                             title="{{ $isPreviewable ? 'Klik untuk lihat preview' : 'File tidak dapat dipreview' }}">
+                             title="{{ $isPreviewable ? 'Klik untuk lihat preview' : ($isExternalUrl ? 'Tautan berkas eksternal' : 'File tidak dapat dipreview') }}">
                             <div class="w-9 h-9 rounded-lg {{ $iconColor }} border flex items-center justify-center shrink-0 font-bold text-[10px] uppercase">
                                 {{ $ext ?: 'FILE' }}
                             </div>
@@ -345,16 +347,25 @@
                                 @endif
                                 @if($isPreviewable)
                                     <div class="text-[9.5px] text-blue-500 mt-0.5">Klik untuk preview berkas</div>
+                                @elseif($isExternalUrl)
+                                    <div class="text-[9.5px] theme-text mt-0.5 truncate">{{ $dok->path }}</div>
                                 @endif
                             </div>
                         </div>
-                        {{-- Tombol unduh --}}
-                        <a href="{{ $downloadUrl }}"
-                           class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100
-                                  text-orange-600 text-xs font-semibold transition border border-orange-200">
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                            Unduh File
-                        </a>
+                        {{-- Tombol unduh / buka tautan --}}
+                        @if($isExternalUrl)
+                            <a href="{{ $fileUrl }}" target="_blank" rel="noopener noreferrer"
+                               class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg theme-btn-primary text-xs font-semibold transition">
+                                Buka Tautan
+                            </a>
+                        @else
+                            <a href="{{ $downloadUrl }}"
+                               class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100
+                                      text-orange-600 text-xs font-semibold transition border border-orange-200">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                Unduh File
+                            </a>
+                        @endif
                     </div>
                 @empty
                     <div class="py-8 text-center text-gray-400 text-sm">

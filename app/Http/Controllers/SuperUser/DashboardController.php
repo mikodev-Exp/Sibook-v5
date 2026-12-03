@@ -10,6 +10,7 @@ use App\Models\Presensi;
 use App\Models\Logbook;
 use App\Models\Perizinan;
 use App\Models\MahasiswaProfile;
+use App\Services\GsbpmSummaryService;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -65,12 +66,14 @@ class DashboardController extends Controller
         $timLabels = $distribusiTim->pluck('tim');
         $timData = $distribusiTim->pluck('total');
 
+        $gsbpmMahasiswa = GsbpmSummaryService::forAllMahasiswa();
+
         return view('superuser.dashboard', compact(
             'totalAdmin', 'totalMahasiswa', 'totalPendaftar', 'presensiHariIni', 
             'logbookPending', 'pengajuanMasuk', 'perizinanPending',
             'recentPresensi', 'universitasData', 'totalMhsProfile',
             'chartDates', 'chartHadir', 'chartTerlambat', 'chartIzin',
-            'timLabels', 'timData'
+            'timLabels', 'timData', 'gsbpmMahasiswa'
         ));
     }
 }

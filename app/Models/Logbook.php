@@ -9,6 +9,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Logbook extends Model
 {
+    public const GSBPM_OPTIONS = [
+        'Specify Needs',
+        'Design',
+        'Build',
+        'Collect',
+        'Process',
+        'Analyse',
+        'Disseminate',
+        'Evaluate',
+        'Lainnya',
+    ];
+
     protected $fillable = [
         'user_id',
         'tanggal',

@@ -39,27 +39,19 @@
 
                 <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                     <a href="{{ route('admin.mahasiswa.export', request()->all()) }}"
-                       class="no-async inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition shadow-sm flex-shrink-0">
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                        </svg>
+                       class="no-async inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#059669] hover:opacity-90 text-white rounded-xl text-xs font-semibold transition flex-shrink-0">
                         <span>Export Rekap (.xlsx)</span>
                     </a>
 
                     <form method="GET" action="{{ route('admin.mahasiswa.index') }}" 
                           @submit.prevent="SiBookAsync.handleFormSubmit($event, 'mahasiswa-table-container')"
                           class="relative flex-1 sm:w-72">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                        </div>
                         <input type="text" 
                                name="search" 
                                value="{{ request('search') }}"
                                @input.debounce.300ms="SiBookAsync.handleSearch($event, 'mahasiswa-table-container')"
                                placeholder="Cari nama, universitas..." 
-                               class="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500 transition shadow-sm">
+                               class="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 transition">
                     </form>
                 </div>
             </div>
@@ -150,31 +142,21 @@
                                                     status: '{{ $magang?->status?->value ?? 'active' }}',
                                                     no_surat: '{{ addslashes($magang?->no_surat ?? '') }}'
                                                 })"
-                                                class="no-async inline-flex items-center gap-1 px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-lg text-xs font-semibold transition shadow-sm"
+                                                class="no-async inline-flex items-center px-3 py-1.5 theme-soft border theme-border-soft rounded-xl text-xs font-semibold transition"
                                                 title="Edit Periode / Aktifkan Kembali">
-                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                            </svg>
                                             <span>{{ $btnText }}</span>
                                         </button>
 
                                         {{-- Tombol Laporan --}}
                                         <a href="{{ route('admin.mahasiswa.laporan', $mhs->id) }}" 
-                                           target="_blank"
-                                           class="no-async inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#4338CA] hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition shadow-sm">
-                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                            </svg>
+                                           class="no-async inline-flex items-center px-3 py-1.5 theme-btn-primary rounded-xl text-xs font-semibold transition">
                                             <span>Laporan</span>
                                         </a>
 
                                         {{-- Tombol Logbook --}}
                                         <a href="{{ route('admin.logbook.index', ['search' => $mhs->name]) }}" 
-                                           class="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white hover:bg-orange-50 border border-gray-200 hover:border-orange-300 text-gray-700 hover:text-orange-600 rounded-lg text-xs font-semibold transition shadow-sm">
-                                            <span>Logbook</span>
-                                            <svg class="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                                            </svg>
+                                           class="inline-flex items-center px-3 py-1.5 bg-white border border-slate-200 text-slate-700 theme-hover-soft rounded-xl text-xs font-semibold transition">
+                                            <span>Logbook &rarr;</span>
                                         </a>
                                     </div>
                                 </td>
@@ -229,68 +211,63 @@
                  x-transition:leave-end="opacity-0 scale-95 translate-y-2"
                  class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md overflow-hidden">
 
-                <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-orange-50/60 to-amber-50/40">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-sm">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-xl theme-bg text-white flex items-center justify-center text-xs font-bold">
+                            PR
                         </div>
                         <div>
-                            <h3 class="font-bold text-sm text-gray-900">Atur Periode Magang</h3>
-                            <p class="text-[11px] text-gray-500" x-text="form.name"></p>
+                            <h3 class="font-bold text-sm text-[#0F172A]">Atur Periode Magang</h3>
+                            <p class="text-xs text-slate-500" x-text="form.name"></p>
                         </div>
                     </div>
-                    <button type="button" @click="modalOpen = false" class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500 transition">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
+                    <button type="button" @click="modalOpen = false" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition">&times;</button>
                 </div>
 
                 <form @submit.prevent="submitPeriode($event)">
                     @csrf
                     <div class="p-6 space-y-4">
-                        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-blue-50 border border-blue-100 text-blue-800 text-[11.5px] leading-relaxed">
-                            <svg class="w-4 h-4 text-blue-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <span>Mahasiswa hanya dapat presensi pada rentang tanggal masuk &amp; keluar ini. Jika ingin magang kembali, perbarui tanggal masuk &amp; keluar lalu simpan.</span>
+                        <div class="p-3 rounded-xl theme-soft border theme-border-soft text-xs leading-relaxed">
+                            Mahasiswa hanya dapat presensi pada rentang tanggal masuk &amp; keluar ini. Jika ingin magang kembali, perbarui tanggal masuk &amp; keluar lalu simpan.
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 mb-1">Tanggal Masuk (Mulai) <span class="text-rose-500">*</span></label>
+                                <label class="block text-xs font-semibold text-[#0F172A] mb-1">Tanggal Masuk (Mulai) *</label>
                                 <input type="date" name="tanggal_mulai" x-model="form.tanggal_mulai" required
-                                       class="w-full px-3 py-2 text-xs border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 shadow-sm transition">
+                                       class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl text-[#0F172A]">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-700 mb-1">Tanggal Keluar (Selesai) <span class="text-rose-500">*</span></label>
+                                <label class="block text-xs font-semibold text-[#0F172A] mb-1">Tanggal Keluar (Selesai) *</label>
                                 <input type="date" name="tanggal_selesai" x-model="form.tanggal_selesai" required
-                                       class="w-full px-3 py-2 text-xs border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 shadow-sm transition">
+                                       class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl text-[#0F172A]">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Status Keaktifan Magang <span class="text-rose-500">*</span></label>
+                            <label class="block text-xs font-semibold text-[#0F172A] mb-1">Status Keaktifan Magang *</label>
                             <select name="status" x-model="form.status" required
-                                    class="w-full px-3 py-2 text-xs border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 shadow-sm transition bg-white">
-                                <option value="active">🟢 Aktif (Bisa Presensi &amp; Akses Fitur Mahasiswa)</option>
-                                <option value="completed">⚪ Selesai (Nonaktif)</option>
-                                <option value="terminated">🔴 Dihentikan / Nonaktif</option>
+                                    class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl text-[#0F172A] bg-white">
+                                <option value="active">Aktif (Bisa Presensi &amp; Akses Fitur Mahasiswa)</option>
+                                <option value="completed">Selesai (Nonaktif)</option>
+                                <option value="terminated">Dihentikan / Nonaktif</option>
                             </select>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Nomor Surat Tugas / Penerimaan <span class="text-gray-400 font-normal">(Opsional)</span></label>
+                            <label class="block text-xs font-semibold text-[#0F172A] mb-1">Nomor Surat Tugas / Penerimaan <span class="text-slate-400 font-normal">(Opsional)</span></label>
                             <input type="text" name="no_surat" x-model="form.no_surat" placeholder="Contoh: B-120/02340/KP.010/2026"
-                                   class="w-full px-3 py-2 text-xs border border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 shadow-sm transition">
+                                   class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl text-[#0F172A]">
                         </div>
                     </div>
 
-                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-2.5">
+                    <div class="px-6 py-4 bg-[#F8FAFC] border-t border-slate-100 flex items-center justify-end gap-2.5">
                         <button type="button" @click="modalOpen = false"
-                                class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-200/70 transition">
+                                class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 transition">
                             Batal
                         </button>
                         <button type="submit" :disabled="loading"
-                                class="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition shadow-sm shadow-orange-500/20 disabled:opacity-60 flex items-center gap-1.5">
+                                class="px-5 py-2 rounded-xl theme-btn-primary text-xs font-semibold transition disabled:opacity-60 flex items-center gap-1.5">
                             <span x-show="!loading">Simpan &amp; Terapkan</span>
                             <span x-show="loading" style="display:none;">Menyimpan...</span>
                         </button>
@@ -303,52 +280,53 @@
     <!-- ========================================== -->
     <!-- BAGIAN BAWAH: MANAJEMEN ALOKASI TIM        -->
     <!-- ========================================== -->
-    <div x-data="alokasiApp()" class="pt-6 border-t-2 border-dashed border-slate-200 space-y-6">
+    <div x-data="alokasiApp()" class="pt-6 border-t border-slate-200 space-y-6">
         
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
-                <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Alokasi Tim & Rumpun Jurusan</h2>
+                <p class="text-xs font-semibold uppercase tracking-wider theme-text mb-1">Penempatan Peserta</p>
+                <h2 class="text-xl font-bold text-[#0F172A] tracking-tight">Alokasi Tim &amp; Rumpun Jurusan</h2>
                 <p class="text-sm text-slate-500 mt-1">Tentukan penempatan divisi untuk mahasiswa magang.</p>
             </div>
             <div class="flex gap-3">
-                <div class="bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm text-center">
+                <div class="bg-white px-5 py-3 rounded-xl border border-slate-200 text-center">
                     <span class="block text-xs text-slate-500 font-semibold uppercase tracking-wider mb-1">Total Aktif</span>
-                    <span class="font-bold text-2xl text-slate-800">{{ $totalPesertaAktif }}</span>
+                    <span class="font-bold text-2xl text-[#0F172A]">{{ $totalPesertaAktif }}</span>
                 </div>
-                <div class="bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm text-center">
-                    <span class="block text-xs text-orange-500 font-semibold uppercase tracking-wider mb-1">Belum Ada Tim</span>
-                    <span class="font-bold text-2xl text-orange-600">{{ $unassignedCount }}</span>
+                <div class="bg-white px-5 py-3 rounded-xl border border-slate-200 text-center">
+                    <span class="block text-xs theme-text font-semibold uppercase tracking-wider mb-1">Belum Ada Tim</span>
+                    <span class="font-bold text-2xl theme-text">{{ $unassignedCount }}</span>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-sm">
                     <thead>
-                        <tr class="border-b border-slate-100 font-semibold text-slate-700 bg-slate-50">
-                            <th class="py-4 px-6">Nama Mahasiswa</th>
-                            <th class="py-4 px-6">Rumpun Jurusan</th>
-                            <th class="py-4 px-6">Tim Penempatan</th>
-                            <th class="py-4 px-6 text-center">Aksi</th>
+                        <tr class="border-b border-slate-200 font-semibold text-slate-600 text-xs uppercase tracking-wider bg-[#F8FAFC]">
+                            <th class="py-3.5 px-6">Nama Mahasiswa</th>
+                            <th class="py-3.5 px-6">Rumpun Jurusan</th>
+                            <th class="py-3.5 px-6">Tim Penempatan</th>
+                            <th class="py-3.5 px-6 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @foreach($mahasiswas as $mhs)
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="py-4 px-6 font-bold text-slate-900">{{ $mhs->name }}</td>
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-4 px-6 font-semibold text-[#0F172A]">{{ $mhs->name }}</td>
                             <td class="py-4 px-6 text-slate-600">
                                 {{ $mhs->mahasiswaProfile->rumpunJurusan->nama ?? 'Belum diset' }}
                             </td>
                             <td class="py-4 px-6">
                                 @if($mhs->magang && $mhs->magang->tim)
-                                    <span class="px-3 py-1 bg-orange-100 text-orange-700 font-bold rounded-lg text-xs">{{ $mhs->magang->tim->nama }}</span>
+                                    <span class="inline-flex px-3 py-1 theme-soft font-semibold rounded-full text-xs">{{ $mhs->magang->tim->nama }}</span>
                                 @else
-                                    <span class="text-xs text-slate-400 italic">Belum dialokasikan</span>
+                                    <span class="text-xs text-slate-400">Belum dialokasikan</span>
                                 @endif
                             </td>
-                            <td class="py-4 px-6 text-center">
-                                <button type="button" @click="openModal({{ $mhs->id }})" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition-colors">
+                            <td class="py-4 px-6 text-right">
+                                <button type="button" @click="openModal({{ $mhs->id }})" class="px-4 py-2 theme-btn-primary text-xs font-semibold rounded-xl transition">
                                     Edit / Alokasi
                                 </button>
                             </td>
@@ -364,25 +342,25 @@
             <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity" @click="closeModal()"></div>
 
             <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
-                <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-slate-200">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-slate-200">
                     
-                    <div class="bg-slate-50 px-6 py-5 border-b border-slate-200 flex justify-between items-center">
+                    <div class="bg-[#F8FAFC] px-6 py-4 border-b border-slate-200 flex justify-between items-center">
                         <div>
-                            <h3 class="text-lg font-bold text-slate-900">Form Alokasi Penempatan</h3>
-                            <p class="text-sm text-slate-500" x-text="'Mahasiswa: ' + userData.name"></p>
+                            <h3 class="text-base font-bold text-[#0F172A]">Form Alokasi Penempatan</h3>
+                            <p class="text-xs text-slate-500 mt-0.5" x-text="'Mahasiswa: ' + (userData.name ?? '')"></p>
                         </div>
-                        <button type="button" @click="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
+                        <button type="button" @click="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
                     </div>
 
                     <div class="px-6 py-6">
-                        <div x-show="isLoading" class="text-center py-10">
-                            <span class="text-sm font-semibold text-slate-500">Memuat data...</span>
+                        <div x-show="isLoading" class="text-center py-8">
+                            <span class="text-sm font-medium text-slate-500">Memuat data...</span>
                         </div>
 
                         <form x-show="!isLoading" @submit.prevent="saveChanges" class="space-y-5">
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">Tim Penempatan Utama</label>
-                                <select x-model="formData.tim_id" class="w-full border-slate-300 rounded-xl focus:ring-slate-800 focus:border-slate-800 text-sm p-3">
+                                <label class="block text-sm font-medium text-[#0F172A] mb-1.5">Tim Penempatan Utama</label>
+                                <select x-model="formData.tim_id" class="w-full border border-slate-200 rounded-xl text-sm px-3.5 py-2.5 text-[#0F172A] bg-white">
                                     <option value="">-- Belum Dialokasikan --</option>
                                     @foreach($daftarTim as $tim)
                                         <option value="{{ $tim->id }}">{{ $tim->nama }}</option>
@@ -390,9 +368,9 @@
                                 </select>
                             </div>
                             
-                            <div class="pt-4 border-t flex justify-end gap-3">
-                                <button type="button" @click="closeModal()" class="px-5 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-xl text-sm hover:bg-slate-200">Batal</button>
-                                <button type="submit" class="px-6 py-2.5 bg-slate-900 text-white font-bold rounded-xl text-sm hover:bg-slate-800 shadow-md">Simpan Perubahan</button>
+                            <div class="pt-4 border-t border-slate-100 flex justify-end gap-2.5">
+                                <button type="button" @click="closeModal()" class="px-4 py-2 bg-slate-100 text-slate-700 font-semibold rounded-xl text-xs hover:bg-slate-200 transition">Batal</button>
+                                <button type="submit" class="px-5 py-2 theme-btn-primary font-semibold rounded-xl text-xs transition">Simpan Perubahan</button>
                             </div>
                         </form>
                     </div>

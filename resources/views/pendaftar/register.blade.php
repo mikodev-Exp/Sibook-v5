@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pendaftaran Magang - Magistra BPS Kota Surabaya</title>
+    <title>Pendaftaran Magang - MAGISTRA BPS Kota Surabaya</title>
 
     <!-- Tipografi Poppins: Bersih, Modern, & Mudah Dibaca -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -36,34 +36,49 @@
           }
       }"
       x-init="setTheme(activeTheme)"
-      class="bg-[#F8FAFC] text-[#0F172A] min-h-screen py-8 sm:py-12 px-4">
+      class="bg-[#F8FAFC] text-[#0F172A] min-h-screen flex flex-col">
 
-    <div class="max-w-2xl mx-auto space-y-6">
-
-        {{-- Navigasi Atas & Pemilih 3 Tema BPS --}}
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <a href="{{ route('home') }}"
-               class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 theme-hover-text transition py-1.5 px-3 rounded-xl bg-white border border-slate-200">
-                &larr; Kembali ke Beranda
+    {{-- Navigation Bar --}}
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="{{ route('home') }}" class="flex items-center gap-3">
+                <div class="bg-[#F8FAFC] rounded-xl p-1.5 border border-slate-200 flex items-center justify-center shrink-0">
+                    <x-logo-bps class="h-6 sm:h-7 w-auto object-contain" />
+                </div>
+                <div class="leading-tight">
+                    <span class="text-lg font-bold tracking-tight text-[#0F172A] block">MAGISTRA</span>
+                    <span class="text-xs text-slate-500 hidden sm:block">BPS Kota Surabaya</span>
+                </div>
             </a>
 
-            <div class="flex items-center gap-2.5">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white border border-slate-200" role="group" aria-label="Pilih tema warna BPS">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200" role="group" aria-label="Pilih tema warna BPS">
                     <button type="button" @click="setTheme('biru')" :class="activeTheme === 'biru' ? 'ring-2 ring-[#0284C7] ring-offset-1 scale-110' : 'opacity-65 hover:opacity-100'" class="w-3.5 h-3.5 rounded-full bg-[#0284C7] transition cursor-pointer" title="Tema Biru BPS"></button>
                     <button type="button" @click="setTheme('hijau')" :class="activeTheme === 'hijau' ? 'ring-2 ring-[#16A34A] ring-offset-1 scale-110' : 'opacity-65 hover:opacity-100'" class="w-3.5 h-3.5 rounded-full bg-[#16A34A] transition cursor-pointer" title="Tema Hijau BPS"></button>
                     <button type="button" @click="setTheme('oranye')" :class="activeTheme === 'oranye' ? 'ring-2 ring-[#EA580C] ring-offset-1 scale-110' : 'opacity-65 hover:opacity-100'" class="w-3.5 h-3.5 rounded-full bg-[#EA580C] transition cursor-pointer" title="Tema Oranye BPS"></button>
                 </div>
 
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#ECFDF5] text-[#059669] text-xs font-semibold">
-                    Pendaftaran Dibuka
-                </span>
+                <a href="{{ route('home') }}"
+                   class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 theme-hover-text transition whitespace-nowrap">
+                    &larr; <span class="hidden sm:inline">Kembali ke Beranda</span><span class="sm:hidden">Beranda</span>
+                </a>
             </div>
+        </div>
+    </header>
+
+    <div class="flex-1 py-8 sm:py-10 px-4">
+    <div class="max-w-2xl mx-auto space-y-6">
+
+        <div class="flex items-center justify-end">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#ECFDF5] text-[#059669] text-xs font-semibold">
+                Pendaftaran Dibuka
+            </span>
         </div>
 
         {{-- Header Formulir --}}
         <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-center">
             <span class="inline-block px-3.5 py-1 rounded-full theme-soft text-xs font-semibold mb-3">
-                Magistra • BPS Kota Surabaya
+                MAGISTRA • BPS Kota Surabaya
             </span>
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
                 Formulir Pengajuan Magang
@@ -167,7 +182,7 @@
                                 Akun Instagram <span class="text-slate-500">*</span>
                             </label>
                             <input type="text" name="username_ig" value="{{ old('username_ig') }}" required
-                                   placeholder="@username"
+                                   placeholder="username"
                                    class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
                             @error('username_ig')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
@@ -300,14 +315,14 @@
                             <p id="durasiKalkulasi" class="text-xs font-semibold text-[#059669] mt-2 hidden"></p>
                         </div>
 
-                        {{-- ASURANSI KEGIATAN --}}
+                        {{-- ASURANSI KESEHATAN --}}
                         <div class="sm:col-span-2 space-y-4">
                             <div>
                                 <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
-                                    Asuransi Kegiatan (Swasta/Pemerintah) <span class="text-slate-500">*</span>
+                                    Asuransi Kesehatan <span class="text-slate-500">*</span>
                                 </label>
                                 <input type="text" name="asuransi_kegiatan" value="{{ old('asuransi_kegiatan') }}" required
-                                       placeholder="Contoh: BPJS Ketenagakerjaan / Asuransi Kampus"
+                                       placeholder="Contoh: BPJS Kesehatan / Asuransi Kesehatan Swasta"
                                        class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
                                 @error('asuransi_kegiatan')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                             </div>
@@ -337,14 +352,14 @@
         Gabungkan Surat yang diperlukan contoh : Pengantar Kampus, CV, Transkrip Nilai Dan lainnya gabungkan menjadi 1 file PDF lalu upload ke Google drive, dan pastikan Link Google Drive bisa diakses Publik agar mempermudah admin dalam memverifikasi berkas.
     </div>
 
-    {{-- Input Link Google Drive --}}
-    <div>
-        <label for="link_berkas" class="block text-sm font-bold text-[#0F172A] mb-1.5">Link Google Drive <span class="text-red-500">*</span></label>
-        <input type="url" id="link_berkas" name="link_berkas" required placeholder="https://drive.google.com/file/d/..." 
-               class="w-full border border-slate-300 rounded-xl focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-sm p-3 transition-colors">
-        <p class="text-xs text-slate-500 mt-1.5">Pastikan akses tautan disetel ke "Anyone with the link" (Siapa saja yang memiliki link).</p>
-        @error('link_berkas')<p class="text-xs text-red-500 mt-1">{{ $message }}</p>@enderror
-    </div>
+                    {{-- Input Link Google Drive --}}
+                    <div>
+                        <label for="link_berkas" class="block text-sm font-medium text-[#0F172A] mb-1.5">Link Google Drive <span class="theme-text">*</span></label>
+                        <input type="url" id="link_berkas" name="link_berkas" value="{{ old('link_berkas') }}" required placeholder="https://drive.google.com/file/d/..." 
+                               class="w-full bg-white border border-slate-200 rounded-xl text-sm px-3.5 py-2.5 text-[#0F172A] transition-colors">
+                        <p class="text-xs text-slate-500 mt-1.5">Pastikan akses tautan disetel ke "Anyone with the link" (Siapa saja yang memiliki link).</p>
+                        @error('link_berkas')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
+                    </div>
 </section>
 
                 {{-- ================= BAGIAN 4: AKUN AKSES ================= --}}
@@ -374,10 +389,21 @@
                             <div class="relative">
                                 <input type="password" id="inputPassword" name="password" required minlength="8"
                                        placeholder="Minimal 8 karakter"
-                                       class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 pr-16 text-[#0F172A] transition">
-                                <button type="button" id="btnTogglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-xs font-medium text-slate-500 hover:text-[#0F172A]">
-                                    <span id="ikonMataBuka">Lihat</span>
-                                    <span id="ikonMataTutup" class="hidden">Tutup</span>
+                                       class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 pr-11 text-[#0F172A] transition">
+                                <button type="button"
+                                        id="btnTogglePassword"
+                                        aria-label="Tampilkan atau sembunyikan kata sandi"
+                                        title="Tampilkan / sembunyikan kata sandi"
+                                        class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 theme-hover-text transition cursor-pointer">
+                                    {{-- Ikon Mata Terbuka (saat kata sandi tersembunyi) --}}
+                                    <svg id="ikonMataBuka" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    {{-- Ikon Mata Tercoret (saat kata sandi terlihat) --}}
+                                    <svg id="ikonMataTutup" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                                    </svg>
                                 </button>
                             </div>
 
@@ -416,6 +442,7 @@
             &copy; {{ date('Y') }} Badan Pusat Statistik Kota Surabaya
         </p>
 
+    </div>
     </div>
 
     {{-- Script Validasi & Interaksi --}}
@@ -567,89 +594,49 @@
             radiosKonversi.forEach(r => r.addEventListener('change', perbaruiBatasTanggalSelesai));
             perbaruiBatasTanggalSelesai();
 
-            /* Dropzone File */
-            const dropzone   = document.getElementById('dropzone');
-            const inputDok   = document.getElementById('inputDokumen');
-            const fileInfo   = document.getElementById('fileInfo');
-            const fileNameEl = document.getElementById('fileName');
-            const fileSizeEl = document.getElementById('fileSize');
+            /* Toggle Password & Ikon Mata */
+            const inputPassword     = document.getElementById('inputPassword');
+            const btnTogglePassword = document.getElementById('btnTogglePassword');
+            const ikonBuka          = document.getElementById('ikonMataBuka');
+            const ikonTutup         = document.getElementById('ikonMataTutup');
 
-            function tampilkanFile(file) {
-                if (!file) return;
-                fileNameEl.textContent = file.name;
-                fileSizeEl.textContent = '(' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
-                fileInfo.classList.remove('hidden');
-                fileInfo.classList.add('flex');
+            if (inputPassword && btnTogglePassword && ikonBuka && ikonTutup) {
+                btnTogglePassword.addEventListener('click', function () {
+                    const tampil = inputPassword.type === 'password';
+                    inputPassword.type = tampil ? 'text' : 'password';
+                    ikonBuka.classList.toggle('hidden', tampil);
+                    ikonTutup.classList.toggle('hidden', !tampil);
+                });
             }
-
-            inputDok.addEventListener('change', function () {
-                if (this.files.length > 0) tampilkanFile(this.files[0]);
-            });
-
-            ['dragover', 'dragenter'].forEach(ev => dropzone.addEventListener(ev, function (e) {
-                e.preventDefault();
-                dropzone.classList.add('theme-border', 'theme-soft');
-            }));
-
-            ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, function (e) {
-                e.preventDefault();
-                dropzone.classList.remove('theme-border', 'theme-soft');
-            }));
-
-            dropzone.addEventListener('drop', function (e) {
-                const files = e.dataTransfer.files;
-                if (files.length > 0) {
-                    inputDok.files = files;
-                    tampilkanFile(files[0]);
-                    perbaruiProgres();
-                }
-            });
-
-            document.getElementById('btnHapusFile').addEventListener('click', function () {
-                inputDok.value = '';
-                fileInfo.classList.add('hidden');
-                fileInfo.classList.remove('flex');
-                perbaruiProgres();
-            });
-
-            /* Toggle Password */
-            const inputPassword = document.getElementById('inputPassword');
-            const ikonBuka  = document.getElementById('ikonMataBuka');
-            const ikonTutup = document.getElementById('ikonMataTutup');
-
-            document.getElementById('btnTogglePassword').addEventListener('click', function () {
-                const tampil = inputPassword.type === 'password';
-                inputPassword.type = tampil ? 'text' : 'password';
-                ikonBuka.classList.toggle('hidden', tampil);
-                ikonTutup.classList.toggle('hidden', !tampil);
-            });
 
             /* Kekuatan Password */
             const barisKekuatan = document.getElementById('barisKekuatan');
             const kekuatanBar   = document.getElementById('kekuatanBar');
             const kekuatanLabel = document.getElementById('kekuatanLabel');
 
-            inputPassword.addEventListener('input', function () {
-                const v = inputPassword.value;
-                barisKekuatan.classList.toggle('hidden', v.length === 0);
+            if (inputPassword && barisKekuatan && kekuatanBar && kekuatanLabel) {
+                inputPassword.addEventListener('input', function () {
+                    const v = inputPassword.value;
+                    barisKekuatan.classList.toggle('hidden', v.length === 0);
 
-                let skor = 0;
-                if (v.length >= 8) skor++;
-                if (/[A-Z]/.test(v)) skor++;
-                if (/[0-9]/.test(v)) skor++;
-                if (/[^A-Za-z0-9]/.test(v)) skor++;
+                    let skor = 0;
+                    if (v.length >= 8) skor++;
+                    if (/[A-Z]/.test(v)) skor++;
+                    if (/[0-9]/.test(v)) skor++;
+                    if (/[^A-Za-z0-9]/.test(v)) skor++;
 
-                const tingkat = [
-                    { w: '25%',  c: 'bg-rose-500',    t: 'LEMAH' },
-                    { w: '50%',  c: 'bg-amber-500',   t: 'CUKUP' },
-                    { w: '75%',  c: 'bg-blue-500',    t: 'BAIK' },
-                    { w: '100%', c: 'bg-emerald-500', t: 'KUAT' },
-                ][Math.max(0, skor - 1)] || { w: '0%', c: 'bg-zinc-300', t: '-' };
+                    const tingkat = [
+                        { w: '25%',  c: 'bg-slate-400',   t: 'Lemah' },
+                        { w: '50%',  c: 'bg-[#0284C7]',   t: 'Cukup' },
+                        { w: '75%',  c: 'theme-bg',       t: 'Baik' },
+                        { w: '100%', c: 'bg-[#059669]',   t: 'Kuat' },
+                    ][Math.max(0, skor - 1)] || { w: '0%', c: 'bg-slate-300', t: '-' };
 
-                kekuatanBar.className = 'h-1 rounded-full transition-all duration-300 ' + tingkat.c;
-                kekuatanBar.style.width = v.length ? tingkat.w : '0%';
-                kekuatanLabel.textContent = v.length ? tingkat.t : '-';
-            });
+                    kekuatanBar.className = 'h-1.5 rounded-full transition-all duration-300 ' + tingkat.c;
+                    kekuatanBar.style.width = v.length ? tingkat.w : '0%';
+                    kekuatanLabel.textContent = v.length ? tingkat.t : '-';
+                });
+            }
 
             /* Anti Double Submit */
             form.addEventListener('submit', function () {

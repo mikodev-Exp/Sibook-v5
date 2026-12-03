@@ -322,6 +322,30 @@
         </div>
     </div>
 
+    {{-- Capaian Fase GSBPM --}}
+    @if(isset($gsbpmRekap))
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                <div>
+                    <h2 class="text-base font-semibold text-[#0F172A]">Capaian Fase GSBPM</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Jumlah jenis GSBPM yang sudah Anda jalani beserta total kegiatannya.</p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full theme-soft text-xs font-semibold self-start sm:self-auto">
+                    {{ $gsbpmRekap['total_macam'] }} / {{ $gsbpmRekap['total_opsi'] }} Macam GSBPM
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                @foreach($gsbpmRekap['counts'] as $gsbpmLabel => $qty)
+                    <div class="p-3 rounded-xl border flex items-center justify-between gap-2 {{ $qty > 0 ? 'theme-soft theme-border-soft' : 'bg-[#F8FAFC] border-slate-200 text-slate-500' }}">
+                        <span class="text-xs font-medium truncate {{ $qty > 0 ? 'text-[#0F172A]' : 'text-slate-500' }}">{{ $gsbpmLabel }}</span>
+                        <span class="text-sm font-bold tabular-nums shrink-0 {{ $qty > 0 ? 'theme-text' : 'text-slate-400' }}">{{ $qty }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
     {{-- Logbook Terbaru --}}
     @if(isset($logbookTerbaru) && $logbookTerbaru->isNotEmpty())
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
@@ -352,8 +376,6 @@
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">Draft</span>
                             @elseif($lb->status === \App\Enums\StatusLogbook::Approved || $lb->status === 'approved')
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#ECFDF5] text-[#059669]">Disetujui</span>
-                            @else
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium theme-soft">Diajukan</span>
                             @endif
                         </div>
                     </div>

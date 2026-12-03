@@ -5,8 +5,11 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
+                        <div class="bg-[#F8FAFC] rounded-xl p-1.5 border border-slate-200 flex items-center justify-center shrink-0">
+                            <x-logo-bps class="h-6 w-auto object-contain" />
+                        </div>
+                        <span class="text-base font-bold tracking-tight text-[#0F172A]">MAGISTRA</span>
                     </a>
                 </div>
 

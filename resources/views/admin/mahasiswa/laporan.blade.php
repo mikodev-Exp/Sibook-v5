@@ -58,7 +58,7 @@
                 <div class="font-extrabold text-2xl text-blue-900 tracking-wider">BPS KOTA SURABAYA</div>
                 <div class="text-xs text-gray-600 border-l border-gray-400 pl-4">
                     <p class="font-semibold text-gray-900">BADAN PUSAT STATISTIK KOTA SURABAYA</p>
-                    <p>Sistem Informasi Manajemen Magang (Magistra)</p>
+                    <p>Sistem Informasi Manajemen Magang (MAGISTRA)</p>
                     <p class="text-[10px]">Jl. Raya Kendangsari No. 40 - 42, Surabaya, Jawa Timur</p>
                 </div>
             </div>

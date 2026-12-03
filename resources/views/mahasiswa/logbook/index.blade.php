@@ -60,7 +60,7 @@
     }
 }" 
 @keydown.escape.window="handleEscape()"
-class="max-w-6xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-0">
+class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
 
     {{-- Alerts & Notifications --}}
     @if(session('success'))
@@ -147,6 +147,16 @@ class="max-w-6xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-0">
             <form method="GET" action="{{ route('mahasiswa.logbook.index') }}"
                   @submit.prevent="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
                   class="flex flex-wrap items-center gap-2 text-xs">
+                <select name="gsbpm"
+                        @change="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
+                        aria-label="Filter Fase GSBPM"
+                        class="text-xs bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-1.5 text-[#0F172A] font-medium focus:outline-none">
+                    <option value="">Semua GSBPM</option>
+                    @foreach(\App\Models\Logbook::GSBPM_OPTIONS as $g)
+                        <option value="{{ $g }}" {{ request('gsbpm') === $g ? 'selected' : '' }}>{{ $g }}</option>
+                    @endforeach
+                </select>
+
                 <div class="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 rounded-xl">
                     <span class="text-slate-500 font-medium">Rentang:</span>
                     <input type="date" name="tanggal_dari" value="{{ request('tanggal_dari') }}"
@@ -159,16 +169,16 @@ class="max-w-6xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-0">
                            title="Tanggal Sampai"
                            class="text-xs border-0 bg-transparent p-0 text-[#0F172A] focus:ring-0">
                 </div>
-                @if(request('tanggal_dari') || request('tanggal_sampai'))
+                @if(request('tanggal_dari') || request('tanggal_sampai') || request('gsbpm'))
                     <a href="{{ route('mahasiswa.logbook.index') }}" class="text-xs theme-text hover:underline font-semibold ml-1">Reset</a>
                 @endif
             </form>
         </div>
 
-        <div class="overflow-x-auto flex-1">
-            <table class="w-full text-left border-collapse text-xs font-mono-tag min-w-[620px] sm:min-w-full">
-                <thead>
-                    <tr class="border-b border-zinc-100 text-zinc-400 uppercase tracking-wider bg-zinc-50/50">
+        <div class="overflow-x-auto overflow-y-auto max-h-[460px] flex-1">
+            <table class="w-full text-left border-collapse text-xs font-mono-tag min-w-[760px] sm:min-w-full">
+                <thead class="sticky top-0 z-10 bg-[#F8FAFC] border-b border-slate-200">
+                    <tr class="text-slate-600 uppercase tracking-wider">
                         <th class="py-3.5 px-4 sm:px-6">Tanggal &amp; Waktu</th>
                         <th class="py-3.5 px-3 sm:px-4">Kegiatan &amp; Divisi</th>
                         <th class="py-3.5 px-3 sm:px-4">Deskripsi</th>
@@ -369,9 +379,11 @@ class="max-w-6xl mx-auto space-y-6 sm:space-y-8 px-2 sm:px-0">
             </table>
         </div>
 
-        <div class="p-4 sm:p-5 border-t border-zinc-100 bg-zinc-50/50">
-            {{ $riwayat->links() }}
-        </div>
+        @if($riwayat->hasPages())
+            <div class="p-4 sm:p-5 border-t border-slate-100 bg-[#F8FAFC]">
+                {{ $riwayat->links() }}
+            </div>
+        @endif
     </div>
 
 

@@ -283,6 +283,9 @@
         </div>
     </div>
 
+    {{-- Rekap Capaian Fase GSBPM per Mahasiswa --}}
+    <x-gsbpm-rekap-card :items="$gsbpmMahasiswa ?? collect()" :logbook-url="route('admin.logbook.index')" />
+
 </div>
 
 <script>

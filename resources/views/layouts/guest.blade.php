@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Magistra') }} - Portal Akses</title>
+    <title>{{ config('app.name', 'MAGISTRA') }} - Portal Akses</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700&display=swap" rel="stylesheet" />
@@ -37,11 +37,11 @@
 
     <header class="py-4 px-4 sm:px-8 flex items-center justify-between border-b border-slate-200 bg-white gap-3">
         <a href="{{ route('home') }}" class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl theme-bg text-white flex items-center justify-center font-bold text-sm transition-colors">
-                MG
-            </span>
+            <div class="bg-[#F8FAFC] rounded-xl p-1.5 border border-slate-200 flex items-center justify-center shrink-0">
+                <x-logo-bps class="h-6 sm:h-7 w-auto object-contain" />
+            </div>
             <div class="flex items-center gap-2">
-                <span class="text-lg font-bold tracking-tight text-[#0F172A]">Magistra</span>
+                <span class="text-lg font-bold tracking-tight text-[#0F172A]">MAGISTRA</span>
                 <span class="text-xs font-medium text-slate-500 hidden sm:inline-block">BPS Kota Surabaya</span>
             </div>
         </a>

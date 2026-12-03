@@ -20,7 +20,7 @@
                 Manajemen Peserta &amp; Alokasi Tim
             </h1>
             <p class="text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">
-                Atur penempatan peserta magang ke masing-masing tim kerja BPS Kota Surabaya dan pantau pemenuhan kuota.
+                Atur penempatan peserta magang ke masing-masing tim kerja BPS Kota Surabaya.
             </p>
         </div>
 
@@ -31,92 +31,38 @@
         </div>
     </div>
 
-    {{-- Kartu Ringkasan --}}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-
-        {{-- Card 1: Distribusi Tim Kerja --}}
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <h2 class="text-sm font-semibold text-[#0F172A]">Alokasi Tim</h2>
-                    <span class="text-xs font-medium text-[#059669]">Aktif</span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5 mt-4">
-                    <template x-for="tim in summary.tim_counts" :key="tim.id">
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs">
-                            <span class="font-medium text-slate-700 truncate mr-1" x-text="tim.nama"></span>
-                            <span class="font-semibold text-[#0F172A] shrink-0" x-text="tim.count + ' org'"></span>
-                        </div>
-                    </template>
-                    @foreach($timCounts as $t)
-                        <div x-show="!summaryInitialized" class="flex items-center justify-between p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs">
-                            <span class="font-medium text-slate-700 truncate mr-1">{{ $t['nama'] }}</span>
-                            <span class="font-semibold text-[#0F172A] shrink-0">{{ $t['count'] }} org</span>
-                        </div>
-                    @endforeach
-                </div>
+    {{-- Kartu Ringkasan Alokasi Tim --}}
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+                <h2 class="text-sm sm:text-base font-semibold text-[#0F172A]">Alokasi Tim Kerja</h2>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669]">Aktif</span>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2 text-xs">
                 <span class="text-slate-500 font-medium">Belum dialokasikan:</span>
                 <span class="font-semibold px-2.5 py-0.5 rounded-full"
-                      :class="summary.unassigned_count > 0 ? 'bg-slate-100 text-[#0F172A]' : 'bg-[#ECFDF5] text-[#059669]'"
+                      :class="summary.unassigned_count > 0 ? 'theme-soft' : 'bg-[#ECFDF5] text-[#059669]'"
                       x-text="summary.unassigned_count + ' Peserta'">
                     {{ $unassignedCount }} Peserta
                 </span>
             </div>
         </div>
 
-        {{-- Card 2 & 3: Monitoring Kuota Rumpun Keilmuan --}}
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <h2 class="text-sm font-semibold text-[#0F172A]">Kuota Rumpun Jurusan</h2>
-                    <span class="text-xs text-slate-500">Terpakai / Kuota Maksimal</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+            <template x-for="tim in summary.tim_counts" :key="tim.id">
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm">
+                    <span class="font-medium text-slate-700 truncate mr-2" x-text="tim.nama"></span>
+                    <span class="font-bold theme-text shrink-0 tabular-nums" x-text="tim.count + ' org'"></span>
                 </div>
-
-                <div class="space-y-3.5 mt-4">
-                    <template x-for="k in summary.kuota_ringkasan" :key="k.id">
-                        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                            <div class="flex items-center justify-between text-xs mb-2 gap-2">
-                                <span class="font-semibold text-[#0F172A]" x-text="k.nama"></span>
-                                <div class="text-slate-600 shrink-0">
-                                    <span class="font-bold text-[#0F172A]" x-text="k.terpakai"></span> / <span x-text="k.kuota"></span>
-                                    <span class="text-slate-500 ml-1" x-text="'(Sisa ' + k.sisa + ')'"></span>
-                                </div>
-                            </div>
-                            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-                                <div class="h-2 rounded-full transition-all duration-300"
-                                     :class="k.status_color === 'red' ? 'bg-[#0F172A]' : (k.status_color === 'yellow' ? 'bg-[#0284C7]' : 'bg-[#059669]')"
-                                     :style="'width: ' + k.persentase + '%'"></div>
-                            </div>
-                        </div>
-                    </template>
-
-                    @foreach($kuotaRingkasan as $k)
-                        <div x-show="!summaryInitialized" class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                            <div class="flex items-center justify-between text-xs mb-2 gap-2">
-                                <span class="font-semibold text-[#0F172A]">{{ $k->nama }}</span>
-                                <div class="text-slate-600 shrink-0">
-                                    <span class="font-bold text-[#0F172A]">{{ $k->terpakai }}</span> / <span>{{ $k->kuota }}</span>
-                                    <span class="text-slate-500 ml-1">(Sisa {{ $k->sisa }})</span>
-                                </div>
-                            </div>
-                            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-                                <div class="h-2 rounded-full {{ $k->status_color === 'red' ? 'bg-[#0F172A]' : ($k->status_color === 'yellow' ? 'bg-[#0284C7]' : 'bg-[#059669]') }}"
-                                     style="width: {{ $k->persentase }}%"></div>
-                            </div>
-                        </div>
-                    @endforeach
+            </template>
+            @foreach($timCounts as $t)
+                <div x-show="!summaryInitialized" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-sm">
+                    <span class="font-medium text-slate-700 truncate mr-2">{{ $t['nama'] }}</span>
+                    <span class="font-bold theme-text shrink-0 tabular-nums">{{ $t['count'] }} org</span>
                 </div>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
-                Data kuota disinkronkan otomatis dari peserta magang berstatus aktif.
-            </div>
+            @endforeach
         </div>
-
     </div>
 
     {{-- Tabel User & Toolbar --}}
@@ -400,7 +346,7 @@
                             </div>
 
                             <div class="p-3.5 rounded-xl bg-white border border-slate-200">
-                                <span class="text-xs text-slate-500 block">BPJS &amp; Asuransi Kegiatan</span>
+                                <span class="text-xs text-slate-500 block">BPJS &amp; Asuransi Kesehatan</span>
                                 <div class="flex flex-wrap items-center gap-2 mt-1.5">
                                     <span class="px-2.5 py-0.5 rounded-full text-xs font-medium"
                                           :class="userData?.profile?.punya_bpjs ? 'bg-[#ECFDF5] text-[#059669]' : 'bg-slate-100 text-slate-600'">

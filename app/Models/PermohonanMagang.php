@@ -25,6 +25,8 @@ class PermohonanMagang extends Model
         'status_interview',
         'token_ujian',
         'token_verified_at',
+        'link_ujian_slot',
+        'link_ujian',
         'nilai_esai', 'nilai_tulis', 'nilai_interview',
     ];
 

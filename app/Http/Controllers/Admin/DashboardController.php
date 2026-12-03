@@ -9,6 +9,7 @@ use App\Models\Perizinan;
 use App\Models\PermohonanMagang;
 use App\Models\Presensi;
 use App\Models\User;
+use App\Services\GsbpmSummaryService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -110,6 +111,8 @@ class DashboardController extends Controller
             ->take(4)
             ->get();
 
+        $gsbpmMahasiswa = GsbpmSummaryService::forAllMahasiswa();
+
         return view('admin.dashboard', compact(
             'totalPendaftar',
             'totalMahasiswa',
@@ -128,7 +131,8 @@ class DashboardController extends Controller
             'trendIzin',
             'timDistribution',
             'logbookTerbaru',
-            'topUniversitas'
+            'topUniversitas',
+            'gsbpmMahasiswa'
         ));
     }
 }

@@ -180,6 +180,9 @@
             </div>
         </div>
     </div>
+
+    {{-- Rekap Capaian Fase GSBPM per Mahasiswa --}}
+    <x-gsbpm-rekap-card :items="$gsbpmMahasiswa ?? collect()" />
 </div>
 
 <script>

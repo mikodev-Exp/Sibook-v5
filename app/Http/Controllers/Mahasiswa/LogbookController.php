@@ -29,6 +29,12 @@ class LogbookController extends Controller
         if ($sampai = $request->input('tanggal_sampai')) {
             $query->whereDate('tanggal', '<=', $sampai);
         }
+        if ($gsbpm = $request->input('gsbpm')) {
+            $query->where(function ($q) use ($gsbpm) {
+                $q->where('jenis_gsbpm', $gsbpm)
+                  ->orWhereHas('children', fn ($cq) => $cq->where('jenis_gsbpm', $gsbpm));
+            });
+        }
 
         $riwayat = $query->orderBy('tanggal', 'desc')->paginate(10)->withQueryString();
 

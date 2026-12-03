@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - {{ config('app.name', 'Magistra') }}</title>
+    <title>@yield('title', 'Dashboard') - {{ config('app.name', 'MAGISTRA') }}</title>
 
     <!-- Tipografi Poppins: Jelas, Modern, & Mudah Dibaca -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -76,11 +76,11 @@
 
             {{-- Brand --}}
             <a href="/" class="flex items-center gap-3">
-                <span class="w-9 h-9 rounded-xl theme-bg text-white flex items-center justify-center font-bold text-sm tracking-tight transition-colors">
-                    MG
-                </span>
+                <div class="bg-[#F8FAFC] rounded-xl p-1.5 border border-slate-200 flex items-center justify-center shrink-0">
+                    <x-logo-bps class="h-6 sm:h-7 w-auto object-contain" />
+                </div>
                 <div class="flex items-center gap-2.5">
-                    <span class="text-lg font-bold tracking-tight text-[#0F172A]">Magistra</span>
+                    <span class="text-lg font-bold tracking-tight text-[#0F172A]">MAGISTRA</span>
                     <span class="hidden sm:inline-block text-xs font-medium px-2.5 py-0.5 rounded-full theme-soft">
                         {{ $roleLabel }}
                     </span>
@@ -220,6 +220,5 @@
             </div>
         </main>
     </div>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>
 </html>

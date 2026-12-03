@@ -26,20 +26,20 @@
             <div>
                 @if($permohonan)
                     @if($permohonan->status === \App\Enums\StatusPermohonan::Submitted)
-                        <span class="inline-flex items-center px-6 py-4 rounded-full text-lg font-semibold bg-blue-100 text-blue-800 border border-blue-200">
-                            Status: Menunggu Pemeriksaan Admin 🕵️‍♂️
+                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold theme-soft">
+                            Status: Menunggu Pemeriksaan Admin
                         </span>
                     @elseif($permohonan->status === \App\Enums\StatusPermohonan::ReviewedByAdmin)
-                        <span class="inline-flex items-center px-6 py-4 rounded-full text-lg font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-                            Status: Menunggu Persetujuan Akhir 🕒
+                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold theme-soft">
+                            Status: Menunggu Persetujuan Akhir
                         </span>
                     @elseif($permohonan->status === \App\Enums\StatusPermohonan::Approved)
-                        <span class="inline-flex items-center px-6 py-4 rounded-md text-lg font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                            Status: Disetujui 🥳🎉
+                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669]">
+                            Status: Disetujui
                         </span>
                     @elseif($permohonan->status === \App\Enums\StatusPermohonan::Rejected)
-                        <span class="inline-flex items-center px-6 py-4 rounded-full text-lg font-semibold bg-rose-100 text-rose-800 border border-rose-200">
-                            Status: Ditolak ❌
+                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200 text-[#0F172A]">
+                            Status: Ditolak
                         </span>
                     @endif
                 @else
@@ -175,7 +175,7 @@
                     </div>
                     <div class="flex justify-between gap-2 py-1 border-b border-slate-50">
                         <dt class="text-slate-500">Instagram</dt>
-                        <dd class="font-medium text-[#0F172A] text-right">{{ $user->mahasiswaProfile->username_ig ? '@'.$user->mahasiswaProfile->username_ig : '-' }}</dd>
+                        <dd class="font-medium text-[#0F172A] text-right">{{ $user->mahasiswaProfile->username_ig ? '@' . ltrim($user->mahasiswaProfile->username_ig, '@') : '-' }}</dd>
                     </div>
                     @if(!empty($user->mahasiswaProfile->nama_dosen_pembimbing))
                         <div class="flex justify-between gap-2 py-1">
@@ -208,11 +208,11 @@
                         <dd class="font-medium text-[#0F172A] text-right">{{ $user->mahasiswaProfile->device ?? 'Laptop Pribadi' }}</dd>
                     </div>
                     <div class="flex justify-between gap-2 py-1 border-b border-slate-50">
-                        <dt class="text-slate-500">Asuransi Kegiatan</dt>
+                        <dt class="text-slate-500">Asuransi Kesehatan</dt>
                         <dd class="font-medium text-[#0F172A] text-right">
                             {{ $user->mahasiswaProfile->asuransi_kegiatan ?? ($user->mahasiswaProfile->punya_bpjs ? 'BPJS Ketenagakerjaan' : 'Tidak Ada') }}
                             @if($user->mahasiswaProfile->link_bukti_asuransi)
-                                <a href="{{ $user->mahasiswaProfile->link_bukti_asuransi }}" target="_blank" class="block text-xs text-[#0284C7] hover:underline">Lihat Bukti</a>
+                                <a href="{{ $user->mahasiswaProfile->link_bukti_asuransi }}" target="_blank" rel="noopener noreferrer" class="block text-xs theme-text hover:underline">Lihat Bukti</a>
                             @endif
                         </dd>
                     </div>
@@ -236,11 +236,10 @@
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @foreach([
-                    ['label' => 'Tahap 1', 'title' => 'Ujian Esai', 'val' => $permohonan->status_ujian_esai, 'nilai' => $permohonan->nilai_esai],
-                    ['label' => 'Tahap 2', 'title' => 'Ujian Tulis', 'val' => $permohonan->status_ujian_tulis, 'nilai' => $permohonan->nilai_tulis],
-                    ['label' => 'Tahap 3', 'title' => 'Wawancara', 'val' => $permohonan->status_interview, 'nilai' => $permohonan->nilai_interview],
+                    ['label' => 'Tahap 1', 'title' => 'Tes Kemampuan Dasar', 'val' => $permohonan->status_ujian_tulis, 'nilai' => $permohonan->nilai_tulis ?? $permohonan->nilai_esai],
+                    ['label' => 'Tahap 2', 'title' => 'Wawancara', 'val' => $permohonan->status_interview, 'nilai' => $permohonan->nilai_interview],
                 ] as $ujian)
                     <div class="p-4 rounded-xl border border-slate-200 bg-[#F8FAFC] flex items-center justify-between">
                         <div>

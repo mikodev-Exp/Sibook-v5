@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Magistra - Sistem Informasi Manajemen Magang BPS Kota Surabaya</title>
+    <title>MAGISTRA - Sistem Informasi Manajemen Magang BPS Kota Surabaya</title>
 
     <!-- Tipografi Poppins: Bersih, Modern, & Mudah Dibaca -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -44,18 +44,18 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center gap-4">
             {{-- Brand --}}
             <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <span class="w-9 h-9 rounded-xl theme-bg text-white flex items-center justify-center font-bold text-sm transition-colors">
-                    MG
-                </span>
+                <div class="bg-[#F8FAFC] rounded-xl p-1.5 border border-slate-200 flex items-center justify-center shrink-0">
+                    <x-logo-bps class="h-6 sm:h-7 w-auto object-contain" />
+                </div>
                 <div class="leading-tight">
-                    <span class="text-lg font-bold tracking-tight text-[#0F172A] block">Magistra</span>
+                    <span class="text-lg font-bold tracking-tight text-[#0F172A] block">MAGISTRA</span>
                     <span class="text-xs text-slate-500 hidden sm:block">BPS Kota Surabaya</span>
                 </div>
             </a>
 
             {{-- Navigasi Desktop --}}
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-                <a href="#kuota-magang" class="theme-hover-text transition">Kuota &amp; Syarat</a>
+                <a href="#persyaratan" class="theme-hover-text transition">Persyaratan</a>
                 <a href="#alur" class="theme-hover-text transition">Alur Pengajuan</a>
                 <a href="#fitur" class="theme-hover-text transition">Fasilitas</a>
             </nav>
@@ -91,11 +91,11 @@
                     </a>
                 @else
                     <a href="{{ route('pendaftar.login') }}"
-                       class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl theme-btn-primary text-sm font-semibold">
-                        Cek Status Pendaftaran
+                       class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 border border-slate-200 theme-hover-soft transition">
+                        Cek Status
                     </a>
                     <a href="{{ route('login') }}"
-                       class="hidden sm:inline-flex px-4 py-2 rounded-xl text-sm font-medium text-slate-700 theme-hover-soft transition">
+                       class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 theme-hover-soft transition">
                         Masuk
                     </a>
                     <a href="{{ route('pendaftar.register') }}"
@@ -121,8 +121,8 @@
              x-cloak
              x-transition
              class="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
-            <a href="#kuota-magang" @click="mobileMenu = false" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 theme-hover-soft">
-                Kuota &amp; Syarat
+            <a href="#persyaratan" @click="mobileMenu = false" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 theme-hover-soft">
+                Persyaratan
             </a>
             <a href="#alur" @click="mobileMenu = false" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 theme-hover-soft">
                 Alur Pengajuan
@@ -165,6 +165,9 @@
                         Masuk Dashboard
                     </a>
                 @else
+                    <a href="{{ route('pendaftar.login') }}" class="w-full text-center px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium">
+                        Cek Status Pendaftaran
+                    </a>
                     <a href="{{ route('login') }}" class="w-full text-center px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium">
                         Masuk
                     </a>
@@ -182,55 +185,57 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
-                    {{-- Kolom Teks --}}
+                    {{-- Kolom Narasi --}}
                     <div class="lg:col-span-5">
-                        <span class="inline-block px-3.5 py-1 rounded-full theme-soft text-xs font-semibold mb-5">
-                            Program Magang Resmi BPS Kota Surabaya
+                        <span class="inline-block px-3.5 py-1 rounded-full theme-soft text-xs font-semibold mb-4">
+                            MAGISTRA BPS Kota Surabaya
                         </span>
 
-                        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0F172A] tracking-tight leading-tight mb-5">
-                            Pusat Eksplorasi Data &amp; <span class="theme-text">Talenta Statistik</span>
+                        <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#0F172A] tracking-tight leading-tight mb-5">
+                            Tumbuh, Berkontribusi, dan Berkarya <span class="theme-text">Melalui Data.</span>
                         </h1>
 
-                        <p class="text-base text-slate-600 max-w-xl leading-relaxed mb-7">
-                            Portal magang terpadu Badan Pusat Statistik Kota Surabaya. Kelola pendaftaran berkas, presensi harian berbasis lokasi, dan logbook kegiatan dalam satu sistem yang rapi dan transparan.
-                        </p>
+                        <div class="space-y-3.5 text-base text-slate-600 max-w-xl leading-relaxed mb-7">
+                            <p>
+                                Jelajahi pengalaman magang nyata di BPS Kota Surabaya melalui MAGISTRA. Terlibat langsung dalam pengumpulan, pengolahan, dan analisis data untuk menghasilkan informasi yang mendukung pembangunan Kota Surabaya.
+                            </p>
+                            <p class="pl-4 border-l-2 theme-border font-semibold text-[#0F172A]">
+                                Saatnya belajar, berkolaborasi, dan menciptakan dampak melalui data.
+                            </p>
+                        </div>
 
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                             @auth
                                 <a href="{{ route('dashboard') }}"
                                    class="inline-flex items-center justify-center px-6 py-3.5 theme-btn-primary rounded-xl font-semibold text-sm">
                                     Masuk ke Dashboard
                                 </a>
-                                <a href="{{ route('pendaftar.login') }}" class="text-sm font-semibold text-gray-600 hover:text-blue-600 underline flex items-center gap-1 mt-2">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
-                                    Sudah mendaftar? Cek Status Pendaftaran
-                                </a>
-                            @endguest
-                            <a href="#kuota-magang" 
-                               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-zinc-100 text-zinc-800 border border-zinc-200/80 rounded-xl hover:bg-zinc-200/80 transition-all font-semibold text-xs text-center">
-                                <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                                <span>Eksplorasi Kuota Terbuka</span>
+                            @else
                                 <a href="{{ route('pendaftar.register') }}"
                                    class="inline-flex items-center justify-center px-6 py-3.5 theme-btn-primary rounded-xl font-semibold text-sm">
                                     Ajukan Permohonan Magang
                                 </a>
+                                <a href="{{ route('pendaftar.login') }}"
+                                   class="inline-flex items-center justify-center px-5 py-3.5 bg-white text-[#0F172A] border border-slate-300 rounded-xl theme-hover-soft transition font-semibold text-sm">
+                                    Cek Status Pendaftaran
+                                </a>
+                            @endauth
 
-                            <a href="#kuota-magang"
-                               class="inline-flex items-center justify-center px-6 py-3.5 bg-white text-[#0F172A] border border-slate-300 rounded-xl hover:bg-[#F8FAFC] transition font-medium text-sm">
-                                Lihat Kuota Terbuka
+                            <a href="#persyaratan"
+                               class="inline-flex items-center justify-center px-5 py-3.5 bg-white text-slate-700 border border-slate-200 rounded-xl hover:bg-[#F8FAFC] transition font-medium text-sm">
+                                Lihat Persyaratan
                             </a>
                         </div>
 
                         {{-- Ringkasan Singkat --}}
-                        <div class="mt-9 pt-6 border-t border-slate-100 grid grid-cols-3 gap-4 max-w-md text-sm">
+                        <div class="mt-9 pt-6 border-t border-slate-100 grid grid-cols-2 gap-4 max-w-sm text-sm">
                             <div>
                                 <span class="block font-bold text-[#0F172A]">Surabaya</span>
                                 <span class="text-xs text-slate-500">Jawa Timur</span>
                             </div>
                             <div>
                                 <span class="block font-bold text-[#059669]">Transparan</span>
-                                <span class="text-xs text-slate-500">Kuota Real-Time</span>
+                                <span class="text-xs text-slate-500">Seleksi Resmi BPS</span>
                             </div>
                         </div>
                     </div>
@@ -356,8 +361,8 @@
 
                                 <div class="grid grid-cols-2 gap-3 text-sm">
                                     <div class="p-3 rounded-xl bg-white border border-slate-200">
-                                        <span class="text-xs text-slate-500 block">Kapasitas Total</span>
-                                        <span class="font-bold text-[#0F172A]">{{ $requirementData['total_quota'] ?? 45 }} Slot</span>
+                                        <span class="text-xs text-slate-500 block">Lokasi Magang</span>
+                                        <span class="font-bold text-[#0F172A]">BPS Kota Surabaya</span>
                                     </div>
                                     <div class="p-3 rounded-xl bg-white border border-slate-200">
                                         <span class="text-xs text-slate-500 block">Mahasiswa Aktif</span>
@@ -372,27 +377,27 @@
             </div>
         </section>
 
-        <!-- Requirement & Kuota Magang -->
-        <section id="kuota-magang" class="py-16 sm:py-20 bg-[#F8FAFC]">
+        <!-- Persyaratan Magang -->
+        <section id="persyaratan" class="py-16 sm:py-20 bg-[#F8FAFC]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 {{-- Header Section --}}
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-slate-200">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider theme-text mb-1.5">Informasi Kuota</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider theme-text mb-1.5">Informasi Pendaftaran</p>
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
-                            Persyaratan &amp; Alokasi Kuota Magang
+                            Persyaratan Magang
                         </h2>
                     </div>
                     <p class="text-sm text-slate-600 max-w-md">
-                        Ketersediaan slot diperbarui langsung dari data mahasiswa magang aktif BPS Kota Surabaya.
+                        Ketentuan dan syarat umum yang harus dipenuhi calon peserta sebelum mengajukan permohonan magang di BPS Kota Surabaya.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-                    {{-- 1. Kartu Utama Total Slot & Status --}}
-                    <div class="lg:col-span-2 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between">
+                    {{-- 1. Kartu Ringkasan Status & Catatan --}}
+                    <div class="lg:col-span-4 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 flex flex-col justify-between">
                         <div>
                             <div class="flex items-start justify-between gap-4">
                                 <div>
@@ -410,188 +415,94 @@
                                         </span>
                                     @endif
 
-                                    <h3 class="text-xl sm:text-2xl font-bold tracking-tight mt-4 text-[#0F172A]">
-                                        Total Ketersediaan Kuota
+                                    <h3 class="text-lg sm:text-xl font-bold tracking-tight mt-4 text-[#0F172A]">
+                                        Ketentuan Pendaftaran
                                     </h3>
+                                    <p class="text-sm text-slate-500 mt-1 leading-relaxed">
+                                        Pastikan seluruh persyaratan dan tautan dokumen telah disiapkan dengan lengkap.
+                                    </p>
                                 </div>
 
                                 <div class="bg-[#F8FAFC] rounded-xl p-2.5 border border-slate-200 shrink-0" title="Badan Pusat Statistik Kota Surabaya">
-                                    <x-logo-bps class="h-7 sm:h-8 w-auto object-contain" />
+                                    <x-logo-bps class="h-7 w-auto object-contain" />
                                 </div>
                             </div>
 
-                            <div class="mt-7">
-                                <p class="text-xs font-medium uppercase tracking-wider text-slate-500 mb-1">
-                                    Sisa Kuota Tersedia
-                                </p>
-                                <div class="flex items-baseline gap-3 flex-wrap">
-                                    <span class="text-5xl sm:text-6xl font-bold tracking-tight theme-text count-up-number tabular-nums"
-                                          data-target="{{ $requirementData['total_remaining'] ?? 0 }}">
-                                        {{ $requirementData['total_remaining'] ?? 0 }}
-                                    </span>
-                                    <span class="text-lg sm:text-xl text-slate-600">
-                                        dari <strong class="text-[#0F172A]">{{ $requirementData['total_quota'] ?? 0 }}</strong> slot terbuka
-                                    </span>
+                            @if(!empty($requirementData['status_note']))
+                                <div class="mt-5 px-4 py-3 rounded-xl theme-soft border theme-border-soft text-sm leading-relaxed">
+                                    {{ $requirementData['status_note'] }}
                                 </div>
+                            @endif
 
-                                @if(!empty($requirementData['status_note']))
-                                    <div class="mt-4 px-4 py-2.5 rounded-xl theme-soft border theme-border-soft text-sm leading-relaxed">
-                                        {{ $requirementData['status_note'] }}
-                                    </div>
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="mt-8 pt-5 border-t border-slate-100">
-                            <div class="flex items-center justify-between text-sm text-slate-600 mb-2">
-                                <span>Mahasiswa Magang Aktif: <strong class="text-[#0F172A]">{{ $requirementData['total_active'] ?? 0 }} orang</strong></span>
-                                <span class="font-semibold theme-text">{{ $requirementData['total_percentage'] ?? 0 }}% terisi</span>
-                            </div>
-                            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                                <div class="h-full rounded-full theme-bg transition-all duration-1000 ease-out progress-bar-animated"
-                                     data-width="{{ $requirementData['total_percentage'] ?? 0 }}%"
-                                     style="width: {{ $requirementData['total_percentage'] ?? 0 }}%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- 2. Kartu Kriteria & Persyaratan --}}
-                    <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 flex flex-col justify-between">
-                        <div>
-                            <div class="pb-4 mb-5 border-b border-slate-100">
-                                <h3 class="text-lg font-bold text-[#0F172A]">Persyaratan Umum</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Ketentuan pendaftaran peserta magang</p>
-                            </div>
-
-                            <ul class="space-y-3">
-                                @forelse($requirementData['requirements'] ?? [] as $req)
-                                    <li class="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
-                                        <span class="w-1.5 h-1.5 rounded-full theme-bg mt-2 shrink-0"></span>
-                                        <span>{{ $req }}</span>
-                                    </li>
-                                @empty
-                                    <li class="text-sm text-slate-500">Belum ada kriteria yang ditentukan.</li>
-                                @endforelse
-                            </ul>
-                        </div>
-
-                        @if(!empty($requirementData['requirements_note']))
-                            <div class="mt-6 pt-4 border-t border-slate-100">
-                                <div class="text-xs text-slate-600 leading-relaxed bg-[#F8FAFC] p-3.5 rounded-xl border border-slate-200">
-                                    <span class="text-[#0F172A] font-semibold block mb-0.5">Catatan Tambahan</span>
+                            @if(!empty($requirementData['requirements_note']))
+                                <div class="mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed bg-[#F8FAFC] p-4 rounded-xl border border-slate-200">
+                                    <span class="text-[#0F172A] font-semibold block mb-1">Catatan Tambahan</span>
                                     {{ $requirementData['requirements_note'] }}
                                 </div>
-                            </div>
-                        @endif
+                            @endif
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-slate-100">
+                            @auth
+                                <a href="{{ route('dashboard') }}"
+                                   class="inline-flex items-center justify-center w-full px-5 py-3 theme-btn-primary rounded-xl font-semibold text-sm">
+                                    Masuk ke Dashboard
+                                </a>
+                            @else
+                                <a href="{{ route('pendaftar.register') }}"
+                                   class="inline-flex items-center justify-center w-full px-5 py-3 theme-btn-primary rounded-xl font-semibold text-sm">
+                                    Ajukan Magang Sekarang
+                                </a>
+                            @endauth
+                        </div>
                     </div>
 
-                    {{-- 3. Kartu Kelompok Jurusan --}}
-                    @forelse($requirementData['groups'] ?? [] as $group)
-                        @php
-                            $grp = is_array($group) ? (object) $group : (is_object($group) ? $group : null);
-                            if (!$grp) continue;
+                    {{-- 2. Kartu Daftar Persyaratan Umum --}}
+                    <div class="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="pb-4 mb-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-bold text-[#0F172A]">Persyaratan Umum</h3>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kriteria calon peserta magang BPS Kota Surabaya</p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-slate-600 self-start sm:self-auto">
+                                    {{ count($requirementData['requirements'] ?? []) }} Poin Ketentuan
+                                </span>
+                            </div>
 
-                            $quota = (int) ($grp->quota ?? 0);
-                            $active = (int) ($grp->active ?? 0);
-                            $rem = isset($grp->remaining) ? (int) $grp->remaining : max(0, $quota - $active);
-                            $remPct = $quota > 0 ? round(($rem / $quota) * 100, 1) : 0;
-                            $pct = isset($grp->percentage) ? (int) $grp->percentage : ($quota > 0 ? min(100, round(($active / $quota) * 100)) : 0);
-                            $statusColor = $grp->status_color ?? ($rem <= 0 ? 'red' : ($remPct <= 30 ? 'yellow' : 'green'));
-
-                            $badgeClass = match($statusColor) {
-                                'red'    => 'bg-slate-200 text-[#0F172A]',
-                                'yellow' => 'bg-[#F0F9FF] text-[#0284C7]',
-                                default  => 'bg-[#ECFDF5] text-[#059669]',
-                            };
-
-                            $barClass = match($statusColor) {
-                                'red'    => 'bg-[#0F172A]',
-                                'yellow' => 'bg-[#0284C7]',
-                                default  => 'bg-[#059669]',
-                            };
-
-                            $majors = is_array($grp->majors ?? null) ? $grp->majors : ($grp->majors ?? []);
-                        @endphp
-                        <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-start justify-between gap-3 mb-4">
-                                    <div>
-                                        <span class="text-xs font-medium text-slate-500 block mb-0.5">
-                                            {{ !empty($grp->is_catch_all) ? 'Kelompok Umum' : 'Rumpun Jurusan' }}
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                @forelse($requirementData['requirements'] ?? [] as $idx => $req)
+                                    <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/80 flex items-start gap-3">
+                                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg theme-soft text-xs font-bold shrink-0 tabular-nums">
+                                            {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
                                         </span>
-                                        <h4 class="text-base font-bold text-[#0F172A] leading-snug">
-                                            {{ $grp->name ?? 'Kelompok Jurusan' }}
-                                        </h4>
+                                        <p class="text-sm text-slate-700 leading-relaxed pt-0.5">{{ $req }}</p>
                                     </div>
-
-                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 {{ $badgeClass }}">
-                                        @if($rem <= 0)
-                                            Penuh
-                                        @elseif($remPct <= 30)
-                                            Terbatas ({{ $rem }})
-                                        @else
-                                            Tersedia ({{ $rem }})
-                                        @endif
-                                    </span>
-                                </div>
-
-                                <div class="mt-3 flex items-baseline gap-2">
-                                    <span class="text-3xl font-bold text-[#0F172A] count-up-number tabular-nums"
-                                          data-target="{{ $rem }}">
-                                        {{ $rem }}
-                                    </span>
-                                    <span class="text-sm text-slate-500">
-                                        slot tersisa dari <strong class="text-[#0F172A]">{{ $quota }}</strong> kuota
-                                    </span>
-                                </div>
-
-                                <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
-                                    <div class="h-full rounded-full transition-all duration-1000 ease-out progress-bar-animated {{ $barClass }}"
-                                         data-width="{{ $pct }}%"
-                                         style="width: {{ $pct }}%"></div>
-                                </div>
-
-                                <div class="mt-5 pt-4 border-t border-slate-100">
-                                    <p class="text-xs font-medium text-slate-500 mb-2">Program Studi Terkait:</p>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        @forelse($majors as $major)
-                                            @php
-                                                $majorName = is_array($major) ? ($major['name'] ?? '') : ($major->name ?? (string) $major);
-                                            @endphp
-                                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#F8FAFC] text-slate-700 text-xs border border-slate-200">
-                                                {{ $majorName }}
-                                            </span>
-                                        @empty
-                                            <span class="text-xs text-slate-500">Mencakup seluruh jurusan lainnya.</span>
-                                        @endforelse
+                                @empty
+                                    <div class="sm:col-span-2 py-8 text-center text-sm text-slate-500">
+                                        Belum ada kriteria persyaratan yang ditentukan.
                                     </div>
-                                </div>
-                            </div>
-
-                            <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                                <span>Aktif: {{ $active }} mahasiswa</span>
-                                <span>{{ $pct }}% terisi</span>
+                                @endforelse
                             </div>
                         </div>
-                    @empty
-                        <div class="lg:col-span-3 bg-white rounded-2xl p-8 border border-slate-200 text-center">
-                            <p class="text-sm font-semibold text-slate-700">Alokasi kuota jurusan sedang disiapkan.</p>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+                            <span>Seluruh proses pendaftaran dilakukan secara daring melalui portal resmi ini.</span>
+                            <span>
+                                Diperbarui:
+                                <strong class="font-medium text-slate-700">
+                                    @php
+                                        $lu = $requirementData['last_updated'] ?? null;
+                                        $formattedDate = $lu instanceof \Carbon\Carbon
+                                            ? $lu->translatedFormat('d F Y, H:i')
+                                            : (\Carbon\Carbon::parse($lu ?? now())->translatedFormat('d F Y, H:i'));
+                                    @endphp
+                                    {{ $formattedDate }} WIB
+                                </strong>
+                            </span>
                         </div>
-                    @endforelse
+                    </div>
 
-                </div>
-
-                <div class="mt-8 text-center text-xs text-slate-500">
-                    Terakhir diperbarui:
-                    <span class="font-medium text-slate-700">
-                        @php
-                            $lu = $requirementData['last_updated'] ?? null;
-                            $formattedDate = $lu instanceof \Carbon\Carbon
-                                ? $lu->translatedFormat('d F Y, H:i')
-                                : (\Carbon\Carbon::parse($lu ?? now())->translatedFormat('d F Y, H:i'));
-                        @endphp
-                        {{ $formattedDate }} WIB
-                    </span>
                 </div>
             </div>
         </section>
@@ -672,7 +583,7 @@
     <footer class="bg-white text-slate-600 py-10 border-t border-slate-200 text-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
-                <span class="text-base font-bold text-[#0F172A] block">Magistra</span>
+                <span class="text-base font-bold text-[#0F172A] block">MAGISTRA</span>
                 <span class="text-xs text-slate-500">Badan Pusat Statistik Kota Surabaya &copy; {{ date('Y') }}</span>
             </div>
 

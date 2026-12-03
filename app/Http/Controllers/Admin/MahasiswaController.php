@@ -154,7 +154,7 @@ class MahasiswaController extends Controller
             'menit_terlambat_bulan' => $menitTerlambatBulan, 'formatted_total_terlambat' => $user->formattedTotalTerlambat(),
         ];
 
-        return view('admin.mahasiswa.laporan', compact('user', 'presensis', 'logbooks', 'perizinan', 'stats', 'bulan'));
+        return view('admin.mahasiswa.laporan', compact('user', 'presensis', 'logbooks', 'perizinans', 'stats', 'bulan'));
     }
 
     public function exportLaporan(User $user, Request $request, ExportRekapService $exportService)

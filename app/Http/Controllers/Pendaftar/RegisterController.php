@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\MahasiswaProfile;
 use App\Models\PermohonanMagang;
 use App\Models\PermohonanDokumen;
+use App\Services\UjianLinkService;
 use App\Services\WorkdayService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -41,7 +42,7 @@ class RegisterController extends Controller
             'asuransi_kegiatan' => 'required|string|max:255',
             'link_bukti_asuransi' => 'required|url|max:2048',
             'punya_bpjs' => 'nullable',
-            'link_berkas' => 'required|url',
+            'link_berkas' => 'required|url|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
         ]);
@@ -88,7 +89,7 @@ class RegisterController extends Controller
                 'no_hp' => $request->no_hp,
                 'jenis_kelamin' => $request->jenis_kelamin,
                 'link_pasfoto' => $request->link_pasfoto,
-                'username_ig' => $request->username_ig,
+                'username_ig' => ltrim(trim($request->username_ig), '@'),
                 'status_konversi' => $statusKonversi,
                 'device' => $request->device,
                 'punya_bpjs' => $request->has('punya_bpjs') ? $request->boolean('punya_bpjs') : true,
@@ -96,19 +97,28 @@ class RegisterController extends Controller
                 'link_bukti_asuransi' => $request->link_bukti_asuransi,
             ]);
 
-            // 3. Buat Permohonan Magang
+            // 3. Buat Permohonan Magang + Token + Link Ujian Acak
             $permohonan = PermohonanMagang::create([
                 'user_id' => $user->id,
                 'tanggal_mulai_rencana' => $request->tanggal_mulai,
                 'tanggal_selesai_rencana' => $request->tanggal_selesai,
                 'status' => 'submitted',
+                'token_ujian' => (string) random_int(100000, 999999),
             ]);
+            UjianLinkService::assignRandomLink($permohonan);
 
-            // 4. Upload Dokumen
-            if ($request->hasFile('dokumen')) {
+            // 4. Simpan Tautan Berkas / Upload Dokumen
+            if ($request->filled('link_berkas')) {
+                PermohonanDokumen::create([
+                    'permohonan_id' => $permohonan->id,
+                    'jenis' => 'berkas_gabungan',
+                    'nama_asli' => 'Tautan Berkas Persyaratan (Google Drive)',
+                    'path' => $request->link_berkas,
+                ]);
+            } elseif ($request->hasFile('dokumen')) {
                 $file = $request->file('dokumen');
                 $path = $file->store('dokumen_pendaftaran', 'public');
-                
+
                 PermohonanDokumen::create([
                     'permohonan_id' => $permohonan->id,
                     'jenis' => 'berkas_gabungan',

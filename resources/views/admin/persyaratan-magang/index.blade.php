@@ -41,7 +41,7 @@
                class="inline-flex items-center px-4 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">
                 Kembali
             </a>
-            <a href="{{ route('home') }}#kuota-magang" target="_blank"
+            <a href="{{ route('home') }}#persyaratan" target="_blank"
                class="inline-flex items-center gap-2 px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-mono-tag font-semibold rounded-xl transition shadow-sm hover:shadow group">
                 <span>LIHAT DI LANDING PAGE</span>
                 <svg class="w-3.5 h-3.5 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -391,9 +391,9 @@
     <div x-show="showSettingsModal" x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto"
          @keydown.escape.window="showSettingsModal = false">
-        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl my-auto"
+        <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto"
              @click.outside="showSettingsModal = false">
-            <form method="POST" action="{{ route('admin.persyaratan-magang.pengaturan.update') }}" class="flex flex-col h-full">
+            <form method="POST" action="{{ route('admin.persyaratan-magang.pengaturan.update') }}" class="flex flex-col flex-1 min-h-0 overflow-hidden">
                 @csrf
                 @method('PUT')
 
@@ -411,7 +411,7 @@
                 </div>
 
                 {{-- Modal Body --}}
-                <div class="p-6 space-y-5 overflow-y-auto flex-1">
+                <div class="p-6 space-y-5 overflow-y-auto flex-1 min-h-0">
                     {{-- Status Pembukaan --}}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -455,7 +455,7 @@
                                     <span class="w-6 h-6 rounded-lg bg-gray-100 text-gray-600 font-bold flex items-center justify-center shrink-0 text-xs" x-text="index + 1"></span>
                                     <input type="text" name="requirements[]" x-model="settingsForm.requirements[index]"
                                            placeholder="Tuliskan poin persyaratan..." required
-                                           class="w-full text-xs rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500" />
+                                           class="w-full min-w-0 text-xs rounded-xl border-gray-200 focus:border-indigo-500 focus:ring-indigo-500" />
                                     {{-- Geser Urutan --}}
                                     <button type="button" @click="moveRequirement(index, -1)" :disabled="index === 0"
                                             class="p-1.5 text-gray-400 hover:text-gray-700 disabled:opacity-30">
@@ -503,9 +503,9 @@
     <div x-show="showLinksModal" x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto"
          @keydown.escape.window="showLinksModal = false">
-        <div class="bg-white rounded-2xl w-full max-w-xl max-h-[92vh] flex flex-col shadow-2xl my-auto"
+        <div class="bg-white rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden my-auto"
              @click.outside="showLinksModal = false">
-            <form method="POST" action="{{ route('admin.persyaratan-magang.tautan.update') }}" class="flex flex-col h-full">
+            <form method="POST" action="{{ route('admin.persyaratan-magang.tautan.update') }}" class="flex flex-col flex-1 min-h-0 overflow-hidden">
                 @csrf
                 @method('PUT')
 
@@ -521,7 +521,7 @@
                     </button>
                 </div>
 
-                <div class="p-6 space-y-4 overflow-y-auto flex-1">
+                <div class="p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
                     <p class="text-xs text-gray-500">
                         Tautan ini hanya dapat diakses oleh Admin untuk kemudahan rujukan kerja dan tidak akan ditampilkan pada landing page publik.
                     </p>
@@ -564,9 +564,9 @@
     <div x-show="showGroupModal" x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto"
          @keydown.escape.window="showGroupModal = false">
-        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[94vh] flex flex-col shadow-2xl my-auto"
+        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto"
              @click.outside="showGroupModal = false">
-            <form :method="'POST'" :action="groupForm.id ? '{{ url('admin/persyaratan-magang/kelompok') }}/' + groupForm.id : '{{ route('admin.persyaratan-magang.kelompok.store') }}'" class="flex flex-col h-full">
+            <form :method="'POST'" :action="groupForm.id ? '{{ url('admin/persyaratan-magang/kelompok') }}/' + groupForm.id : '{{ route('admin.persyaratan-magang.kelompok.store') }}'" class="flex flex-col flex-1 min-h-0 overflow-hidden">
                 @csrf
                 <template x-if="groupForm.id">
                     <input type="hidden" name="_method" value="PUT" />
@@ -579,7 +579,7 @@
                     </button>
                 </div>
 
-                <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 overflow-y-auto flex-1">
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 overflow-y-auto flex-1 min-h-0">
                     {{-- Kolom Kiri: Form Input --}}
                     <div class="space-y-4">
                         <div>

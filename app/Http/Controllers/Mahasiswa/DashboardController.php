@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
+use App\Services\GsbpmSummaryService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -39,11 +40,12 @@ class DashboardController extends Controller
 
         // 5 Logbook Terbaru untuk widget ringkasan
         $logbookTerbaru = $user->logbooks()->orderBy('tanggal', 'desc')->take(5)->get();
+        $gsbpmRekap = GsbpmSummaryService::forUser($user);
 
         return view('mahasiswa.dashboard', compact(
             'user', 'magang', 'presensiHariIni', 'logbookHariIni', 
             'totalPresensi', 'totalLogbook', 'totalIzin', 'rataRataFormat', 'logbookTerbaru',
-            'totalMenitTerlambat'
+            'totalMenitTerlambat', 'gsbpmRekap'
         ));
     }
 }
