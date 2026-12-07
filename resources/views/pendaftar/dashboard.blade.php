@@ -158,6 +158,10 @@
                         <dd class="font-semibold text-[#0F172A] text-right">{{ $user->name }}</dd>
                     </div>
                     <div class="flex justify-between gap-2 py-1 border-b border-slate-50">
+                        <dt class="text-slate-500">Tanggal Lahir</dt>
+                        <dd class="font-medium text-[#0F172A] text-right">{{ $user->mahasiswaProfile?->tanggal_lahir ? $user->mahasiswaProfile->tanggal_lahir->translatedFormat('d F Y') : '-' }}</dd>
+                    </div>
+                    <div class="flex justify-between gap-2 py-1 border-b border-slate-50">
                         <dt class="text-slate-500">Email</dt>
                         <dd class="font-medium text-[#0F172A] text-right break-all">{{ $user->email }}</dd>
                     </div>

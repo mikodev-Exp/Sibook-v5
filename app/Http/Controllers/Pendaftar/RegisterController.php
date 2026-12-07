@@ -28,6 +28,7 @@ class RegisterController extends Controller
         $request->validate([
             'nama_lengkap' => 'required|string|max:255',
             'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
+            'tanggal_lahir' => 'required|date|before:today',
             'no_hp' => 'required|string|max:20',
             'link_pasfoto' => 'required|url',
             'username_ig' => 'required|string|max:50',
@@ -39,16 +40,16 @@ class RegisterController extends Controller
             'tanggal_mulai' => 'required|date',
             'tanggal_selesai' => 'required|date|after:tanggal_mulai',
             'device' => 'required|string|max:255',
-            'asuransi_kegiatan' => 'required|string|max:255',
-            'link_bukti_asuransi' => 'required|url|max:2048',
-            'punya_bpjs' => 'nullable',
+            'status_asuransi' => 'required|in:0,1',
+            'link_bukti_asuransi' => 'required_if:status_asuransi,1|nullable|url|max:2048',
             'link_berkas' => 'required|url|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
         ]);
 
-        // Ambil status konversi (untuk disimpan ke profil mahasiswa)
-        $statusKonversi = $request->boolean('status_konversi');
+            // Ambil status konversi & asuransi kesehatan
+            $statusKonversi = $request->boolean('status_konversi');
+            $punyaAsuransi  = $request->input('status_asuransi') === '1';
 
         // Validasi Durasi Minimal: minimal 65 hari kerja efektif (± 3 bulan)
         // berlaku untuk semua status konversi (konversi maupun non-konversi)
@@ -88,13 +89,14 @@ class RegisterController extends Controller
                 'no_hp_dosen_pembimbing' => $request->no_hp_dosen_pembimbing,
                 'no_hp' => $request->no_hp,
                 'jenis_kelamin' => $request->jenis_kelamin,
+                'tanggal_lahir' => $request->tanggal_lahir,
                 'link_pasfoto' => $request->link_pasfoto,
                 'username_ig' => ltrim(trim($request->username_ig), '@'),
                 'status_konversi' => $statusKonversi,
                 'device' => $request->device,
-                'punya_bpjs' => $request->has('punya_bpjs') ? $request->boolean('punya_bpjs') : true,
-                'asuransi_kegiatan' => $request->asuransi_kegiatan,
-                'link_bukti_asuransi' => $request->link_bukti_asuransi,
+                'punya_bpjs' => $punyaAsuransi,
+                'asuransi_kegiatan' => $punyaAsuransi ? 'Memiliki asuransi kesehatan' : 'Tidak memiliki asuransi kesehatan',
+                'link_bukti_asuransi' => $punyaAsuransi ? $request->link_bukti_asuransi : null,
             ]);
 
             // 3. Buat Permohonan Magang + Token + Link Ujian Acak

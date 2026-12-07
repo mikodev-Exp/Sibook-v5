@@ -49,7 +49,7 @@
                 </div>
                 <div class="leading-tight">
                     <span class="text-lg font-bold tracking-tight text-[#0F172A] block">MAGISTRA</span>
-                    <span class="text-xs text-slate-500 hidden sm:block">BPS Kota Surabaya</span>
+                    <span class="text-xs text-slate-500 hidden sm:block">Magang di BPS Kota Surabaya</span>
                 </div>
             </a>
 
@@ -188,7 +188,7 @@
                     {{-- Kolom Narasi --}}
                     <div class="lg:col-span-5">
                         <span class="inline-block px-3.5 py-1 rounded-full theme-soft text-xs font-semibold mb-4">
-                            MAGISTRA BPS Kota Surabaya
+                            MAGISTRA &mdash; Magang di BPS Kota Surabaya
                         </span>
 
                         <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#0F172A] tracking-tight leading-tight mb-5">
@@ -520,14 +520,15 @@
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
                     @foreach([
                         ['no' => '01', 'title' => 'Registrasi Akun', 'desc' => 'Buat akun pendaftar dan lengkapi profil identitas mahasiswa asal perguruan tinggi.'],
                         ['no' => '02', 'title' => 'Unggah Dokumen', 'desc' => 'Lengkapi berkas wajib: surat pengantar kampus, CV terbaru, dan transkrip nilai.'],
                         ['no' => '03', 'title' => 'Verifikasi Berkas', 'desc' => 'Tim BPS Kota Surabaya menelaah kelengkapan dokumen dan ketersediaan kuota.'],
-                        ['no' => '04', 'title' => 'Aktif Magang', 'desc' => 'Setelah disetujui, akun otomatis aktif untuk akses presensi dan logbook harian.'],
+                        ['no' => '04', 'title' => 'Wawancara dan Ujian', 'desc' => 'Peserta yang lolos verifikasi berkas mengikuti seleksi ujian dan wawancara bersama tim BPS Kota Surabaya.'],
+                        ['no' => '05', 'title' => 'Aktif Magang', 'desc' => 'Setelah disetujui, akun otomatis aktif untuk akses presensi dan logbook harian.'],
                     ] as $step)
-                        <div class="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                        <div class="bg-[#F8FAFC] p-5 rounded-2xl border border-slate-200 flex flex-col justify-between">
                             <div>
                                 <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl theme-bg text-white text-sm font-bold mb-4 transition-colors">
                                     {{ $step['no'] }}

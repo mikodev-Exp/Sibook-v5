@@ -410,7 +410,7 @@
          class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/70 backdrop-blur-sm p-4"
          @keydown.escape.window="closeCamera()">
 
-        <div class="relative bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-zinc-200"
+        <div class="relative bg-white rounded-3xl max-w-md w-full overflow-hidden border border-zinc-200"
              @click.outside="closeCamera()">
 
             <div class="p-5 border-b border-zinc-100 flex justify-between items-center bg-zinc-50/60 font-mono-tag">
@@ -453,7 +453,7 @@
 
                     <div class="mb-4" x-show="!fotoCaptured">
                         <button type="button" @click="ambilFoto()"
-                                class="w-full py-3 bg-zinc-950 hover:bg-zinc-800 text-white font-mono-tag font-semibold text-xs rounded-xl transition shadow-sm">
+                                class="w-full py-3 bg-zinc-950 hover:bg-zinc-800 text-white font-mono-tag font-semibold text-xs rounded-xl transition">
                             AMBIL FOTO SEKARANG
                         </button>
                     </div>
@@ -472,7 +472,7 @@
                                 ULANGI
                             </button>
                             <button type="submit" :disabled="isLoading"
-                                    class="w-2/3 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white font-mono-tag font-semibold text-xs rounded-xl transition shadow-sm disabled:opacity-50">
+                                    class="w-2/3 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white font-mono-tag font-semibold text-xs rounded-xl transition disabled:opacity-50">
                                 <span x-show="!isLoading">KIRIM PRESENSI</span>
                                 <span x-show="isLoading" x-cloak>MENGIRIM...</span>
                             </button>

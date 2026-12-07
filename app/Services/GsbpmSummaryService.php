@@ -98,4 +98,57 @@ class GsbpmSummaryService
             ];
         })->sortByDesc('total_entri')->values();
     }
+
+    /**
+     * Peta kelengkapan seluruh fase GSBPM per user ID (mengisi seluruh 9 opsi standar, termasuk nilai 0).
+     *
+     * @param  iterable<int>  $userIds
+     * @return array<int, array{total_macam: int, total_opsi: int, total_entri: int, counts: array<string, int>}>
+     */
+    public static function mapByUserIds(iterable $userIds): array
+    {
+        $ids = collect($userIds)->filter()->unique()->values();
+        if ($ids->isEmpty()) {
+            return [];
+        }
+
+        $grouped = Logbook::query()
+            ->whereIn('user_id', $ids)
+            ->whereNotNull('jenis_gsbpm')
+            ->where('jenis_gsbpm', '!=', '')
+            ->selectRaw('user_id, jenis_gsbpm, COUNT(*) as total')
+            ->groupBy('user_id', 'jenis_gsbpm')
+            ->get()
+            ->groupBy('user_id');
+
+        $totalOpsi = count(Logbook::GSBPM_OPTIONS);
+        $result = [];
+
+        foreach ($ids as $id) {
+            $rawCounts = $grouped->get($id, collect())
+                ->pluck('total', 'jenis_gsbpm')
+                ->toArray();
+
+            $counts = [];
+            foreach (Logbook::GSBPM_OPTIONS as $option) {
+                $counts[$option] = (int) ($rawCounts[$option] ?? 0);
+            }
+            foreach ($rawCounts as $label => $total) {
+                if (! array_key_exists($label, $counts)) {
+                    $counts[$label] = (int) $total;
+                }
+            }
+
+            $totalMacam = count(array_filter($counts, fn (int $qty) => $qty > 0));
+
+            $result[(int) $id] = [
+                'total_macam' => $totalMacam,
+                'total_opsi'  => $totalOpsi,
+                'total_entri' => array_sum($counts),
+                'counts'      => $counts,
+            ];
+        }
+
+        return $result;
+    }
 }

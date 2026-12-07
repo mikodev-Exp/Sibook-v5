@@ -305,6 +305,167 @@
         </div>
     </div>
 
+    {{-- Presentase Kehadiran, Kekurangan Jam Kerja & Pie Chart Kehadiran --}}
+    @if(isset($kekuranganJamKerja) && isset($presensiPieData) && isset($persentaseKehadiran))
+        @php
+            $persenHadirVal = (float) ($persentaseKehadiran['persentase'] ?? 0);
+            $hariKerjaEfektif = (int) ($persentaseKehadiran['hari_kerja'] ?? 0);
+        @endphp
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+            {{-- Kolom Kiri: Card Presentase Kehadiran + Card Kekurangan Jam Kerja --}}
+            <div class="space-y-5 sm:space-y-6">
+                {{-- Card Presentase Kehadiran --}}
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+                    <div class="pb-4 border-b border-slate-100">
+                        <h2 class="text-base font-semibold text-[#0F172A]">Presentase Kehadiran</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Tingkat kehadiran Anda terhadap hari kerja efektif berjalan.</p>
+                    </div>
+
+                    <div class="mt-5 flex items-baseline justify-between gap-3">
+                        <div>
+                            <span class="text-2xl sm:text-3xl font-bold text-[#0F172A] tabular-nums">
+                                {{ $persenHadirVal }}%
+                            </span>
+                            <span class="text-xs text-slate-500 ml-1.5 tabular-nums">
+                                ({{ $persentaseKehadiran['hari_hadir'] }} dari {{ $hariKerjaEfektif }} hari kerja)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full mt-3.5 overflow-hidden">
+                        <div class="bg-[#059669] h-full rounded-full transition-all duration-700" style="width: {{ min(100, $persenHadirVal) }}%"></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 mt-4">
+                        <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-center">
+                            <span class="text-[11px] text-slate-500 block">Hadir</span>
+                            <span class="text-sm font-bold text-[#059669] tabular-nums">{{ $persentaseKehadiran['hari_hadir'] }} hari</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-center">
+                            <span class="text-[11px] text-slate-500 block">Izin</span>
+                            <span class="text-sm font-bold text-[#0F172A] tabular-nums">{{ $persentaseKehadiran['hari_izin'] }} hari</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-center">
+                            <span class="text-[11px] text-slate-500 block">Alpa</span>
+                            <span class="text-sm font-bold {{ ($persentaseKehadiran['hari_tidak_hadir'] ?? 0) > 0 ? 'text-rose-600' : 'text-[#0F172A]' }} tabular-nums">{{ $persentaseKehadiran['hari_tidak_hadir'] }} hari</span>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Kartu Jumlah Kekurangan Jam Kerja --}}
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                        <div>
+                            <h2 class="text-base font-semibold text-[#0F172A]">Jumlah Kekurangan Jam Kerja</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Akumulasi keterlambatan &amp; ketidakhadiran setelah kompensasi lembur.</p>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 {{ ($kekuranganJamKerja['total_detik'] ?? 0) > 0 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-[#ECFDF5] text-[#059669] border border-[#059669]/20' }}">
+                            {{ ($kekuranganJamKerja['total_detik'] ?? 0) > 0 ? 'Ada Kekurangan' : 'Tertib' }}
+                        </span>
+                    </div>
+
+                    <div class="mt-5 flex flex-wrap items-baseline justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-medium text-slate-500 block">Total Kekurangan Saat Ini</span>
+                            <div class="mt-1 text-2xl sm:text-3xl font-bold tabular-nums {{ ($kekuranganJamKerja['total_detik'] ?? 0) > 0 ? 'text-rose-600' : 'text-[#059669]' }}">
+                                {{ $kekuranganJamKerja['label'] }}
+                            </div>
+                        </div>
+                        @if(($kekuranganJamKerja['total_detik'] ?? 0) > 0)
+                            <span class="text-xs font-semibold text-slate-600 px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-slate-200 tabular-nums">
+                                {{ number_format($kekuranganJamKerja['total_jam_desimal'], 2) }} jam
+                            </span>
+                        @endif
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+                        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                            <span class="text-[11px] font-medium text-slate-500 block">Keterlambatan</span>
+                            <span class="text-sm font-bold text-[#0F172A] mt-0.5 block tabular-nums">
+                                {{ ($kekuranganJamKerja['terlambat_detik'] ?? 0) > 0 ? $kekuranganJamKerja['terlambat_label'] : '0 menit' }}
+                            </span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                            <span class="text-[11px] font-medium text-slate-500 block">Tanpa Keterangan</span>
+                            <span class="text-sm font-bold text-[#0F172A] mt-0.5 block tabular-nums">
+                                {{ $kekuranganJamKerja['hari_tidak_hadir'] ?? 0 }} hari
+                            </span>
+                            @if(($kekuranganJamKerja['hari_tidak_hadir'] ?? 0) > 0)
+                                <span class="text-[11px] text-slate-500 block mt-0.5">({{ $kekuranganJamKerja['tidak_hadir_label'] }})</span>
+                            @endif
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                            <span class="text-[11px] font-medium text-slate-500 block">Kompensasi Lembur</span>
+                            <span class="text-sm font-bold {{ ($kekuranganJamKerja['dikompensasi_detik'] ?? 0) > 0 ? 'text-[#059669]' : 'text-[#0F172A]' }} mt-0.5 block tabular-nums">
+                                {{ ($kekuranganJamKerja['dikompensasi_detik'] ?? 0) > 0 ? '-' . $kekuranganJamKerja['kompensasi_label'] : '0 jam' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-slate-500">1 hari tanpa keterangan setara 7,5 jam kerja.</span>
+                    <div class="flex items-center gap-3">
+                        <a href="{{ route('mahasiswa.presensi.index') }}" class="font-semibold theme-text hover:underline">Riwayat Presensi &rarr;</a>
+                        <a href="{{ route('mahasiswa.presensi-lembur.index') }}" class="font-semibold text-slate-700 hover:underline">Lembur &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            {{-- Kartu Pie Chart Kehadiran (Tepat Waktu vs Terlambat) --}}
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-base font-semibold text-[#0F172A]">Statistik Kehadiran</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Perbandingan riwayat presensi tepat waktu dan terlambat.</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full theme-soft text-xs font-semibold shrink-0 tabular-nums">
+                        {{ $presensiPieData['total'] }} Presensi
+                    </span>
+                </div>
+
+                @if(($presensiPieData['total'] ?? 0) > 0)
+                    <div class="my-auto py-4 grid grid-cols-1 sm:grid-cols-2 items-center gap-5">
+                        <div class="relative h-52 w-full flex items-center justify-center">
+                            <canvas id="presensiPieChart" aria-label="Pie chart presensi tepat waktu dan terlambat" role="img"></canvas>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-xl bg-[#ECFDF5] border border-[#059669]/20 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-[#059669] shrink-0"></span>
+                                    <div>
+                                        <span class="text-xs font-semibold text-[#0F172A] block">Tepat Waktu</span>
+                                        <span class="text-[11px] text-slate-600 tabular-nums">{{ $presensiPieData['persen_tepat_waktu'] }}% dari total</span>
+                                    </div>
+                                </div>
+                                <span class="text-lg font-bold text-[#059669] tabular-nums">{{ $presensiPieData['tepat_waktu'] }}</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-[#E11D48] shrink-0"></span>
+                                    <div>
+                                        <span class="text-xs font-semibold text-[#0F172A] block">Terlambat</span>
+                                        <span class="text-[11px] text-slate-600 tabular-nums">{{ $presensiPieData['persen_terlambat'] }}% dari total</span>
+                                    </div>
+                                </div>
+                                <span class="text-lg font-bold text-rose-600 tabular-nums">{{ $presensiPieData['terlambat'] }}</span>
+                            </div>
+                        </div>
+                    </div>
+                @else
+                    <div class="h-52 my-auto flex flex-col items-center justify-center text-center p-6 bg-[#F8FAFC] rounded-xl border border-dashed border-slate-200 mt-4">
+                        <p class="text-sm font-semibold text-[#0F172A]">Belum Ada Riwayat Presensi</p>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs">Grafik perbandingan tepat waktu dan terlambat akan muncul setelah Anda melakukan presensi.</p>
+                    </div>
+                @endif
+            </div>
+        </div>
+    @endif
+
     {{-- Menu Akses Cepat --}}
     <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
         <div class="mb-4 pb-3 border-b border-slate-100">
@@ -386,6 +547,7 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     function updateClock() {
         const el = document.getElementById('liveClock');
@@ -398,5 +560,39 @@
     }
     setInterval(updateClock, 1000);
     updateClock();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const pieCanvas = document.getElementById('presensiPieChart');
+        if (!pieCanvas || typeof Chart === 'undefined') return;
+
+        const pieStats = @json($presensiPieData ?? ['tepat_waktu' => 0, 'terlambat' => 0]);
+        new Chart(pieCanvas.getContext('2d'), {
+            type: 'pie',
+            data: {
+                labels: ['Tepat Waktu', 'Terlambat'],
+                datasets: [{
+                    data: [pieStats.tepat_waktu ?? 0, pieStats.terlambat ?? 0],
+                    backgroundColor: ['#059669', '#E11D48'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 2,
+                    hoverOffset: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#0F172A',
+                        titleFont: { size: 12, family: 'Poppins' },
+                        bodyFont: { size: 12, family: 'Poppins' },
+                        padding: 10,
+                        cornerRadius: 8,
+                    }
+                }
+            }
+        });
+    });
 </script>
 @endsection

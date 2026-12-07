@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Tim;
 use App\Models\Jurusan;
 use App\Services\ExportRekapService;
+use App\Services\GsbpmSummaryService;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -39,12 +40,15 @@ class MahasiswaController extends Controller
         $totalPesertaAktif = Magang::where('status', 'active')->whereDate('tanggal_selesai', '>=', $today)->count();
         $unassignedCount = Magang::whereNull('tim_id')->where('status', 'active')->whereDate('tanggal_selesai', '>=', $today)->count();
 
+        $gsbpmMap = GsbpmSummaryService::mapByUserIds($mahasiswas->pluck('id'));
+
         return view('admin.mahasiswa.index', compact(
             'mahasiswas', 
             'daftarTim', 
             'daftarJurusan', 
             'totalPesertaAktif', 
-            'unassignedCount'
+            'unassignedCount',
+            'gsbpmMap'
         ));
     }
 
@@ -76,6 +80,7 @@ class MahasiswaController extends Controller
                 'status' => $magang->status->value ?? $magang->status,
                 'periode' => ($magang->tanggal_mulai ? $magang->tanggal_mulai->translatedFormat('d M Y') : '-') . ' s/d ' . ($magang->tanggal_selesai ? $magang->tanggal_selesai->translatedFormat('d M Y') : '-'),
             ] : null,
+            'gsbpm' => GsbpmSummaryService::forUser($user),
         ]);
     }
 

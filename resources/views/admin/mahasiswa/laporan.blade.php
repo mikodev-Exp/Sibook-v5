@@ -116,6 +116,12 @@
                             <svg class="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
+                            Tanggal Lahir: {{ $profile?->tanggal_lahir ? $profile->tanggal_lahir->translatedFormat('d F Y') : '-' }}
+                        </span>
+                        <span class="inline-flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
                             Periode: 
                             @if($magang)
                                 {{ \Carbon\Carbon::parse($magang->tanggal_mulai)->format('d M Y') }} s/d {{ \Carbon\Carbon::parse($magang->tanggal_selesai)->format('d M Y') }}

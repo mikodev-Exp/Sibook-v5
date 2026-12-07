@@ -36,7 +36,11 @@ class LogbookController extends Controller
             });
         }
 
-        $riwayat = $query->orderBy('tanggal', 'desc')->paginate(10)->withQueryString();
+        $riwayat = $query->orderBy('tanggal', 'desc')
+            ->orderBy('jam_mulai', 'desc')
+            ->orderBy('id', 'desc')
+            ->paginate(10)
+            ->withQueryString();
 
         // Ambil seluruh draf proyek tertunda untuk modal "Lanjutkan Proyek"
         $drafts = $user->logbooks()
@@ -44,9 +48,22 @@ class LogbookController extends Controller
             ->orderBy('tanggal', 'desc')
             ->get();
 
-        $sudahBuatHariIni = $user->logbooks()->where('tanggal', today())->exists();
+        $occupiedByDate = Logbook::occupiedSummaryByDate($user->id);
+        $todayKey = today()->format('Y-m-d');
+        $defaultJamMulai = $occupiedByDate[$todayKey]['next_start'] ?? '08:00';
+        if ($defaultJamMulai === '') {
+            $defaultJamMulai = '08:00';
+        }
 
-        return view('mahasiswa.logbook.index', compact('totalLogbook', 'selesai', 'belumSelesai', 'riwayat', 'drafts', 'sudahBuatHariIni'));
+        return view('mahasiswa.logbook.index', compact(
+            'totalLogbook',
+            'selesai',
+            'belumSelesai',
+            'riwayat',
+            'drafts',
+            'occupiedByDate',
+            'defaultJamMulai'
+        ));
     }
 
     public function create(Request $request)
@@ -57,16 +74,17 @@ class LogbookController extends Controller
             $parent = Logbook::where('user_id', Auth::id())->findOrFail($request->parent_id);
             $mode = 'lanjutkan';
         } else {
-            // Cek apakah hari ini user sudah buat logbook baru
-            $sudahBuatHariIni = Auth::user()->logbooks()->where('tanggal', today())->exists();
-            if ($sudahBuatHariIni) {
-                return redirect()->route('mahasiswa.logbook.index')
-                    ->with('error', 'Anda sudah membuat logbook untuk hari ini. Silakan klik "Edit" pada tabel riwayat.');
-            }
             $mode = 'create';
         }
 
-        return view('mahasiswa.logbook.form', compact('parent', 'mode'));
+        $occupiedByDate = Logbook::occupiedSummaryByDate(Auth::id());
+        $todayKey = today()->format('Y-m-d');
+        $defaultJamMulai = $occupiedByDate[$todayKey]['next_start'] ?? '08:00';
+        if ($defaultJamMulai === '') {
+            $defaultJamMulai = '08:00';
+        }
+
+        return view('mahasiswa.logbook.form', compact('parent', 'mode', 'occupiedByDate', 'defaultJamMulai'));
     }
 
     public function store(Request $request)
@@ -83,12 +101,26 @@ class LogbookController extends Controller
             'is_selesai' => 'required|boolean'
         ]);
 
-        $sudahBuatHariIni = Auth::user()->logbooks()->where('tanggal', $request->tanggal)->exists();
-        if ($sudahBuatHariIni) {
-            return back()->with('error', 'Logbook untuk tanggal tersebut sudah ada. Silakan edit yang lama.')->withInput();
+        $isSelesai = (bool) $request->is_selesai;
+        $jamSelesaiInput = $request->jam_selesai;
+
+        if ($timeError = $this->validateTimeOrder($request->jam_mulai, $jamSelesaiInput, $isSelesai)) {
+            return back()->withErrors($timeError['errors'])->with('error', $timeError['message'])->withInput();
         }
 
-        $isSelesai = (bool) $request->is_selesai;
+        $conflict = Logbook::findTimeConflict(
+            Auth::id(),
+            $request->tanggal,
+            $request->jam_mulai,
+            $jamSelesaiInput
+        );
+
+        if ($conflict) {
+            $message = Logbook::buildConflictMessage($conflict);
+
+            return back()->withErrors(['jam_mulai' => $message])->with('error', $message)->withInput();
+        }
+
         $status = $isSelesai ? 'submitted' : 'draft';
 
         $logbook = Auth::user()->logbooks()->create([
@@ -96,7 +128,7 @@ class LogbookController extends Controller
             'tim' => $request->tim,
             'jenis_gsbpm' => $request->jenis_gsbpm,
             'jam_mulai' => $request->jam_mulai,
-            'jam_selesai' => $isSelesai ? $request->jam_selesai : null,
+            'jam_selesai' => $isSelesai ? $jamSelesaiInput : null,
             'kegiatan' => $request->kegiatan,
             'deskripsi' => $request->deskripsi,
             'link_bukti' => $request->link_bukti,
@@ -117,7 +149,10 @@ class LogbookController extends Controller
     {
         if ($logbook->user_id !== Auth::id()) abort(403);
         $mode = 'edit';
-        return view('mahasiswa.logbook.form', compact('logbook', 'mode'));
+        $occupiedByDate = Logbook::occupiedSummaryByDate(Auth::id());
+        $defaultJamMulai = $logbook->jam_mulai ? substr($logbook->jam_mulai, 0, 5) : '08:00';
+
+        return view('mahasiswa.logbook.form', compact('logbook', 'mode', 'occupiedByDate', 'defaultJamMulai'));
     }
 
     public function update(Request $request, Logbook $logbook)
@@ -136,16 +171,27 @@ class LogbookController extends Controller
             'is_selesai' => 'required|boolean'
         ]);
 
-        $bentrok = Auth::user()->logbooks()
-            ->where('tanggal', $request->tanggal)
-            ->where('id', '!=', $logbook->id)
-            ->exists();
+        $isSelesai = (bool) $request->is_selesai;
+        $jamSelesaiInput = $request->jam_selesai;
 
-        if ($bentrok) {
-            return back()->with('error', 'Anda sudah memiliki logbook untuk tanggal tersebut. Silakan pilih tanggal lain.')->withInput();
+        if ($timeError = $this->validateTimeOrder($request->jam_mulai, $jamSelesaiInput, $isSelesai)) {
+            return back()->withErrors($timeError['errors'])->with('error', $timeError['message'])->withInput();
         }
 
-        $isSelesai = (bool) $request->is_selesai;
+        $conflict = Logbook::findTimeConflict(
+            Auth::id(),
+            $request->tanggal,
+            $request->jam_mulai,
+            $jamSelesaiInput,
+            $logbook->id
+        );
+
+        if ($conflict) {
+            $message = Logbook::buildConflictMessage($conflict);
+
+            return back()->withErrors(['jam_mulai' => $message])->with('error', $message)->withInput();
+        }
+
         $status = $isSelesai ? 'submitted' : 'draft';
 
         $logbook->update([
@@ -153,7 +199,7 @@ class LogbookController extends Controller
             'tim' => $request->tim,
             'jenis_gsbpm' => $request->jenis_gsbpm,
             'jam_mulai' => $request->jam_mulai,
-            'jam_selesai' => $isSelesai ? $request->jam_selesai : null,
+            'jam_selesai' => $isSelesai ? $jamSelesaiInput : null,
             'kegiatan' => $request->kegiatan,
             'deskripsi' => $request->deskripsi,
             'link_bukti' => $request->link_bukti,
@@ -193,5 +239,34 @@ class LogbookController extends Controller
     {
         $drafts = Auth::user()->logbooks()->where('status', 'draft')->orderBy('tanggal', 'desc')->get();
         return view('mahasiswa.logbook.lanjutkan', compact('drafts'));
+    }
+
+    /**
+     * Validasi format dan urutan jam_mulai vs jam_selesai.
+     *
+     * @return array{errors: array<string, string>, message: string}|null
+     */
+    protected function validateTimeOrder(string $jamMulai, ?string $jamSelesai, bool $isSelesai): ?array
+    {
+        $startMinutes = Logbook::parseTimeToMinutes($jamMulai);
+        if ($startMinutes === null) {
+            $message = 'Format jam mulai tidak valid.';
+            return ['errors' => ['jam_mulai' => $message], 'message' => $message];
+        }
+
+        if ($isSelesai || ($jamSelesai !== null && trim($jamSelesai) !== '')) {
+            $endMinutes = Logbook::parseTimeToMinutes($jamSelesai);
+            if ($endMinutes === null) {
+                $message = 'Format jam selesai tidak valid.';
+                return ['errors' => ['jam_selesai' => $message], 'message' => $message];
+            }
+
+            if ($endMinutes <= $startMinutes) {
+                $message = 'Jam selesai harus lebih besar dari jam mulai.';
+                return ['errors' => ['jam_selesai' => $message], 'message' => $message];
+            }
+        }
+
+        return null;
     }
 }

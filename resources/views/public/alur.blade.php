@@ -93,6 +93,13 @@
                 ],
                 [
                     'no' => '04',
+                    'label' => 'Tahap Keempat',
+                    'title' => 'Wawancara dan Ujian',
+                    'desc' => 'Calon peserta yang dinyatakan lolos verifikasi berkas mengikuti tahapan seleksi ujian dan wawancara bersama tim BPS Kota Surabaya.',
+                    'done' => false,
+                ],
+                [
+                    'no' => '05',
                     'label' => 'Tahap Akhir',
                     'title' => 'Persetujuan & Hak Akses Peserta Magang',
                     'desc' => 'Setelah disetujui, akun pendaftar otomatis aktif sebagai Mahasiswa Magang dengan akses penuh ke fitur Presensi Lokasi, Presensi Lembur, dan Logbook Harian.',

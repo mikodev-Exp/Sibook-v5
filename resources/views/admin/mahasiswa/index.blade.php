@@ -34,7 +34,7 @@
             {{-- Toolbar Atas (Search) --}}
             <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-gray-100">
                 <div class="text-xs text-gray-500 font-medium">
-                    Daftar mahasiswa magang yang terdaftar aktif di BPS Kota Surabaya.
+                    Daftar mahasiswa magang yang terdaftar aktif di BPS Kota Surabaya. <span class="text-slate-400">Klik baris mahasiswa untuk cek kelengkapan GSBPM.</span>
                 </div>
 
                 <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
@@ -74,11 +74,20 @@
                             @php
                                 $profile = $mhs->mahasiswaProfile;
                                 $magang = $mhs->magang;
+                                $mhsGsbpm = $gsbpmMap[$mhs->id] ?? ['total_macam' => 0, 'total_opsi' => count(\App\Models\Logbook::GSBPM_OPTIONS), 'total_entri' => 0, 'counts' => []];
                             @endphp
-                            <tr class="hover:bg-gray-50/70 transition-colors">
+                            <tr @click="openGsbpmModal({{ $mhs->id }})"
+                                title="Klik untuk melihat kelengkapan GSBPM mahasiswa"
+                                class="hover:bg-slate-50/90 transition-colors cursor-pointer">
                                 {{-- Info Nama --}}
                                 <td class="py-4 pl-6 pr-3">
-                                    <div class="font-semibold text-gray-900">{{ $mhs->name }}</div>
+                                    <div class="font-semibold text-gray-900 hover:underline">{{ $mhs->name }}</div>
+                                    <div class="text-xs text-gray-500 mt-0.5">
+                                        Lahir: {{ $profile?->tanggal_lahir ? $profile->tanggal_lahir->translatedFormat('d M Y') : '-' }}
+                                    </div>
+                                    <div class="mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold theme-soft">
+                                        <span>GSBPM: {{ $mhsGsbpm['total_macam'] }} / {{ $mhsGsbpm['total_opsi'] }} fase</span>
+                                    </div>
                                 </td>
 
                                 {{-- Universitas & Prodi --}}
@@ -127,14 +136,14 @@
                                 </td>
 
                                 {{-- Aksi --}}
-                                <td class="py-4 pl-3 pr-6 text-right whitespace-nowrap">
+                                <td class="py-4 pl-3 pr-6 text-right whitespace-nowrap" @click.stop>
                                     <div class="inline-flex items-center gap-1.5 justify-end">
                                         {{-- Tombol Edit / Aktifkan Periode --}}
                                         @php
                                             $btnText = ($magang && (today()->gt($magang->tanggal_selesai) || $magang->status === \App\Enums\StatusMagang::Completed)) ? 'Aktifkan' : 'Periode';
                                         @endphp
                                         <button type="button"
-                                                @click="openPeriodeModal({
+                                                @click.stop="openPeriodeModal({
                                                     id: {{ $mhs->id }},
                                                     name: '{{ addslashes($mhs->name) }}',
                                                     mulai: '{{ $magang?->tanggal_mulai?->format('Y-m-d') ?? '' }}',
@@ -148,13 +157,15 @@
                                         </button>
 
                                         {{-- Tombol Laporan --}}
-                                        <a href="{{ route('admin.mahasiswa.laporan', $mhs->id) }}" 
+                                        <a href="{{ route('admin.mahasiswa.laporan', $mhs->id) }}"
+                                           @click.stop
                                            class="no-async inline-flex items-center px-3 py-1.5 theme-btn-primary rounded-xl text-xs font-semibold transition">
                                             <span>Laporan</span>
                                         </a>
 
                                         {{-- Tombol Logbook --}}
-                                        <a href="{{ route('admin.logbook.index', ['search' => $mhs->name]) }}" 
+                                        <a href="{{ route('admin.logbook.index', ['search' => $mhs->name]) }}"
+                                           @click.stop
                                            class="inline-flex items-center px-3 py-1.5 bg-white border border-slate-200 text-slate-700 theme-hover-soft rounded-xl text-xs font-semibold transition">
                                             <span>Logbook &rarr;</span>
                                         </a>
@@ -275,6 +286,96 @@
                 </form>
             </div>
         </div>
+
+        {{-- MODAL POP-UP KELENGKAPAN GSBPM MAHASISWA --}}
+        <div x-show="gsbpmModalOpen"
+             x-cloak
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             @keydown.escape.window="gsbpmModalOpen = false"
+             @click.self="gsbpmModalOpen = false"
+             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+
+            <div @click.stop
+                 x-show="gsbpmModalOpen"
+                 class="bg-white rounded-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
+                    <div class="min-w-0">
+                        <span class="text-xs font-semibold theme-text uppercase tracking-wider block">Kelengkapan Fase GSBPM</span>
+                        <h3 class="font-bold text-base text-[#0F172A] truncate" x-text="selectedGsbpmStudent?.name || '-'"></h3>
+                        <p class="text-xs text-slate-500 truncate mt-0.5" x-text="(selectedGsbpmStudent?.universitas || '-') + ' • Tim: ' + (selectedGsbpmStudent?.tim || '-')"></p>
+                    </div>
+                    <button type="button" @click="gsbpmModalOpen = false" class="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 transition shrink-0">&times;</button>
+                </div>
+
+                <div class="p-6 overflow-y-auto space-y-5">
+                    {{-- Ringkasan Angka Kelengkapan --}}
+                    <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs text-slate-500 block">Fase GSBPM yang Sudah Diisi</span>
+                                <div class="text-xl font-bold text-[#0F172A] mt-0.5 tabular-nums">
+                                    <span x-text="selectedGsbpmStudent?.gsbpm?.total_macam ?? 0"></span>
+                                    <span class="text-sm font-medium text-slate-500">dari <span x-text="selectedGsbpmStudent?.gsbpm?.total_opsi ?? 9"></span> fase</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-500 block">Total Kegiatan Logbook</span>
+                                <span class="text-lg font-bold theme-text tabular-nums" x-text="(selectedGsbpmStudent?.gsbpm?.total_entri ?? 0) + ' kegiatan'"></span>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-[#059669] h-full rounded-full transition-all duration-300"
+                                 :style="'width: ' + ((selectedGsbpmStudent?.gsbpm?.total_opsi || 0) > 0 ? Math.round(((selectedGsbpmStudent?.gsbpm?.total_macam || 0) / selectedGsbpmStudent.gsbpm.total_opsi) * 100) : 0) + '%'"></div>
+                        </div>
+                    </div>
+
+                    {{-- Grid Seluruh Fase GSBPM --}}
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-600">Rincian Per Fase GSBPM</h4>
+                            <span class="text-xs text-slate-500">Hijau = sudah diisi</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <template x-for="[phase, qty] in Object.entries(selectedGsbpmStudent?.gsbpm?.counts || {})" :key="phase">
+                                <div class="p-3 rounded-xl border flex items-center justify-between gap-2"
+                                     :class="qty > 0 ? 'bg-[#ECFDF5] border-[#059669]/25' : 'bg-[#F8FAFC] border-slate-200'">
+                                    <div class="min-w-0">
+                                        <span class="text-xs font-semibold block truncate"
+                                              :class="qty > 0 ? 'text-[#0F172A]' : 'text-slate-500'"
+                                              x-text="phase"></span>
+                                        <span class="text-[11px]"
+                                              :class="qty > 0 ? 'text-[#059669]' : 'text-slate-400'"
+                                              x-text="qty > 0 ? 'Sudah diisi' : 'Belum diisi'"></span>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-bold tabular-nums shrink-0"
+                                          :class="qty > 0 ? 'bg-white text-[#059669] border border-[#059669]/20' : 'bg-white text-slate-400 border border-slate-200'"
+                                          x-text="qty + ' kali'"></span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-6 py-4 bg-[#F8FAFC] border-t border-slate-100 flex items-center justify-between gap-3">
+                    <a :href="selectedGsbpmStudent?.logbook_url || '#'"
+                       class="no-async text-xs font-semibold theme-text hover:underline">
+                        Lihat Logbook Mahasiswa &rarr;
+                    </a>
+                    <button type="button" @click="gsbpmModalOpen = false"
+                            class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- ========================================== -->
@@ -382,7 +483,93 @@
 </div>
 
 {{-- SCRIPT JS LANGSUNG DI SINI --}}
+@php
+    $gsbpmStudentsPayload = $mahasiswas->getCollection()->mapWithKeys(function ($mhs) use ($gsbpmMap) {
+        $profile = $mhs->mahasiswaProfile;
+        $magang = $mhs->magang;
+        $defaultGsbpm = ['total_macam' => 0, 'total_opsi' => count(\App\Models\Logbook::GSBPM_OPTIONS), 'total_entri' => 0, 'counts' => []];
+
+        return [
+            $mhs->id => [
+                'id' => $mhs->id,
+                'name' => $mhs->name,
+                'email' => $mhs->email,
+                'universitas' => $profile?->universitas ?? '-',
+                'program_studi' => $profile?->program_studi ?? ($profile?->jurusan ?? '-'),
+                'tim' => $magang?->tim?->nama ?? 'Belum dialokasikan',
+                'logbook_url' => route('admin.logbook.index', ['search' => $mhs->name]),
+                'gsbpm' => $gsbpmMap[$mhs->id] ?? $defaultGsbpm,
+            ],
+        ];
+    });
+@endphp
 <script>
+    function mahasiswaManagement() {
+        return {
+            modalOpen: false,
+            loading: false,
+            form: { id: null, name: '', tanggal_mulai: '', tanggal_selesai: '', status: 'active', no_surat: '' },
+            gsbpmModalOpen: false,
+            selectedGsbpmStudent: null,
+            gsbpmStudents: @json($gsbpmStudentsPayload),
+
+            openPeriodeModal(data) {
+                this.form = {
+                    id: data.id,
+                    name: data.name || '',
+                    tanggal_mulai: data.mulai || '',
+                    tanggal_selesai: data.selesai || '',
+                    status: data.status || 'active',
+                    no_surat: data.no_surat || '',
+                };
+                this.modalOpen = true;
+            },
+
+            submitPeriode() {
+                if (!this.form.id || this.loading) return;
+                this.loading = true;
+
+                fetch(`/admin/mahasiswa/${this.form.id}/periode`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        tanggal_mulai: this.form.tanggal_mulai,
+                        tanggal_selesai: this.form.tanggal_selesai,
+                        status: this.form.status,
+                        no_surat: this.form.no_surat,
+                    })
+                })
+                .then(async res => {
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) {
+                        throw new Error(data.message || 'Gagal memperbarui periode magang.');
+                    }
+                    return data;
+                })
+                .then(() => {
+                    this.loading = false;
+                    this.modalOpen = false;
+                    window.location.reload();
+                })
+                .catch(err => {
+                    alert(err.message);
+                    this.loading = false;
+                });
+            },
+
+            openGsbpmModal(studentId) {
+                const payload = this.gsbpmStudents[studentId];
+                if (!payload) return;
+                this.selectedGsbpmStudent = payload;
+                this.gsbpmModalOpen = true;
+            }
+        };
+    }
+
     function alokasiApp() {
         return {
             isModalOpen: false,

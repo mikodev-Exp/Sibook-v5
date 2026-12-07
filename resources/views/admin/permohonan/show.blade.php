@@ -129,6 +129,10 @@
                         <div class="text-gray-800 font-medium">{{ $profile?->jenis_kelamin ?? '-' }}</div>
                     </div>
                     <div>
+                        <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">Tanggal Lahir</div>
+                        <div class="text-gray-800 font-medium">{{ $profile?->tanggal_lahir ? $profile->tanggal_lahir->translatedFormat('d F Y') : '-' }}</div>
+                    </div>
+                    <div>
                         <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-0.5">No. HP / WhatsApp</div>
                         @if($profile?->no_hp)
                             @php

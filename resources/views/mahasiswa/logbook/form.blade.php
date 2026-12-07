@@ -26,6 +26,12 @@
             <p class="text-xs text-gray-500 mt-1">Isi rincian aktivitas dan pekerjaan yang Anda laksanakan hari ini.</p>
         </div>
 
+        @if(session('error') || $errors->any())
+            <div class="mb-5 p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs">
+                {{ session('error') ?: $errors->first() }}
+            </div>
+        @endif
+
         @if($mode === 'lanjutkan')
             <div class="mb-6 p-4 bg-orange-50/60 border border-orange-200 text-orange-800 rounded-xl text-xs flex items-start gap-2.5">
                 <svg class="w-4 h-4 text-orange-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -41,7 +47,13 @@
             @csrf
             @if($mode === 'edit') @method('PUT') @endif
             
-            @if($mode === 'lanjutkan')
+            @if(session('error') || $errors->any())
+            <div class="mb-5 p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs">
+                {{ session('error') ?: $errors->first() }}
+            </div>
+        @endif
+
+        @if($mode === 'lanjutkan')
                 <input type="hidden" name="parent_id" value="{{ $parent->id }}">
             @endif
 
@@ -79,7 +91,7 @@
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 mb-1">Jam Mulai</label>
-                        <input type="time" name="jam_mulai" value="{{ old('jam_mulai', isset($logbook) ? substr($logbook->jam_mulai, 0, 5) : '') }}" required 
+                        <input type="time" name="jam_mulai" value="{{ old('jam_mulai', isset($logbook) ? substr($logbook->jam_mulai, 0, 5) : ($defaultJamMulai ?? '08:00')) }}" required 
                                class="w-full text-xs border border-gray-200 rounded-xl px-3 py-2 text-gray-800 focus:outline-none focus:ring-1 focus:ring-orange-500">
                     </div>
                     <div>

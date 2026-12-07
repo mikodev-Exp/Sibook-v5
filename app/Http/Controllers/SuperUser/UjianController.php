@@ -18,30 +18,41 @@ class UjianController extends Controller
             ->paginate(10);
 
         $examLinks = UjianLinkService::getLinks();
+        $spsLinks = UjianLinkService::getSpsLinks();
         $activeLinkCount = count(UjianLinkService::getActiveLinks());
 
-        return view('superuser.ujian.index', compact('permohonan', 'examLinks', 'activeLinkCount'));
+        return view('superuser.ujian.index', compact('permohonan', 'examLinks', 'spsLinks', 'activeLinkCount'));
     }
 
     public function updateLinks(Request $request)
     {
         $validated = $request->validate([
-            'links'   => ['required', 'array'],
-            'links.1' => ['nullable', 'url', 'max:1000'],
-            'links.2' => ['nullable', 'url', 'max:1000'],
-            'links.3' => ['nullable', 'url', 'max:1000'],
-            'links.4' => ['nullable', 'url', 'max:1000'],
+            'links'       => ['required', 'array'],
+            'links.1'     => ['nullable', 'url', 'max:1000'],
+            'links.2'     => ['nullable', 'url', 'max:1000'],
+            'links.3'     => ['nullable', 'url', 'max:1000'],
+            'links.4'     => ['nullable', 'url', 'max:1000'],
+            'sps_links'   => ['nullable', 'array'],
+            'sps_links.1' => ['nullable', 'url', 'max:1000'],
+            'sps_links.2' => ['nullable', 'url', 'max:1000'],
+            'sps_links.3' => ['nullable', 'url', 'max:1000'],
+            'sps_links.4' => ['nullable', 'url', 'max:1000'],
         ], [
-            'links.*.url' => 'Setiap link ujian harus berupa URL yang valid (diawali http:// atau https://).',
+            'links.*.url'     => 'Setiap link ujian harus berupa URL yang valid (diawali http:// atau https://).',
+            'sps_links.*.url' => 'Setiap link SPS harus berupa URL yang valid (diawali http:// atau https://).',
         ]);
 
         UjianLinkService::saveLinks($validated['links']);
+
+        if (array_key_exists('sps_links', $validated)) {
+            UjianLinkService::saveSpsLinks($validated['sps_links'] ?? []);
+        }
 
         $activeCount = count(UjianLinkService::getActiveLinks());
 
         return redirect()
             ->route('superuser.ujian.index')
-            ->with('success', "Link Tes Kemampuan Dasar ({$activeCount} link aktif) berhasil disimpan dan langsung diperbarui untuk pendaftar.");
+            ->with('success', "Link Tes Kemampuan Dasar ({$activeCount} link aktif) dan Link SPS berhasil disimpan.");
     }
 
     public function show(PermohonanMagang $permohonan)
@@ -66,6 +77,13 @@ class UjianController extends Controller
             'status_ujian_tulis' => $request->status_ujian_tkd,
             'status_interview'   => $request->status_interview,
         ]);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Hasil seleksi berhasil diperbarui!',
+            ]);
+        }
 
         return redirect()->route('superuser.ujian.index')->with('success', 'Hasil seleksi berhasil diperbarui!');
     }

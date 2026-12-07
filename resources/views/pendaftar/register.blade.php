@@ -20,6 +20,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
+        [x-cloak] { display: none !important; }
         html, body {
             font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             -webkit-font-smoothing: antialiased;
@@ -163,6 +164,17 @@
                                 </label>
                             </div>
                             @error('jenis_kelamin')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
+                        </div>
+
+                        {{-- Tanggal Lahir --}}
+                        <div class="sm:col-span-2">
+                            <label for="tanggal_lahir" class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                                Tanggal Lahir <span class="text-slate-500">*</span>
+                            </label>
+                            <input type="date" id="tanggal_lahir" name="tanggal_lahir" value="{{ old('tanggal_lahir') }}"
+                                   max="{{ date('Y-m-d', strtotime('-1 day')) }}" required
+                                   class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
+                            @error('tanggal_lahir')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                         </div>
 
                         {{-- No. HP --}}
@@ -316,22 +328,51 @@
                         </div>
 
                         {{-- ASURANSI KESEHATAN --}}
-                        <div class="sm:col-span-2 space-y-4">
+                        <div class="sm:col-span-2 space-y-4"
+                             x-data="{ hasInsurance: @js((string) old('status_asuransi', '')) }">
                             <div>
                                 <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
                                     Asuransi Kesehatan <span class="text-slate-500">*</span>
                                 </label>
-                                <input type="text" name="asuransi_kegiatan" value="{{ old('asuransi_kegiatan') }}" required
-                                       placeholder="Contoh: BPJS Kesehatan / Asuransi Kesehatan Swasta"
-                                       class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
-                                @error('asuransi_kegiatan')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio"
+                                               name="status_asuransi"
+                                               value="1"
+                                               x-model="hasInsurance"
+                                               required
+                                               class="peer sr-only"
+                                               {{ (string) old('status_asuransi') === '1' ? 'checked' : '' }}>
+                                        <div class="theme-peer-checked px-4 py-2.5 text-center rounded-xl border border-slate-200 text-sm font-medium text-slate-700 transition">
+                                            Memiliki asuransi kesehatan
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio"
+                                               name="status_asuransi"
+                                               value="0"
+                                               x-model="hasInsurance"
+                                               required
+                                               class="peer sr-only"
+                                               {{ (string) old('status_asuransi') === '0' ? 'checked' : '' }}>
+                                        <div class="theme-peer-checked px-4 py-2.5 text-center rounded-xl border border-slate-200 text-sm font-medium text-slate-700 transition">
+                                            Tidak memiliki asuransi kesehatan
+                                        </div>
+                                    </label>
+                                </div>
+                                @error('status_asuransi')<p class="text-xs text-slate-700 mt-1">{{ $message }}</p>@enderror
                             </div>
 
-                            <div>
-                                <label class="block text-sm font-medium text-[#0F172A] mb-1.5">
+                            <div x-show="hasInsurance === '1'" x-transition x-cloak>
+                                <label for="link_bukti_asuransi" class="block text-sm font-medium text-[#0F172A] mb-1.5">
                                     Tautan Bukti Asuransi (Google Drive / URL) <span class="text-slate-500">*</span>
                                 </label>
-                                <input type="url" name="link_bukti_asuransi" value="{{ old('link_bukti_asuransi') }}" required
+                                <input type="url"
+                                       id="link_bukti_asuransi"
+                                       name="link_bukti_asuransi"
+                                       value="{{ old('link_bukti_asuransi') }}"
+                                       :required="hasInsurance === '1'"
+                                       :disabled="hasInsurance !== '1'"
                                        placeholder="https://drive.google.com/file/d/..."
                                        class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] transition">
                                 <p class="text-xs text-slate-500 mt-1">Pastikan akses tautan dapat dibuka oleh admin untuk pemeriksaan.</p>
@@ -349,7 +390,7 @@
     </div>
     <div class="p-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed">
         <span class="font-semibold text-[#0F172A] block mb-1">Petunjuk Berkas</span>
-        Gabungkan Surat yang diperlukan contoh : Pengantar Kampus, CV, Transkrip Nilai Dan lainnya gabungkan menjadi 1 file PDF lalu upload ke Google drive, dan pastikan Link Google Drive bisa diakses Publik agar mempermudah admin dalam memverifikasi berkas.
+        Gabungkan Surat yang diperlukan contoh : Pengantar Kampus, CV, Transkrip Nilai Dan lainnya gabungkan menjadi 1 file PDF lalu upload ke Google drive, dan <strong class="font-bold text-[#0F172A]">pastikan Link Google Drive bisa diakses Publik</strong> agar mempermudah admin dalam memverifikasi berkas.
     </div>
 
                     {{-- Input Link Google Drive --}}
@@ -457,11 +498,12 @@
             const progressText = document.getElementById('progressText');
 
             function perbaruiProgres() {
-                const names = [...new Set([...form.querySelectorAll('[required]')].map(el => el.name))];
+                const names = [...new Set([...form.querySelectorAll('[required]:not(:disabled)')].map(el => el.name))];
                 let terisi = 0;
 
                 names.forEach(name => {
-                    const elemen = form.querySelectorAll(`[name="${name}"]`)[0];
+                    const elemen = form.querySelectorAll(`[name="${name}"]:not(:disabled)`)[0];
+                    if (!elemen) return;
                     if (elemen.type === 'radio') {
                         if (form.querySelector(`[name="${name}"]:checked`)) terisi++;
                     } else if (elemen.type === 'file') {
@@ -475,8 +517,8 @@
                 progressBar.style.width = persen + '%';
                 progressText.textContent = persen + '%';
             }
-            form.addEventListener('input', perbaruiProgres);
-            form.addEventListener('change', perbaruiProgres);
+            form.addEventListener('input', () => setTimeout(perbaruiProgres, 0));
+            form.addEventListener('change', () => setTimeout(perbaruiProgres, 0));
             perbaruiProgres();
 
             /* Batas Tanggal & Validasi Durasi (Minimal 65 hari kerja efektif ≈ 3 bulan, berlaku semua status konversi) */

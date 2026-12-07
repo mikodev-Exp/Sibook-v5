@@ -4,12 +4,13 @@ namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
 use App\Services\GsbpmSummaryService;
+use App\Services\PresensiService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(PresensiService $presensiService)
     {
         $user = auth()->user();
         $magang = $user->magang;
@@ -42,10 +43,15 @@ class DashboardController extends Controller
         $logbookTerbaru = $user->logbooks()->orderBy('tanggal', 'desc')->take(5)->get();
         $gsbpmRekap = GsbpmSummaryService::forUser($user);
 
+        $ringkasanPresensi = $presensiService->hitungRingkasanMahasiswa($user);
+        $kekuranganJamKerja = $ringkasanPresensi['kekurangan'];
+        $presensiPieData = $ringkasanPresensi['pie'];
+        $persentaseKehadiran = $ringkasanPresensi['kehadiran'];
+
         return view('mahasiswa.dashboard', compact(
             'user', 'magang', 'presensiHariIni', 'logbookHariIni', 
             'totalPresensi', 'totalLogbook', 'totalIzin', 'rataRataFormat', 'logbookTerbaru',
-            'totalMenitTerlambat', 'gsbpmRekap'
+            'totalMenitTerlambat', 'gsbpmRekap', 'kekuranganJamKerja', 'presensiPieData', 'persentaseKehadiran'
         ));
     }
 }

@@ -8,6 +8,7 @@ use App\Models\PermohonanMagang;
 class UjianLinkService
 {
     public const SETTING_KEY = 'ujian.links_tkd';
+    public const SETTING_SPS_KEY = 'ujian.links_sps';
     public const MAX_SLOTS = 4;
 
     /**
@@ -17,7 +18,27 @@ class UjianLinkService
      */
     public static function getLinks(): array
     {
-        $raw = Pengaturan::get(self::SETTING_KEY, []);
+        return self::readSlotLinks(self::SETTING_KEY);
+    }
+
+    /**
+     * Ambil daftar 4 slot Link SPS [1 => url, ..., 4 => url].
+     *
+     * @return array<int, string>
+     */
+    public static function getSpsLinks(): array
+    {
+        return self::readSlotLinks(self::SETTING_SPS_KEY);
+    }
+
+    /**
+     * Baca dan normalisasi slot URL 1..4 dari tabel pengaturan.
+     *
+     * @return array<int, string>
+     */
+    protected static function readSlotLinks(string $settingKey): array
+    {
+        $raw = Pengaturan::get($settingKey, []);
         if (!is_array($raw)) {
             $raw = [];
         }
@@ -48,15 +69,35 @@ class UjianLinkService
      */
     public static function saveLinks(array $inputLinks): int
     {
+        self::persistSlotLinks(self::SETTING_KEY, $inputLinks);
+
+        return self::syncAllPermohonanLinks();
+    }
+
+    /**
+     * Simpan 4 slot Link SPS yang berpasangan dengan masing-masing Link Ujian.
+     *
+     * @param array<int|string, string|null> $inputSpsLinks
+     */
+    public static function saveSpsLinks(array $inputSpsLinks): void
+    {
+        self::persistSlotLinks(self::SETTING_SPS_KEY, $inputSpsLinks);
+    }
+
+    /**
+     * Normalisasi lalu simpan slot URL 1..4 ke tabel pengaturan.
+     *
+     * @param array<int|string, string|null> $inputLinks
+     */
+    protected static function persistSlotLinks(string $settingKey, array $inputLinks): void
+    {
         $normalized = [];
         for ($slot = 1; $slot <= self::MAX_SLOTS; $slot++) {
             $rawVal = $inputLinks[$slot] ?? $inputLinks[(string) $slot] ?? '';
             $normalized[(string) $slot] = is_string($rawVal) ? trim($rawVal) : '';
         }
 
-        Pengaturan::set(self::SETTING_KEY, $normalized, 'json', 'ujian');
-
-        return self::syncAllPermohonanLinks();
+        Pengaturan::set($settingKey, $normalized, 'json', 'ujian');
     }
 
     /**

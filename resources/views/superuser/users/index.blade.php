@@ -140,17 +140,17 @@
                                 <button type="button"
                                         @click="openModal({{ $user->id }})"
                                         class="text-left group focus:outline-none">
-                                    <div class="font-semibold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
+                                    <div id="name-user-{{ $user->id }}" class="font-semibold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
                                         {{ $user->name }}
                                     </div>
-                                    <div class="text-xs text-slate-500">
+                                    <div id="email-user-{{ $user->id }}" class="text-xs text-slate-500">
                                         {{ $user->email }}
                                     </div>
                                 </button>
                             </td>
 
                             <td class="py-3.5 px-4">
-                                <div class="font-medium text-slate-700 truncate max-w-[200px]" title="{{ $profile?->universitas }}">
+                                <div id="univ-user-{{ $user->id }}" class="font-medium text-slate-700 truncate max-w-[200px]" title="{{ $profile?->universitas }}">
                                     {{ $profile?->universitas ?: '-' }}
                                 </div>
                             </td>
@@ -178,25 +178,25 @@
                                 @endif
                             </td>
 
-                            <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                            <td class="py-3.5 px-4 text-center whitespace-nowrap" id="cell-status-{{ $user->id }}">
                                 @if($isActive)
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669]">
+                                    <span id="badge-status-{{ $user->id }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669]">
                                         Aktif
                                     </span>
                                 @elseif($isCompleted)
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+                                    <span id="badge-status-{{ $user->id }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
                                         Selesai
                                     </span>
                                 @elseif($magang)
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F0F9FF] text-[#0284C7]">
+                                    <span id="badge-status-{{ $user->id }}" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F0F9FF] text-[#0284C7]">
                                         {{ $magang->status instanceof \App\Enums\StatusMagang ? $magang->status->label() : ucfirst($rawStatus) }}
                                     </span>
                                 @else
-                                    <span class="text-slate-400 text-xs">-</span>
+                                    <span id="badge-status-{{ $user->id }}" class="text-slate-400 text-xs">-</span>
                                 @endif
                             </td>
 
-                            <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-600">
+                            <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-600" id="cell-periode-{{ $user->id }}">
                                 @if($magang && $magang->tanggal_mulai && $magang->tanggal_selesai)
                                     <div class="font-medium text-[#0F172A]">{{ $magang->tanggal_mulai->translatedFormat('d M Y') }}</div>
                                     <div class="text-slate-500">s/d {{ $magang->tanggal_selesai->translatedFormat('d M Y') }}</div>
@@ -242,7 +242,15 @@
 
     </div>
 
-    {{-- MODAL POPUP: Profil Read-Only & Form Edit Alokasi Tim --}}
+    {{-- Toast sukses --}}
+    <div x-show="toastMessage"
+         x-cloak
+         x-transition
+         class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-[#059669] text-white text-sm font-semibold border border-emerald-700">
+        <span x-text="toastMessage"></span>
+    </div>
+
+    {{-- MODAL POPUP: Detail & Edit Data Mahasiswa, Pendaftaran, Profil, dan Masa Magang --}}
     <div x-show="modalOpen"
          x-cloak
          x-transition:enter="transition ease-out duration-200"
@@ -254,7 +262,7 @@
          class="fixed inset-0 z-50 overflow-y-auto bg-zinc-950/60 backdrop-blur-xs flex items-center justify-center p-4"
          @keydown.escape.window="if(modalOpen) closeModal()">
         
-        <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]"
+        <div class="relative w-full max-w-3xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]"
              @click.outside="closeModal()"
              x-trap="modalOpen">
 
@@ -262,7 +270,7 @@
             <div class="px-5 sm:px-6 py-4 border-b border-slate-100 bg-[#F8FAFC] flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <div class="text-xs font-medium text-[#0284C7]">
-                        Data Peserta &amp; Alokasi Penempatan
+                        Detail &amp; Edit Data Mahasiswa
                     </div>
                     <h2 class="text-lg font-bold text-[#0F172A] truncate" x-text="userData?.name || 'Memuat Data Peserta...'"></h2>
                 </div>
@@ -273,11 +281,33 @@
                 </button>
             </div>
 
+            {{-- Tab Navigation --}}
+            <div x-show="!loading && userData" class="px-5 sm:px-6 pt-3 pb-2 border-b border-slate-100 bg-white flex flex-wrap gap-2">
+                <button type="button"
+                        @click="activeTab = 'profil'"
+                        :class="activeTab === 'profil' ? 'theme-btn-primary' : 'bg-[#F8FAFC] text-slate-600 border border-slate-200 hover:bg-slate-100'"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold transition">
+                    Profil Mahasiswa
+                </button>
+                <button type="button"
+                        @click="activeTab = 'pendaftaran'"
+                        :class="activeTab === 'pendaftaran' ? 'theme-btn-primary' : 'bg-[#F8FAFC] text-slate-600 border border-slate-200 hover:bg-slate-100'"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold transition">
+                    Data Pendaftaran
+                </button>
+                <button type="button"
+                        @click="activeTab = 'magang'"
+                        :class="activeTab === 'magang' ? 'theme-btn-primary' : 'bg-[#F8FAFC] text-slate-600 border border-slate-200 hover:bg-slate-100'"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold transition">
+                    Masa Magang &amp; Tim
+                </button>
+            </div>
+
             {{-- Modal Body --}}
-            <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
 
                 {{-- Alert Error jika ada --}}
-                <div x-show="errorMessage" class="p-3.5 bg-[#F8FAFC] border border-slate-300 border-l-4 border-l-[#0F172A] text-[#0F172A] rounded-xl text-sm font-medium">
+                <div x-show="errorMessage" class="p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs font-medium">
                     <span x-text="errorMessage"></span>
                 </div>
 
@@ -294,116 +324,225 @@
                 </div>
 
                 {{-- Konten Utama (Muncul saat !loading) --}}
-                <div x-show="!loading && userData" class="space-y-6">
+                <div x-show="!loading && userData" class="space-y-5">
 
-                    {{-- 1. BAGIAN ATAS: Profil User (Read-Only) --}}
-                    <div>
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Informasi Mahasiswa &amp; Magang</span>
-                            <div class="h-px bg-slate-100 flex-1"></div>
+                    {{-- Ringkasan Bio Singkat --}}
+                    <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+                        <template x-if="formData.link_pasfoto">
+                            <a :href="formData.link_pasfoto" target="_blank" rel="noopener noreferrer" title="Lihat Foto Asli">
+                                <img :src="formData.link_pasfoto" alt="Pasfoto" class="w-12 h-12 rounded-xl object-cover border border-slate-200" />
+                            </a>
+                        </template>
+                        <template x-if="!formData.link_pasfoto">
+                            <div class="w-12 h-12 rounded-xl bg-[#0284C7] text-white font-bold flex items-center justify-center text-sm shrink-0">
+                                <span x-text="formData.name ? formData.name.substring(0, 2).toUpperCase() : 'M'"></span>
+                            </div>
+                        </template>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm text-[#0F172A] truncate" x-text="formData.name || '-'"></div>
+                            <div class="text-xs text-slate-500 truncate" x-text="(formData.universitas || '-') + ' • ' + (formData.email || '-')"></div>
+                        </div>
+                        <template x-if="userData?.magang">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold shrink-0"
+                                  :class="userData.magang.status_color === 'emerald' ? 'bg-[#ECFDF5] text-[#059669]' : 'bg-slate-200 text-slate-700'"
+                                  x-text="userData.magang.status_label"></span>
+                        </template>
+                    </div>
+
+                    {{-- TAB 1: EDIT PROFIL MAHASISWA & AKUN --}}
+                    <div x-show="activeTab === 'profil'" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Nama Lengkap *</label>
+                            <input type="text" x-model="formData.name" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                            <template x-if="errors?.name"><p class="text-rose-600 mt-1" x-text="errors.name[0]"></p></template>
                         </div>
 
-                        {{-- User Bio Badge & Pasfoto --}}
-                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200 mb-4">
-                            <template x-if="userData?.profile?.link_pasfoto">
-                                <a :href="userData.profile.link_pasfoto" target="_blank" rel="noopener noreferrer" title="Lihat Foto Asli">
-                                    <img :src="userData.profile.link_pasfoto" alt="Pasfoto" class="w-14 h-14 rounded-xl object-cover border border-slate-200 hover:opacity-80 transition" />
-                                </a>
-                            </template>
-                            <template x-if="!userData?.profile?.link_pasfoto">
-                                <div class="w-14 h-14 rounded-xl bg-[#0284C7] text-white font-bold flex items-center justify-center text-base">
-                                    <span x-text="userData?.name ? userData.name.substring(0, 2).toUpperCase() : 'M'"></span>
-                                </div>
-                            </template>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-base font-bold text-[#0F172A] truncate" x-text="userData?.name"></h3>
-                                <div class="text-sm text-slate-600 truncate" x-text="userData?.email"></div>
-                                <div class="flex flex-wrap items-center gap-1.5 mt-2" x-show="userData?.profile?.jenis_kelamin">
-                                    <span class="px-2.5 py-0.5 rounded-lg text-xs bg-white border border-slate-200 text-slate-700"
-                                          x-text="'Gender: ' + (userData?.profile?.jenis_kelamin || '-')"></span>
-                                </div>
-                            </div>
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Email *</label>
+                            <input type="email" x-model="formData.email" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                            <template x-if="errors?.email"><p class="text-rose-600 mt-1" x-text="errors.email[0]"></p></template>
                         </div>
 
-                        {{-- Rincian Profil --}}
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
-                                <span class="text-xs text-slate-500 block">Universitas &amp; Prodi</span>
-                                <div class="font-semibold text-[#0F172A] mt-0.5" x-text="userData?.profile?.universitas || '-'"></div>
-                                <div class="text-slate-600 text-xs mt-0.5" x-text="'Prodi: ' + (userData?.profile?.program_studi || '-')"></div>
-                            </div>
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Universitas / Instansi</label>
+                            <input type="text" x-model="formData.universitas" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                        </div>
 
-                            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
-                                <span class="text-xs text-slate-500 block">Kontak &amp; Media Sosial</span>
-                                <div class="font-semibold text-[#0F172A] mt-0.5" x-text="userData?.profile?.no_hp || '-'"></div>
-                                <div class="text-slate-600 text-xs mt-0.5" x-text="'IG: ' + (userData?.profile?.username_ig || '-')"></div>
-                            </div>
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Program Studi</label>
+                            <input type="text" x-model="formData.program_studi" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                        </div>
 
-                            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
-                                <span class="text-xs text-slate-500 block">Dosen Pembimbing</span>
-                                <div class="font-semibold text-[#0F172A] mt-0.5" x-text="userData?.profile?.nama_dosen_pembimbing || '-'"></div>
-                                <div class="text-slate-600 text-xs mt-0.5" x-text="'No HP: ' + (userData?.profile?.no_hp_dosen_pembimbing || '-')"></div>
-                            </div>
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Rumpun Jurusan</label>
+                            <select x-model="formData.jurusan_id" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A] bg-white">
+                                <option value="">-- Pilih Rumpun Jurusan --</option>
+                                @foreach($daftarJurusan as $jurusan)
+                                    <option value="{{ $jurusan->id }}">{{ $jurusan->nama }}</option>
+                                @endforeach
+                            </select>
+                            <template x-if="errors?.jurusan_id"><p class="text-rose-600 mt-1" x-text="errors.jurusan_id[0]"></p></template>
+                        </div>
 
-                            <div class="p-3.5 rounded-xl bg-white border border-slate-200">
-                                <span class="text-xs text-slate-500 block">BPJS &amp; Asuransi Kesehatan</span>
-                                <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium"
-                                          :class="userData?.profile?.punya_bpjs ? 'bg-[#ECFDF5] text-[#059669]' : 'bg-slate-100 text-slate-600'">
-                                        <span x-text="userData?.profile?.punya_bpjs ? 'BPJS: Ada' : 'BPJS: Tidak Ada'"></span>
-                                    </span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium"
-                                          :class="userData?.profile?.asuransi_kegiatan ? 'bg-[#ECFDF5] text-[#059669]' : 'bg-slate-100 text-slate-600'">
-                                        <span x-text="userData?.profile?.asuransi_kegiatan ? 'Asuransi: Ada' : 'Asuransi: -'"></span>
-                                    </span>
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Jenis Kelamin</label>
+                            <select x-model="formData.jenis_kelamin" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A] bg-white">
+                                <option value="">-- Pilih --</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Tanggal Lahir</label>
+                            <input type="date" x-model="formData.tanggal_lahir" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                            <template x-if="errors?.tanggal_lahir"><p class="text-rose-600 mt-1" x-text="errors.tanggal_lahir[0]"></p></template>
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">No. HP / WhatsApp</label>
+                            <input type="text" x-model="formData.no_hp" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Username Instagram</label>
+                            <input type="text" x-model="formData.username_ig" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Perangkat (Device)</label>
+                            <input type="text" x-model="formData.device" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">Nama Dosen Pembimbing</label>
+                            <input type="text" x-model="formData.nama_dosen_pembimbing" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold text-[#0F172A] mb-1">No. HP Dosen Pembimbing</label>
+                            <input type="text" x-model="formData.no_hp_dosen_pembimbing" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block font-semibold text-[#0F172A] mb-1">Link Pasfoto</label>
+                            <input type="url" x-model="formData.link_pasfoto" placeholder="https://..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                            <template x-if="errors?.link_pasfoto"><p class="text-rose-600 mt-1" x-text="errors.link_pasfoto[0]"></p></template>
+                        </div>
+
+                        <div class="sm:col-span-2 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
+                            <div>
+                                <label class="block font-semibold text-[#0F172A] mb-1.5">Asuransi Kesehatan</label>
+                                <div class="flex flex-wrap gap-4">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="radio" value="ya" x-model="formData.memiliki_asuransi" class="text-[#0284C7]">
+                                        <span>Memiliki asuransi kesehatan</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="radio" value="tidak" x-model="formData.memiliki_asuransi" class="text-[#0284C7]">
+                                        <span>Tidak memiliki asuransi kesehatan</span>
+                                    </label>
                                 </div>
                             </div>
-
-                            <div class="sm:col-span-2 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                                <span class="text-xs text-slate-500 block">Periode &amp; Status Magang</span>
-                                <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
-                                    <div class="font-semibold text-[#0F172A] text-sm" x-text="userData?.magang?.periode || 'Belum terdaftar periode magang'"></div>
-                                    <template x-if="userData?.magang">
-                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold"
-                                              :class="userData.magang.status_color === 'emerald' ? 'bg-[#ECFDF5] text-[#059669]' : 'bg-slate-200 text-slate-700'"
-                                              x-text="userData.magang.status_label"></span>
-                                    </template>
-                                </div>
-                                <div class="text-xs text-slate-500 mt-1" x-text="'No. Surat: ' + (userData?.magang?.no_surat || '-')"></div>
+                            <div x-show="formData.memiliki_asuransi === 'ya'">
+                                <label class="block font-semibold text-[#0F172A] mb-1">Link Bukti Asuransi Kesehatan *</label>
+                                <input type="url" x-model="formData.link_bukti_asuransi" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A] bg-white">
+                                <template x-if="errors?.link_bukti_asuransi"><p class="text-rose-600 mt-1" x-text="errors.link_bukti_asuransi[0]"></p></template>
                             </div>
                         </div>
                     </div>
 
-                    {{-- 2. BAGIAN BAWAH: Form Edit Alokasi Tim --}}
-                    <div class="pt-1">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="text-xs font-semibold uppercase tracking-wider theme-text">Form Alokasi Tim</span>
-                            <div class="h-px bg-slate-200 flex-1"></div>
+                    {{-- TAB 2: EDIT DATA PENDAFTARAN MAGANG --}}
+                    <div x-show="activeTab === 'pendaftaran'" class="space-y-4 text-xs">
+                        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-slate-600 leading-relaxed">
+                            Perbaiki data permohonan pendaftaran magang mahasiswa apabila terdapat kesalahan input tanggal rencana, status permohonan, atau tautan berkas.
                         </div>
 
-                        <div class="theme-soft border theme-border-soft rounded-2xl p-4 sm:p-5">
-
-                            {{-- Dropdown Tim --}}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="form-tim" class="block text-sm font-semibold text-[#0F172A] mb-1.5">
-                                    Tim Penempatan Utama
-                                </label>
-                                <select id="form-tim"
-                                        x-model="formData.tim_id"
-                                        class="w-full text-sm bg-white border border-slate-300 rounded-xl text-[#0F172A] py-2.5 px-3.5 font-medium">
+                                <label class="block font-semibold text-[#0F172A] mb-1">Tanggal Mulai Rencana</label>
+                                <input type="date" x-model="formData.tanggal_mulai_rencana" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                                <template x-if="errors?.tanggal_mulai_rencana"><p class="text-rose-600 mt-1" x-text="errors.tanggal_mulai_rencana[0]"></p></template>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-[#0F172A] mb-1">Tanggal Selesai Rencana</label>
+                                <input type="date" x-model="formData.tanggal_selesai_rencana" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                                <template x-if="errors?.tanggal_selesai_rencana"><p class="text-rose-600 mt-1" x-text="errors.tanggal_selesai_rencana[0]"></p></template>
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-[#0F172A] mb-1">Status Permohonan Pendaftaran</label>
+                                <select x-model="formData.permohonan_status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A] bg-white">
+                                    <option value="">-- Pilih Status --</option>
+                                    <option value="draft">Draft</option>
+                                    <option value="submitted">Menunggu Review Admin</option>
+                                    <option value="reviewed_by_admin">Ditinjau Super Admin</option>
+                                    <option value="approved">Disetujui</option>
+                                    <option value="rejected">Ditolak</option>
+                                    <option value="cancelled">Dibatalkan</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-[#0F172A] mb-1">Konversi SKS</label>
+                                <select x-model="formData.status_konversi" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A] bg-white">
+                                    <option value="1">Ya (Konversi SKS)</option>
+                                    <option value="0">Tidak (Mandiri)</option>
+                                </select>
+                                <template x-if="errors?.status_konversi"><p class="text-rose-600 mt-1" x-text="errors.status_konversi[0]"></p></template>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block font-semibold text-[#0F172A] mb-1">Tautan Berkas Pendaftaran</label>
+                                <input type="text" x-model="formData.link_berkas" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block font-semibold text-[#0F172A] mb-1">Catatan Super Admin</label>
+                                <textarea rows="2" x-model="formData.catatan_superuser" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A] resize-none"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- TAB 3: EDIT MASA MAGANG & ALOKASI TIM --}}
+                    <div x-show="activeTab === 'magang'" class="space-y-4 text-xs">
+                        <div class="p-3.5 rounded-xl theme-soft border theme-border-soft leading-relaxed">
+                            Ubah tanggal mulai dan tanggal selesai masa magang, status keaktifan, nomor surat, maupun penempatan tim kerja mahasiswa.
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-semibold text-[#0F172A] mb-1">Tanggal Mulai Masa Magang</label>
+                                <input type="date" x-model="formData.magang_tanggal_mulai" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                                <template x-if="errors?.magang_tanggal_mulai"><p class="text-rose-600 mt-1" x-text="errors.magang_tanggal_mulai[0]"></p></template>
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-[#0F172A] mb-1">Tanggal Selesai Masa Magang</label>
+                                <input type="date" x-model="formData.magang_tanggal_selesai" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A]">
+                                <template x-if="errors?.magang_tanggal_selesai"><p class="text-rose-600 mt-1" x-text="errors.magang_tanggal_selesai[0]"></p></template>
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-[#0F172A] mb-1">Status Keaktifan Magang</label>
+                                <select x-model="formData.magang_status" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A] bg-white">
+                                    <option value="">-- Pilih Status --</option>
+                                    <option value="active">Aktif</option>
+                                    <option value="completed">Selesai (Nonaktif)</option>
+                                    <option value="terminated">Dihentikan</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="form-tim" class="block font-semibold text-[#0F172A] mb-1">Tim Penempatan Utama</label>
+                                <select id="form-tim" x-model="formData.tim_id" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-[#0F172A] bg-white">
                                     <option value="">-- Belum Dialokasikan --</option>
                                     @foreach($daftarTim as $tim)
                                         <option value="{{ $tim->id }}">{{ $tim->nama }}</option>
                                     @endforeach
                                 </select>
-                                <p class="text-xs text-slate-600 mt-2">
-                                    Nama tim langsung ditampilkan di profil akun mahasiswa dan menjadi unit kerja presensi.
-                                </p>
-                                <template x-if="errors?.tim_id">
-                                    <p class="text-xs text-[#0F172A] mt-1.5 font-semibold" x-text="errors.tim_id[0]"></p>
-                                </template>
+                                <template x-if="errors?.tim_id"><p class="text-rose-600 mt-1" x-text="errors.tim_id[0]"></p></template>
                             </div>
-
                         </div>
                     </div>
 
@@ -443,14 +582,40 @@
 function userManagementApp() {
     return {
         modalOpen: false,
+        activeTab: 'profil',
         activeUserId: null,
         loading: false,
         saving: false,
         errorMessage: '',
+        toastMessage: '',
         errors: {},
         userData: null,
         formData: {
-            tim_id: ''
+            name: '',
+            email: '',
+            universitas: '',
+            program_studi: '',
+            jurusan_id: '',
+            jenis_kelamin: '',
+            tanggal_lahir: '',
+            no_hp: '',
+            nama_dosen_pembimbing: '',
+            no_hp_dosen_pembimbing: '',
+            username_ig: '',
+            status_konversi: '',
+            device: '',
+            link_pasfoto: '',
+            memiliki_asuransi: 'tidak',
+            link_bukti_asuransi: '',
+            tanggal_mulai_rencana: '',
+            tanggal_selesai_rencana: '',
+            permohonan_status: '',
+            catatan_superuser: '',
+            link_berkas: '',
+            tim_id: '',
+            magang_tanggal_mulai: '',
+            magang_tanggal_selesai: '',
+            magang_status: '',
         },
         cache: {},
         summaryInitialized: false,
@@ -463,6 +628,40 @@ function userManagementApp() {
 
         init() {
             this.summaryInitialized = true;
+        },
+
+        populateForm(data) {
+            const p = data.profile || {};
+            const pm = data.permohonan || {};
+            const m = data.magang || {};
+
+            this.formData = {
+                name: data.name || '',
+                email: data.email || '',
+                universitas: p.universitas || '',
+                program_studi: p.program_studi || '',
+                jurusan_id: p.jurusan_id ? String(p.jurusan_id) : '',
+                jenis_kelamin: p.jenis_kelamin || '',
+                tanggal_lahir: p.tanggal_lahir_iso || '',
+                no_hp: p.no_hp || '',
+                nama_dosen_pembimbing: p.nama_dosen_pembimbing || '',
+                no_hp_dosen_pembimbing: p.no_hp_dosen_pembimbing || '',
+                username_ig: p.username_ig || '',
+                status_konversi: (p.status_konversi === '1' || p.status_konversi === 1 || p.status_konversi === true) ? '1' : '0',
+                device: p.device || '',
+                link_pasfoto: p.link_pasfoto || '',
+                memiliki_asuransi: p.asuransi_pilihan || 'tidak',
+                link_bukti_asuransi: p.link_bukti_asuransi || '',
+                tanggal_mulai_rencana: pm.tanggal_mulai_rencana || '',
+                tanggal_selesai_rencana: pm.tanggal_selesai_rencana || '',
+                permohonan_status: pm.status || '',
+                catatan_superuser: pm.catatan_superuser || '',
+                link_berkas: pm.link_berkas || '',
+                tim_id: m.tim_id ? String(m.tim_id) : '',
+                magang_tanggal_mulai: m.tanggal_mulai_iso || '',
+                magang_tanggal_selesai: m.tanggal_selesai_iso || '',
+                magang_status: m.status || '',
+            };
         },
 
         // Prefetch data user saat cursor hover di baris/tombol
@@ -486,6 +685,7 @@ function userManagementApp() {
         // Buka popup modal secara instan (pakai cache jika ada)
         openModal(userId) {
             this.activeUserId = userId;
+            this.activeTab = 'profil';
             this.modalOpen = true;
             this.errorMessage = '';
             this.errors = {};
@@ -493,7 +693,7 @@ function userManagementApp() {
             // Jika sudah ada di cache, gunakan langsung tanpa delay
             if (this.cache[userId]) {
                 this.userData = this.cache[userId];
-                this.formData.tim_id = this.userData.magang?.tim_id || '';
+                this.populateForm(this.userData);
                 this.loading = false;
                 return;
             }
@@ -517,7 +717,7 @@ function userManagementApp() {
             .then(data => {
                 this.userData = data;
                 this.cache[userId] = data;
-                this.formData.tim_id = data.magang?.tim_id || '';
+                this.populateForm(data);
                 this.loading = false;
             })
             .catch(err => {
@@ -526,7 +726,7 @@ function userManagementApp() {
             });
         },
 
-        // Simpan perubahan via PATCH JSON tanpa reload halaman
+        // Simpan seluruh perubahan via PATCH JSON tanpa reload halaman
         saveModal() {
             if (!this.activeUserId || this.saving) return;
 
@@ -536,6 +736,34 @@ function userManagementApp() {
 
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
 
+            const payload = {
+                name: this.formData.name,
+                email: this.formData.email,
+                universitas: this.formData.universitas || null,
+                program_studi: this.formData.program_studi || null,
+                jurusan_id: this.formData.jurusan_id ? parseInt(this.formData.jurusan_id) : null,
+                jenis_kelamin: this.formData.jenis_kelamin || null,
+                tanggal_lahir: this.formData.tanggal_lahir || null,
+                no_hp: this.formData.no_hp || null,
+                nama_dosen_pembimbing: this.formData.nama_dosen_pembimbing || null,
+                no_hp_dosen_pembimbing: this.formData.no_hp_dosen_pembimbing || null,
+                username_ig: this.formData.username_ig || null,
+                status_konversi: (this.formData.status_konversi === '1' || this.formData.status_konversi === '0') ? this.formData.status_konversi : null,
+                device: this.formData.device || null,
+                link_pasfoto: this.formData.link_pasfoto || null,
+                memiliki_asuransi: this.formData.memiliki_asuransi || 'tidak',
+                link_bukti_asuransi: this.formData.memiliki_asuransi === 'ya' ? (this.formData.link_bukti_asuransi || null) : null,
+                tanggal_mulai_rencana: this.formData.tanggal_mulai_rencana || null,
+                tanggal_selesai_rencana: this.formData.tanggal_selesai_rencana || null,
+                permohonan_status: this.formData.permohonan_status || null,
+                catatan_superuser: this.formData.catatan_superuser || null,
+                link_berkas: this.formData.link_berkas || null,
+                tim_id: this.formData.tim_id ? parseInt(this.formData.tim_id) : null,
+                magang_tanggal_mulai: this.formData.magang_tanggal_mulai || null,
+                magang_tanggal_selesai: this.formData.magang_tanggal_selesai || null,
+                magang_status: this.formData.magang_status || null,
+            };
+
             fetch(`/superuser/users/${this.activeUserId}`, {
                 method: 'PATCH',
                 headers: {
@@ -543,15 +771,21 @@ function userManagementApp() {
                     'Accept': 'application/json',
                     'X-CSRF-TOKEN': csrfToken
                 },
-                body: JSON.stringify({
-                    tim_id: this.formData.tim_id ? parseInt(this.formData.tim_id) : null
-                })
+                body: JSON.stringify(payload)
             })
             .then(async res => {
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) {
                     if (res.status === 422 && data.errors) {
                         this.errors = data.errors;
+                        const firstKey = Object.keys(data.errors)[0] || '';
+                        if (['tanggal_mulai_rencana', 'tanggal_selesai_rencana', 'permohonan_status', 'link_berkas', 'catatan_superuser'].includes(firstKey)) {
+                            this.activeTab = 'pendaftaran';
+                        } else if (['magang_tanggal_mulai', 'magang_tanggal_selesai', 'magang_status', 'tim_id'].includes(firstKey)) {
+                            this.activeTab = 'magang';
+                        } else {
+                            this.activeTab = 'profil';
+                        }
                         throw new Error(data.message || 'Harap periksa kembali isian form.');
                     }
                     throw new Error(data.message || 'Terjadi kesalahan saat menyimpan data.');
@@ -559,24 +793,27 @@ function userManagementApp() {
                 return data;
             })
             .then(response => {
-                // Update cache lokal user ini
-                if (this.cache[this.activeUserId]) {
-                    if (this.cache[this.activeUserId].magang) {
-                        this.cache[this.activeUserId].magang.tim_id = response.row.tim_id;
-                        this.cache[this.activeUserId].magang.tim_nama = response.row.tim_nama;
-                    }
-                    if (this.cache[this.activeUserId].profile) {
-                        this.cache[this.activeUserId].profile.jurusan_id = response.row.jurusan_id;
-                        this.cache[this.activeUserId].profile.rumpun_jurusan = response.row.jurusan_nama;
-                    }
+                // Perbarui cache lokal user ini
+                if (response.user) {
+                    this.cache[this.activeUserId] = response.user;
                 }
 
                 // Update DOM baris tabel secara dinamis
+                const r = response.row || {};
+                const nameEl = document.getElementById(`name-user-${this.activeUserId}`);
+                if (nameEl && r.name) nameEl.textContent = r.name;
+
+                const emailEl = document.getElementById(`email-user-${this.activeUserId}`);
+                if (emailEl && r.email) emailEl.textContent = r.email;
+
+                const univEl = document.getElementById(`univ-user-${this.activeUserId}`);
+                if (univEl) univEl.textContent = r.universitas || '-';
+
                 const timBadge = document.getElementById(`badge-tim-${this.activeUserId}`);
                 if (timBadge) {
-                    if (response.row.tim_id) {
+                    if (r.tim_id) {
                         timBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold theme-soft';
-                        timBadge.innerHTML = `<span>${this.escapeHtml(response.row.tim_nama)}</span>`;
+                        timBadge.innerHTML = `<span>${this.escapeHtml(r.tim_nama)}</span>`;
                     } else {
                         timBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600';
                         timBadge.innerHTML = `<span>Belum dialokasikan</span>`;
@@ -585,7 +822,25 @@ function userManagementApp() {
 
                 const jurusanBadge = document.getElementById(`badge-jurusan-${this.activeUserId}`);
                 if (jurusanBadge) {
-                    jurusanBadge.textContent = response.row.jurusan_nama || '-';
+                    jurusanBadge.textContent = r.jurusan_nama || '-';
+                }
+
+                const cellStatus = document.getElementById(`cell-status-${this.activeUserId}`);
+                if (cellStatus) {
+                    if (r.status_color === 'emerald') {
+                        cellStatus.innerHTML = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669]">${this.escapeHtml(r.status_label)}</span>`;
+                    } else if (r.status_label && r.status_label !== '-') {
+                        cellStatus.innerHTML = `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">${this.escapeHtml(r.status_label)}</span>`;
+                    }
+                }
+
+                const cellPeriode = document.getElementById(`cell-periode-${this.activeUserId}`);
+                if (cellPeriode) {
+                    if (r.tanggal_mulai && r.tanggal_mulai !== '-' && r.tanggal_selesai && r.tanggal_selesai !== '-') {
+                        cellPeriode.innerHTML = `<div class="font-medium text-[#0F172A]">${this.escapeHtml(r.tanggal_mulai)}</div><div class="text-slate-500">s/d ${this.escapeHtml(r.tanggal_selesai)}</div>`;
+                    } else {
+                        cellPeriode.innerHTML = `<span class="text-slate-400">-</span>`;
+                    }
                 }
 
                 // Update summary stats
@@ -598,6 +853,8 @@ function userManagementApp() {
 
                 this.saving = false;
                 this.closeModal();
+                this.toastMessage = response.message || 'Perubahan data berhasil disimpan.';
+                setTimeout(() => { this.toastMessage = ''; }, 3500);
             })
             .catch(err => {
                 this.errorMessage = err.message;

@@ -3,12 +3,35 @@
 @section('title', 'Logbook Kegiatan')
 
 @section('content')
+<script>
+    window.__logbookOccupiedByDate = @json($occupiedByDate ?? []);
+</script>
 <div x-data="{
     showCreateModal: false,
     showLanjutkanModal: false,
     showEditModal: false,
     showGuideBookModal: false,
     selectedDraft: null,
+    occupiedByDate: window.__logbookOccupiedByDate || {},
+    createTanggal: '{{ old('tanggal', date('Y-m-d')) }}',
+    createJamMulai: '{{ old('jam_mulai', $defaultJamMulai ?? '08:00') }}',
+    lanjutkanTanggal: '{{ old('tanggal', date('Y-m-d')) }}',
+    lanjutkanJamMulai: '{{ old('jam_mulai', $defaultJamMulai ?? '08:00') }}',
+    getDateInfo(dateStr, excludeId = null) {
+        const info = this.occupiedByDate[dateStr];
+        if (!info) return { slots: [], next_start: '08:00' };
+        if (!excludeId) return info;
+        const slots = info.slots.filter(s => s.id !== excludeId);
+        return { slots, next_start: info.next_start };
+    },
+    syncCreateJamMulai() {
+        const info = this.getDateInfo(this.createTanggal);
+        this.createJamMulai = info.next_start || '08:00';
+    },
+    syncLanjutkanJamMulai() {
+        const info = this.getDateInfo(this.lanjutkanTanggal);
+        this.lanjutkanJamMulai = info.next_start || '08:00';
+    },
     editData: {
         id: '',
         tim: '',
@@ -74,11 +97,11 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
             </button>
         </div>
     @endif
-    @if(session('error'))
+    @if(session('error') || $errors->any())
         <div x-data="{ show: true }" x-show="show" x-transition class="p-3.5 sm:p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl flex items-center justify-between gap-3 text-xs font-mono-tag shadow-xs">
             <div class="flex items-center gap-2.5">
                 <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                <span>{{ session('error') }}</span>
+                <span>{{ session('error') ?: $errors->first() }}</span>
             </div>
             <button type="button" @click="show = false" class="text-rose-500 hover:text-rose-700">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -957,14 +980,25 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
                 @csrf
                 <div class="overflow-y-auto p-4 sm:p-7 space-y-4 text-xs">
                     
-                    @if(!empty($sudahBuatHariIni))
-                        <div class="p-3.5 bg-amber-50 border border-amber-200/80 rounded-2xl flex items-start gap-2.5 text-amber-900 text-xs">
-                            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                            <div class="leading-relaxed">
-                                <strong>Catatan:</strong> Anda sudah tercatat membuat logbook untuk hari ini. Bila ingin menambahkan aktivitas lanjutan pada proyek yang sedang berjalan, silakan gunakan fitur <strong>"Lanjutkan Proyek"</strong>.
+                    <template x-if="getDateInfo(createTanggal).slots.length > 0">
+                        <div class="p-3.5 bg-zinc-50 border border-zinc-200 rounded-2xl text-xs text-zinc-700 space-y-1.5">
+                            <div class="font-semibold text-zinc-900">
+                                Jam Terisi pada <span class="font-mono-tag" x-text="createTanggal"></span>
                             </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <template x-for="slot in getDateInfo(createTanggal).slots" :key="slot.id">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-zinc-200 font-mono-tag text-[11px] text-zinc-800"
+                                          x-text="slot.jam_mulai + ' - ' + (slot.jam_selesai ?? '...')"></span>
+                                </template>
+                            </div>
+                            <p class="text-[11px] text-zinc-500 leading-relaxed">
+                                Jam yang sudah terisi tidak dapat digunakan kembali.
+                                <template x-if="getDateInfo(createTanggal).next_start">
+                                    <span>Kegiatan berikutnya baru dapat dimulai pukul <strong class="text-zinc-900 font-mono-tag" x-text="getDateInfo(createTanggal).next_start"></strong>.</span>
+                                </template>
+                            </p>
                         </div>
-                    @endif
+                    </template>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {{-- Tim / Divisi --}}
@@ -995,7 +1029,7 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
                         {{-- Tanggal --}}
                         <div>
                             <label class="block text-[11px] font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono-tag">Tanggal Pengerjaan</label>
-                            <input type="date" name="tanggal" value="{{ date('Y-m-d') }}" required
+                            <input type="date" name="tanggal" x-model="createTanggal" @change="syncCreateJamMulai()" required
                                    class="w-full text-xs font-mono-tag border border-zinc-200 rounded-xl px-3 py-2.5 bg-zinc-50/60 focus:bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950 transition">
                         </div>
 
@@ -1003,7 +1037,7 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
                         <div class="grid grid-cols-2 gap-2">
                             <div>
                                 <label class="block text-[11px] font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono-tag">Jam Mulai</label>
-                                <input type="time" name="jam_mulai" value="08:00" required 
+                                <input type="time" name="jam_mulai" x-model="createJamMulai" required 
                                        class="w-full text-xs font-mono-tag border border-zinc-200 rounded-xl px-2.5 py-2.5 bg-zinc-50/60 focus:bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950 transition">
                             </div>
                             <div>
@@ -1212,14 +1246,14 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-[11px] font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono-tag">Tanggal Pengerjaan Hari Ini</label>
-                                <input type="date" name="tanggal" value="{{ date('Y-m-d') }}" required
+                                <input type="date" name="tanggal" x-model="lanjutkanTanggal" @change="syncLanjutkanJamMulai()" required
                                        class="w-full text-xs font-mono-tag border border-zinc-200 rounded-xl px-3 py-2.5 bg-zinc-50/60 focus:bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950 transition">
                             </div>
 
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <label class="block text-[11px] font-semibold text-zinc-700 uppercase tracking-wider mb-1 font-mono-tag">Jam Mulai</label>
-                                    <input type="time" name="jam_mulai" value="08:00" required 
+                                    <input type="time" name="jam_mulai" x-model="lanjutkanJamMulai" required 
                                            class="w-full text-xs font-mono-tag border border-zinc-200 rounded-xl px-2.5 py-2.5 bg-zinc-50/60 focus:bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950 transition">
                                 </div>
                                 <div>
@@ -1232,6 +1266,20 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
                                 </div>
                             </div>
                         </div>
+
+                        <template x-if="getDateInfo(lanjutkanTanggal).slots.length > 0">
+                            <div class="p-3 bg-zinc-50 border border-zinc-200 rounded-2xl text-[11px] text-zinc-600 space-y-1">
+                                <div class="font-semibold text-zinc-900">Jam Terisi pada <span class="font-mono-tag" x-text="lanjutkanTanggal"></span></div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <template x-for="slot in getDateInfo(lanjutkanTanggal).slots" :key="slot.id">
+                                        <span class="px-2 py-0.5 rounded-lg bg-white border border-zinc-200 font-mono-tag text-zinc-800" x-text="slot.jam_mulai + ' - ' + (slot.jam_selesai ?? '...')"></span>
+                                    </template>
+                                </div>
+                                <template x-if="getDateInfo(lanjutkanTanggal).next_start">
+                                    <p>Mulai berikutnya minimal pukul <strong class="text-zinc-900 font-mono-tag" x-text="getDateInfo(lanjutkanTanggal).next_start"></strong>.</p>
+                                </template>
+                            </div>
+                        </template>
 
                         {{-- Deskripsi Aktivitas Lanjutan --}}
                         <div>
@@ -1319,6 +1367,17 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
                 @csrf
                 @method('PUT')
                 <div class="overflow-y-auto p-4 sm:p-7 space-y-4 text-xs">
+
+                    <template x-if="getDateInfo(editData.tanggal, editData.id).slots.length > 0">
+                        <div class="p-3 bg-zinc-50 border border-zinc-200 rounded-2xl text-[11px] text-zinc-600 space-y-1">
+                            <div class="font-semibold text-zinc-900">Jam Terisi Lainnya pada <span class="font-mono-tag" x-text="editData.tanggal"></span></div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <template x-for="slot in getDateInfo(editData.tanggal, editData.id).slots" :key="slot.id">
+                                    <span class="px-2 py-0.5 rounded-lg bg-white border border-zinc-200 font-mono-tag text-zinc-800" x-text="slot.jam_mulai + ' - ' + (slot.jam_selesai ?? '...')"></span>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {{-- Tim / Divisi --}}
