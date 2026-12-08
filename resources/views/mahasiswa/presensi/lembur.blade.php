@@ -139,7 +139,7 @@
         <div class="lg:col-span-2">
             <div id="riwayat-lembur-container"
                  data-async-container
-                 @click="SiBookAsync.handleClick($event, 'riwayat-lembur-container')"
+                 @click="MagistraAsync.handleClick($event, 'riwayat-lembur-container')"
                  class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
 
                 <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
@@ -150,16 +150,16 @@
 
                     {{-- Filter Rentang Waktu --}}
                     <form method="GET" action="{{ route('mahasiswa.presensi-lembur.index') }}"
-                          @submit.prevent="SiBookAsync.handleFormSubmit($event, 'riwayat-lembur-container')"
+                          @submit.prevent="MagistraAsync.handleFormSubmit($event, 'riwayat-lembur-container')"
                           class="flex flex-wrap items-center gap-2 text-xs">
                         <div class="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 rounded-xl">
                             <span class="text-slate-500 font-medium">Rentang:</span>
                             <input type="date" name="tanggal_dari" value="{{ request('tanggal_dari') }}"
-                                   @change="SiBookAsync.handleFormSubmit($event, 'riwayat-lembur-container')"
+                                   @change="MagistraAsync.handleFormSubmit($event, 'riwayat-lembur-container')"
                                    class="text-xs border-0 bg-transparent p-0 text-[#0F172A] focus:ring-0">
                             <span class="text-slate-400">s/d</span>
                             <input type="date" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}"
-                                   @change="SiBookAsync.handleFormSubmit($event, 'riwayat-lembur-container')"
+                                   @change="MagistraAsync.handleFormSubmit($event, 'riwayat-lembur-container')"
                                    class="text-xs border-0 bg-transparent p-0 text-[#0F172A] focus:ring-0">
                         </div>
                         @if(request('tanggal_dari') || request('tanggal_sampai'))

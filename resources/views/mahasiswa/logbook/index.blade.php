@@ -158,7 +158,7 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
     {{-- Tabel Riwayat Logbook --}}
     <div id="mahasiswa-logbook-container"
          data-async-container
-         @click="SiBookAsync.handleClick($event, 'mahasiswa-logbook-container')"
+         @click="MagistraAsync.handleClick($event, 'mahasiswa-logbook-container')"
          class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
 
         <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
@@ -168,10 +168,10 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
             </div>
 
             <form method="GET" action="{{ route('mahasiswa.logbook.index') }}"
-                  @submit.prevent="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
+                  @submit.prevent="MagistraAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
                   class="flex flex-wrap items-center gap-2 text-xs">
                 <select name="gsbpm"
-                        @change="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
+                        @change="MagistraAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
                         aria-label="Filter Fase GSBPM"
                         class="text-xs bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-1.5 text-[#0F172A] font-medium focus:outline-none">
                     <option value="">Semua GSBPM</option>
@@ -183,12 +183,12 @@ class="w-full max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
                 <div class="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 rounded-xl">
                     <span class="text-slate-500 font-medium">Rentang:</span>
                     <input type="date" name="tanggal_dari" value="{{ request('tanggal_dari') }}"
-                           @change="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
+                           @change="MagistraAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
                            title="Tanggal Dari"
                            class="text-xs border-0 bg-transparent p-0 text-[#0F172A] focus:ring-0">
                     <span class="text-slate-400">s/d</span>
                     <input type="date" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}"
-                           @change="SiBookAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
+                           @change="MagistraAsync.handleFormSubmit($event, 'mahasiswa-logbook-container')"
                            title="Tanggal Sampai"
                            class="text-xs border-0 bg-transparent p-0 text-[#0F172A] focus:ring-0">
                 </div>

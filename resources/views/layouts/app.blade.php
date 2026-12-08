@@ -13,7 +13,7 @@
 
         <script>
             (function () {
-                const saved = localStorage.getItem('sibook_theme');
+                const saved = localStorage.getItem('magistra_theme');
                 if (saved === 'biru' || saved === 'hijau' || saved === 'oranye') {
                     document.documentElement.setAttribute('data-theme', saved);
                 }

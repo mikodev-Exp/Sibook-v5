@@ -67,7 +67,7 @@
     {{-- ── Main Card ──────────────────────────────────────── --}}
     <div id="permohonan-table-container"
          data-async-container
-         @click="SiBookAsync.handleClick($event, 'permohonan-table-container')"
+         @click="MagistraAsync.handleClick($event, 'permohonan-table-container')"
          class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col min-h-[580px] lg:min-h-[calc(100vh-220px)]">
 
         {{-- Toolbar --}}
@@ -105,7 +105,7 @@
 
             {{-- Search --}}
             <form method="GET" action="{{ route('admin.permohonan.index') }}"
-                  @submit.prevent="SiBookAsync.handleFormSubmit($event, 'permohonan-table-container')"
+                  @submit.prevent="MagistraAsync.handleFormSubmit($event, 'permohonan-table-container')"
                   class="relative w-full sm:w-72">
                 @if(request('status'))
                     <input type="hidden" name="status" value="{{ request('status') }}">
@@ -116,7 +116,7 @@
                     </svg>
                 </div>
                 <input type="text" name="search" value="{{ request('search') }}"
-                       @input.debounce.350ms="SiBookAsync.handleSearch($event, 'permohonan-table-container')"
+                       @input.debounce.350ms="MagistraAsync.handleSearch($event, 'permohonan-table-container')"
                        placeholder="Cari nama, universitas…"
                        class="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-lg
                               text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2
@@ -508,8 +508,8 @@ function permohonanModal() {
                 if (resp.ok) {
                     this.show = false;
                     // Reload async container tanpa full page refresh
-                    if (window.SiBookAsync) {
-                        SiBookAsync.load(window.location.href, 'permohonan-table-container');
+                    if (window.MagistraAsync) {
+                        MagistraAsync.load(window.location.href, 'permohonan-table-container');
                     } else {
                         window.location.reload();
                     }

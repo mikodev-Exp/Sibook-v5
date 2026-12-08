@@ -10,7 +10,7 @@
 
     <script>
         (function () {
-            const saved = localStorage.getItem('sibook_theme');
+            const saved = localStorage.getItem('magistra_theme');
             if (saved === 'biru' || saved === 'hijau' || saved === 'oranye') {
                 document.documentElement.setAttribute('data-theme', saved);
             }
@@ -23,10 +23,10 @@
     </style>
 </head>
 <body x-data="{
-          activeTheme: (['biru', 'hijau', 'oranye'].includes(localStorage.getItem('sibook_theme')) ? localStorage.getItem('sibook_theme') : 'biru'),
+          activeTheme: (['biru', 'hijau', 'oranye'].includes(localStorage.getItem('magistra_theme')) ? localStorage.getItem('magistra_theme') : 'biru'),
           setTheme(val) {
               this.activeTheme = val;
-              localStorage.setItem('sibook_theme', val);
+              localStorage.setItem('magistra_theme', val);
               document.documentElement.setAttribute('data-theme', val);
           }
       }"

@@ -20,7 +20,7 @@
     {{-- Card Tabel --}}
     <div id="logbook-table-container"
          data-async-container
-         @click="SiBookAsync.handleClick($event, 'logbook-table-container')"
+         @click="MagistraAsync.handleClick($event, 'logbook-table-container')"
          class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
 
         {{-- Toolbar Atas (Search & Filter) --}}
@@ -46,7 +46,7 @@
 
                 {{-- Input Cari --}}
                 <form method="GET" action="{{ route('admin.logbook.index') }}"
-                      @submit.prevent="SiBookAsync.handleFormSubmit($event, 'logbook-table-container')"
+                      @submit.prevent="MagistraAsync.handleFormSubmit($event, 'logbook-table-container')"
                       class="relative flex-1 sm:flex-initial sm:w-64">
                     @foreach(request()->except(['search', 'page']) as $k => $v)
                         <input type="hidden" name="{{ $k }}" value="{{ $v }}">
@@ -55,7 +55,7 @@
                     <input type="text"
                            name="search"
                            value="{{ request('search') }}"
-                           @input.debounce.300ms="SiBookAsync.handleSearch($event, 'logbook-table-container')"
+                           @input.debounce.300ms="MagistraAsync.handleSearch($event, 'logbook-table-container')"
                            placeholder="Cari mahasiswa atau kegiatan..."
                            class="w-full px-3.5 py-2 text-sm text-[#0F172A] placeholder-slate-400 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0284C7] transition">
                 </form>
@@ -82,7 +82,7 @@
                          x-transition:leave-end="transform opacity-0 scale-95"
                          class="absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-gray-150 p-4 z-50">
                         <form method="GET" action="{{ route('admin.logbook.index') }}" 
-                              @submit.prevent="SiBookAsync.handleFormSubmit($event, 'logbook-table-container', () => filterOpen = false)"
+                              @submit.prevent="MagistraAsync.handleFormSubmit($event, 'logbook-table-container', () => filterOpen = false)"
                               class="space-y-3">
                             @if(request('search'))
                                 <input type="hidden" name="search" value="{{ request('search') }}">

@@ -66,7 +66,7 @@ class PersyaratanMagangSeeder extends Seeder
                     'Bersedia mengikuti masa magang secara luring (WFO) penuh waktu sesuai jam operasional kantor BPS',
                     'Memiliki laptop dan perangkat pendukung kerja pribadi',
                 ],
-                'catatan_persyaratan' => 'Pendaftaran dilakukan secara daring melalui sistem SIBOOK. Pastikan seluruh berkas pendukung telah dipindai dalam format PDF yang jelas dan terbaca.',
+                'catatan_persyaratan' => 'Pendaftaran dilakukan secara daring melalui sistem MAGISTRA. Pastikan seluruh berkas pendukung telah dipindai dalam format PDF yang jelas dan terbaca.',
                 'tautan'              => [
                     [
                         'label' => 'Portal Layanan Terpadu SPS BPS',

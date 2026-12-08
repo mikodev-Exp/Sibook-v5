@@ -51,7 +51,7 @@
     {{-- Card Tabel Utama --}}
     <div id="perizinan-table-container"
          data-async-container
-         @click="SiBookAsync.handleClick($event, 'perizinan-table-container')"
+         @click="MagistraAsync.handleClick($event, 'perizinan-table-container')"
          class="bg-white rounded-2xl border border-gray-150 shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col min-h-[580px] lg:min-h-[calc(100vh-220px)]">
         
         {{-- Toolbar: Filter Status & Search --}}
@@ -82,7 +82,7 @@
             {{-- Search Bar --}}
             <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                 <form method="GET" action="{{ route('admin.perizinan.index') }}" 
-                      @submit.prevent="SiBookAsync.handleFormSubmit($event, 'perizinan-table-container')"
+                      @submit.prevent="MagistraAsync.handleFormSubmit($event, 'perizinan-table-container')"
                       class="relative w-full sm:w-64">
                     @if(request('status'))
                         <input type="hidden" name="status" value="{{ request('status') }}">
@@ -95,7 +95,7 @@
                     <input type="text" 
                            name="search" 
                            value="{{ request('search') }}"
-                           @input.debounce.300ms="SiBookAsync.handleSearch($event, 'perizinan-table-container')"
+                           @input.debounce.300ms="MagistraAsync.handleSearch($event, 'perizinan-table-container')"
                            placeholder="Cari nama, alasan..." 
                            class="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded-lg text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500 transition shadow-sm">
                 </form>

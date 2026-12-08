@@ -450,7 +450,7 @@ class PresensiLemburDanRekapTest extends TestCase
             'user_id' => $mahasiswa->id,
             'tanggal' => now()->toDateString(),
             'tim' => 'POTIK',
-            'alasan' => 'Deployment aplikasi SiBook v5',
+            'alasan' => 'Deployment aplikasi MAGISTRA',
             'waktu_mulai' => now()->subHours(2),
             'waktu_selesai' => now(),
             'durasi_menit' => 120,
@@ -470,7 +470,7 @@ class PresensiLemburDanRekapTest extends TestCase
         $respLembur->assertOk();
         $respLembur->assertSee('Presensi Reguler');
         $respLembur->assertSee('Presensi Lembur');
-        $respLembur->assertSee('Deployment aplikasi SiBook v5');
+        $respLembur->assertSee('Deployment aplikasi MAGISTRA');
 
         // 3. Superuser ekspor presensi lembur
         $respExportLembur = $this->actingAs($superUser)->get(route('superuser.presensi.lembur.export'));

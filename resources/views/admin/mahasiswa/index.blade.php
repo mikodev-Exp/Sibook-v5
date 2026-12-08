@@ -28,7 +28,7 @@
         {{-- Card Tabel Utama --}}
         <div id="mahasiswa-table-container"
              data-async-container
-             @click="SiBookAsync.handleClick($event, 'mahasiswa-table-container')"
+             @click="MagistraAsync.handleClick($event, 'mahasiswa-table-container')"
              class="bg-white rounded-2xl border border-gray-150 shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden flex flex-col min-h-[580px] lg:min-h-[calc(100vh-220px)]">
             
             {{-- Toolbar Atas (Search) --}}
@@ -44,12 +44,12 @@
                     </a>
 
                     <form method="GET" action="{{ route('admin.mahasiswa.index') }}" 
-                          @submit.prevent="SiBookAsync.handleFormSubmit($event, 'mahasiswa-table-container')"
+                          @submit.prevent="MagistraAsync.handleFormSubmit($event, 'mahasiswa-table-container')"
                           class="relative flex-1 sm:w-72">
                         <input type="text" 
                                name="search" 
                                value="{{ request('search') }}"
-                               @input.debounce.300ms="SiBookAsync.handleSearch($event, 'mahasiswa-table-container')"
+                               @input.debounce.300ms="MagistraAsync.handleSearch($event, 'mahasiswa-table-container')"
                                placeholder="Cari nama, universitas..." 
                                class="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 transition">
                     </form>

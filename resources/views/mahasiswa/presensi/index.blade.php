@@ -234,7 +234,7 @@
     {{-- RIWAYAT PRESENSI --}}
     <div id="riwayat-presensi-container"
          data-async-container
-         @click="SiBookAsync.handleClick($event, 'riwayat-presensi-container')"
+         @click="MagistraAsync.handleClick($event, 'riwayat-presensi-container')"
          class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
 
         <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
@@ -244,22 +244,22 @@
             </div>
 
             <form method="GET" action="{{ url()->current() }}"
-                  @submit.prevent="SiBookAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
+                  @submit.prevent="MagistraAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
                   class="flex flex-wrap items-center gap-2 text-sm">
                 <div class="flex items-center gap-1.5 bg-[#F8FAFC] border border-slate-200 px-3 py-1.5 rounded-xl">
                     <span class="text-xs text-slate-500 font-medium">Rentang:</span>
                     <input type="date" name="tanggal_dari" value="{{ request('tanggal_dari') }}"
-                           @change="SiBookAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
+                           @change="MagistraAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
                            title="Tanggal Mulai"
                            class="text-xs border-0 bg-transparent p-0 text-[#0F172A] focus:ring-0">
                     <span class="text-slate-400 text-xs">s/d</span>
                     <input type="date" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}"
-                           @change="SiBookAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
+                           @change="MagistraAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
                            title="Tanggal Selesai"
                            class="text-xs border-0 bg-transparent p-0 text-[#0F172A] focus:ring-0">
                 </div>
                 <input type="month" name="bulan" value="{{ request('bulan') }}"
-                       @change="SiBookAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
+                       @change="MagistraAsync.handleFormSubmit($event, 'riwayat-presensi-container')"
                        title="Filter per Bulan"
                        class="text-xs border border-slate-200 rounded-xl px-3 py-2 cursor-pointer text-[#0F172A]">
                 @if(request('bulan') || request('tanggal_dari') || request('tanggal_sampai'))

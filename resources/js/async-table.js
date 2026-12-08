@@ -1,10 +1,10 @@
 /**
- * SiBook Async Container Utility
+ * MAGISTRA Async Container Utility
  * Enables smooth SPA-like container updates for tables, filters, search, and pagination
  * without full-page reloads, preventing lag and reducing resource footprint.
  */
 
-window.SiBookAsync = {
+window.MagistraAsync = {
     controllers: {},
 
     /**
@@ -85,7 +85,7 @@ window.SiBookAsync = {
             }
         } catch (err) {
             if (err.name !== 'AbortError') {
-                console.error('SiBookAsync error:', err);
+                console.error('MagistraAsync error:', err);
             }
         } finally {
             container.style.opacity = '1';
@@ -166,11 +166,11 @@ window.SiBookAsync = {
 // Global popstate handler for smooth back/forward browser navigation
 window.addEventListener('popstate', (e) => {
     if (e.state && e.state.asyncContainerId && e.state.url) {
-        window.SiBookAsync.load(e.state.url, e.state.asyncContainerId, { pushState: false });
+        window.MagistraAsync.load(e.state.url, e.state.asyncContainerId, { pushState: false });
     } else {
         const container = document.querySelector('[data-async-container]');
         if (container && container.id) {
-            window.SiBookAsync.load(window.location.href, container.id, { pushState: false });
+            window.MagistraAsync.load(window.location.href, container.id, { pushState: false });
         }
     }
 });
