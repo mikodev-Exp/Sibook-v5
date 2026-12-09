@@ -428,7 +428,9 @@
                 <h2 class="text-sm font-bold text-gray-700 mb-4">Status Verifikasi</h2>
 
                 @php
-                    $stVal = $st->value;
+                    $st = $permohonan->status; // Ini adalah objek Enum
+                    $stVal = $st->value;       // String value ('submitted', dll)
+
                     $isSuperUserRejected = ($stVal === 'rejected' && $permohonan->approved_by);
                     $isAdminRejected = ($stVal === 'rejected' && !$isSuperUserRejected);
 
@@ -438,13 +440,13 @@
                     // 3: Ditinjau Admin
                     // 4: Ditinjau Super Admin (Antrean Finalisasi)
                     // 5: Keputusan Akhir (Disetujui / Ditolak)
-                    $activeStep = match($stVal) {
-                        'draft'             => 1,
-                        'submitted'         => 3,
-                        'reviewed_by_admin' => 4,
-                        'approved'          => 5,
-                        'rejected'          => ($isSuperUserRejected ? 5 : 3),
-                        default             => 1,
+                    $activeStep = match($st) {
+                        \App\Enums\StatusPermohonan::Draft           => 1,
+                        \App\Enums\StatusPermohonan::Submitted       => 3, // Menunggu Admin
+                        \App\Enums\StatusPermohonan::ReviewedByAdmin => 4, // Menunggu Superadmin
+                        \App\Enums\StatusPermohonan::Approved        => 5,
+                        \App\Enums\StatusPermohonan::Rejected        => ($isSuperUserRejected ? 5 : 3),
+                        default                                      => 1,
                     };
 
                     $steps = [
@@ -453,7 +455,7 @@
                         3 => ['label' => 'Ditinjau Admin', 'desc' => 'Verifikasi kelayakan berkas'],
                         4 => ['label' => 'Ditinjau Super Admin', 'desc' => 'Evaluasi kelayakan akhir'],
                         5 => [
-                            'label' => $stVal === 'approved' ? 'Disetujui' : ($stVal === 'rejected' ? 'Ditolak' : 'Disetujui / Ditolak'),
+                            'label' => $st === \App\Enums\StatusPermohonan::Approved ? 'Disetujui' : ($st === \App\Enums\StatusPermohonan::Rejected ? 'Ditolak' : 'Disetujui / Ditolak'),
                             'desc'  => 'Penerbitan hak akses mahasiswa'
                         ],
                     ];

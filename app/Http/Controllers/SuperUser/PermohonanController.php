@@ -126,6 +126,9 @@ class PermohonanController extends Controller
 
     public function reject(Request $request, PermohonanMagang $permohonan)
     {
+        if ($permohonan->status !== StatusPermohonan::ReviewedByAdmin) {
+            return back()->with('error', 'Permohonan belum dapat ditolak karena belum ditinjau oleh Admin.');
+        }
         $request->validate(['catatan_superuser' => 'required|string']);
 
         try {

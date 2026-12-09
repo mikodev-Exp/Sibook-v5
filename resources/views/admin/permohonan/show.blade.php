@@ -408,7 +408,8 @@
         {{-- ── Col 3: Status & Aksi ────────────────────────── --}}
         <div class="space-y-5">
 
-            {{-- Status card --}}
+            {{-- Status card --}
+        }
             <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 card-anim">
                 <h2 class="text-sm font-bold text-gray-700 mb-4">Status Verifikasi</h2>
 
@@ -449,59 +450,62 @@
                     <div class="absolute left-[9px] top-2 bottom-2 w-0.5 bg-gray-100"></div>
 
                     @foreach($steps as $stepNum => $stepData)
-                        @php
-                            $isDone = false;
-                            $isCurrent = false;
-                            $isFailed = false;
+    @php
+        $isDone = false;
+        $isCurrent = false;
+        $isFailed = false;
 
-                            if ($stVal === 'rejected') {
-                                if ($stepNum < $activeStep) {
-                                    $isDone = true;
-                                } elseif ($stepNum === $activeStep) {
-                                    $isFailed = true;
-                                }
-                            } else {
-                                if ($stepNum < $activeStep) {
-                                    $isDone = true;
-                                } elseif ($stepNum === $activeStep) {
-                                    $isCurrent = true;
-                                }
-                            }
-                        @endphp
+        if ($stVal === 'approved') {
+            // JIKA SUDAH APPROVED, SEMUA TAHAPAN JADI SELESAI (HIJAU)
+            $isDone = true;
+        } elseif ($stVal === 'rejected') {
+            if ($stepNum < $activeStep) {
+                $isDone = true;
+            } elseif ($stepNum === $activeStep) {
+                $isFailed = true;
+            }
+        } else {
+            if ($stepNum < $activeStep) {
+                $isDone = true;
+            } elseif ($stepNum === $activeStep) {
+                $isCurrent = true;
+            }
+        }
+    @endphp
 
-                        <div class="flex items-start gap-2.5 relative">
-                            {{-- Step Dot / Icon --}}
-                            <div class="w-4 h-4 rounded-full border-2 shrink-0 z-10 mt-0.5 flex items-center justify-center
-                                {{ $isFailed ? 'bg-rose-500 border-rose-500' : ($isDone ? 'bg-emerald-500 border-emerald-500' : ($isCurrent ? 'bg-orange-500 border-orange-500 shadow-sm shadow-orange-200' : 'bg-gray-100 border-gray-200')) }}">
-                                @if($isDone)
-                                    <svg class="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                                @elseif($isFailed)
-                                    <svg class="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                                @elseif($isCurrent)
-                                    <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
-                                @endif
-                            </div>
+    <div class="flex items-start gap-2.5 relative">
+        {{-- Step Dot / Icon --}}
+        <div class="w-4 h-4 rounded-full border-2 shrink-0 z-10 mt-0.5 flex items-center justify-center
+            {{ $isFailed ? 'bg-rose-500 border-rose-500' : ($isDone ? 'bg-emerald-500 border-emerald-500' : ($isCurrent ? 'bg-orange-500 border-orange-500 shadow-sm shadow-orange-200' : 'bg-gray-100 border-gray-200')) }}">
+            @if($isDone)
+                <svg class="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            @elseif($isFailed)
+                <svg class="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            @elseif($isCurrent)
+                <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+            @endif
+        </div>
 
-                            {{-- Step Label & Info --}}
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-semibold
-                                        {{ $isFailed ? 'text-rose-600 font-bold' : ($isCurrent ? 'text-orange-600 font-bold' : ($isDone ? 'text-gray-800' : 'text-gray-400')) }}">
-                                        {{ $stepData['label'] }}
-                                    </span>
-                                    @if($isCurrent)
-                                        <span class="text-[10px] text-orange-600 font-semibold bg-orange-50 border border-orange-200/60 px-1.5 py-0.5 rounded-full">
-                                            Sekarang
-                                        </span>
-                                    @elseif($isFailed)
-                                        <span class="text-[10px] text-rose-600 font-semibold bg-rose-50 border border-rose-200/60 px-1.5 py-0.5 rounded-full">
-                                            Ditolak
-                                        </span>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
+        {{-- Step Label & Info --}}
+        <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold
+                    {{ $isFailed ? 'text-rose-600 font-bold' : ($isCurrent ? 'text-orange-600 font-bold' : ($isDone ? 'text-gray-800' : 'text-gray-400')) }}">
+                    {{ $stepData['label'] }}
+                </span>
+                @if($isCurrent)
+                    <span class="text-[10px] text-orange-600 font-semibold bg-orange-50 border border-orange-200/60 px-1.5 py-0.5 rounded-full">
+                        Sekarang
+                    </span>
+                @elseif($isFailed)
+                    <span class="text-[10px] text-rose-600 font-semibold bg-rose-50 border border-rose-200/60 px-1.5 py-0.5 rounded-full">
+                        Ditolak
+                    </span>
+                @endif
+            </div>
+        </div>
+    </div>
+@endforeach
                 </div>
 
                 @if($permohonan->reviewed_at || $permohonan->approved_at)

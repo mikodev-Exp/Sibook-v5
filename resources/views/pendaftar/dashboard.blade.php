@@ -34,8 +34,10 @@
                             Status: Menunggu Persetujuan Akhir
                         </span>
                     @elseif($permohonan->status === \App\Enums\StatusPermohonan::Approved)
-                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#059669]">
-                            Status: Disetujui
+                        {{-- BADGE HIJAU JIKA DISETUJUI --}}
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold bg-[#ECFDF5] text-[#059669] border border-[#059669]/20 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            Status: Diterima (Magang Aktif)
                         </span>
                     @elseif($permohonan->status === \App\Enums\StatusPermohonan::Rejected)
                         <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200 text-[#0F172A]">
@@ -79,8 +81,23 @@
             </a>
         </div>
     @else
+        {{-- BANNER KHUSUS JIKA SUDAH DISETUJUI --}}
+        @if($permohonan->status === \App\Enums\StatusPermohonan::Approved)
+            <div class="bg-[#059669] text-white rounded-2xl p-6 shadow-md flex items-center gap-4">
+                <div class="w-12 h-12 bg-white text-[#059669] rounded-full flex items-center justify-center text-2xl shadow-sm flex-shrink-0">
+                    🎉
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Selamat, Anda Diterima!</h3>
+                    <p class="text-sm mt-1 text-emerald-100">Anda telah resmi menjadi Mahasiswa Magang di BPS Kota Surabaya. Silakan cek menu di sidebar untuk mulai menggunakan fitur mahasiswa.</p>
+                </div>
+            </div>
+        @endif
+
         @php
             $pSt = $permohonan->status;
+            $isApproved = ($pSt === \App\Enums\StatusPermohonan::Approved);
+            
             $pStep = match($pSt) {
                 \App\Enums\StatusPermohonan::Draft           => 1,
                 \App\Enums\StatusPermohonan::Submitted       => 2,
@@ -93,9 +110,9 @@
             $pipelineStages = [
                 1 => ['title' => 'Diajukan', 'desc' => 'Berkas pendaftaran diterima'],
                 2 => ['title' => 'Diperiksa Admin', 'desc' => 'Pemeriksaan kelengkapan berkas'],
-                3 => ['title' => 'Persetujuan Akhir', 'desc' => 'Penilaian dan keputusan akhir'],
+                3 => ['title' => 'Ujian Dan Wasancara', 'desc' => 'Verifikasi dan Penilaian'],
                 4 => [
-                    'title' => $pSt === \App\Enums\StatusPermohonan::Approved ? 'Disetujui' : ($pSt === \App\Enums\StatusPermohonan::Rejected ? 'Ditolak' : 'Keputusan Akhir'),
+                    'title' => $pSt === \App\Enums\StatusPermohonan::Approved ? 'Disetujui' : ($pSt === \App\Enums\StatusPermohonan::Rejected ? 'Ditolak' : 'Menunggu Keputusan Akhir'),
                     'desc'  => $pSt === \App\Enums\StatusPermohonan::Approved ? 'Resmi menjadi peserta magang' : ($pSt === \App\Enums\StatusPermohonan::Rejected ? 'Permohonan belum dapat diterima' : 'Menunggu keputusan akhir')
                 ],
             ];
@@ -115,7 +132,10 @@
                         $isCur  = false;
                         $isFail = false;
 
-                        if ($pSt === \App\Enums\StatusPermohonan::Rejected) {
+                        if ($isApproved) {
+                            // JIKA SUDAH APPROVED, SEMUA TAHAPAN JADI HIJAU (SELESAI)
+                            $isPast = true;
+                        } elseif ($pSt === \App\Enums\StatusPermohonan::Rejected) {
                             if ($sNum < $pStep) $isPast = true;
                             elseif ($sNum === $pStep) $isFail = true;
                         } else {
@@ -129,7 +149,7 @@
                         <div class="flex items-center justify-between mb-2.5">
                             <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center
                                 {{ $isFail ? 'bg-[#0F172A] text-white' : ($isCur ? 'theme-bg text-white' : ($isPast ? 'bg-[#059669] text-white' : 'bg-slate-100 text-slate-500')) }}">
-                                {{ $sNum }}
+                                {{ $isPast ? '✓' : $sNum }}
                             </span>
                             @if($isCur)
                                 <span class="text-xs font-semibold theme-text">Proses</span>
@@ -181,12 +201,6 @@
                         <dt class="text-slate-500">Instagram</dt>
                         <dd class="font-medium text-[#0F172A] text-right">{{ $user->mahasiswaProfile->username_ig ? '@' . ltrim($user->mahasiswaProfile->username_ig, '@') : '-' }}</dd>
                     </div>
-                    @if(!empty($user->mahasiswaProfile->nama_dosen_pembimbing))
-                        <div class="flex justify-between gap-2 py-1">
-                            <dt class="text-slate-500">Dosen Pembimbing</dt>
-                            <dd class="font-medium text-[#0F172A] text-right">{{ $user->mahasiswaProfile->nama_dosen_pembimbing }}</dd>
-                        </div>
-                    @endif
                 </dl>
             </div>
 
@@ -215,9 +229,6 @@
                         <dt class="text-slate-500">Asuransi Kesehatan</dt>
                         <dd class="font-medium text-[#0F172A] text-right">
                             {{ $user->mahasiswaProfile->asuransi_kegiatan ?? ($user->mahasiswaProfile->punya_bpjs ? 'BPJS Ketenagakerjaan' : 'Tidak Ada') }}
-                            @if($user->mahasiswaProfile->link_bukti_asuransi)
-                                <a href="{{ $user->mahasiswaProfile->link_bukti_asuransi }}" target="_blank" rel="noopener noreferrer" class="block text-xs theme-text hover:underline">Lihat Bukti</a>
-                            @endif
                         </dd>
                     </div>
                     <div class="flex justify-between gap-2 py-1">
